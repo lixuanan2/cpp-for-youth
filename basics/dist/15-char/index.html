@@ -913,7 +913,7 @@ dialog p{color:var(--muted);font-size:15px}
   <a class="ide r d3" data-code="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    char ch = 0;&#10;    cin &gt;&gt; ch;&#10;    // 输出这个字符的编号。&#10;    return 0;&#10;}&#10;">▶ 在 IDE 查编号</a>
   <div class="says">
     <p class="say r d3">每一段里的编号都是<b>连着的</b>，所以字母和数字字符能加减。<br>编号不用背，写 'A'、'0' 这样的字符，C++ 就知道是几。</p>
-    <p class="say r d3 small muted">读入一个字符，输出 int(ch)，自己查一查。</p>
+    <p class="say r d3 small muted">输入一个字符，输出 int(ch)，自己查一查。</p>
   </div>
   <div class="foot"></div>
 </section>
@@ -1008,10 +1008,10 @@ B</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 digit 开始，先变成数，再算。</span></div>
   <div class="turn">
     <h2 class="r d1">加 1 再输出</h2>
-    <p class="say r d1">读入一个数字字符。把它变成数，加 1 以后输出。</p>
+    <p class="say r d1">输入一个数字字符。把它变成数，加 1 以后输出。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 7</small><pre>8</pre></div><div><small>输入 9</small><pre>10</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【加 1 再输出】&#10;// 读入一个数字字符。把它变成数，加 1 以后输出。&#10;// 例如输入：7&#10;// 应该输出：8&#10;// 提示：先变成数，再算。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    char ch = 0;&#10;    cin &gt;&gt; ch;&#10;    int digit = ch - &#x27;0&#x27;;&#10;    cout &lt;&lt; digit &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【加 1 再输出】&#10;// 输入一个数字字符。把它变成数，加 1 以后输出。&#10;// 例如输入：7&#10;// 应该输出：8&#10;// 提示：先变成数，再算。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    char ch = 0;&#10;    cin &gt;&gt; ch;&#10;    int digit = ch - &#x27;0&#x27;;&#10;    cout &lt;&lt; digit &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- next letter -->
@@ -1033,10 +1033,10 @@ B</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 next 开始。先算它离 'a' 有几步，再从 'A' 走同样几步。</span></div>
   <div class="turn">
     <h2 class="r d1">转成大写</h2>
-    <p class="say r d1">读入一个小写字母。输出对应的大写字母。</p>
+    <p class="say r d1">输入一个小写字母。输出对应的大写字母。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"><div><small>输入 c</small><pre>C</pre></div><div><small>输入 a</small><pre>A</pre></div><div><small>输入 z</small><pre>Z</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【转成大写】&#10;// 读入一个小写字母。输出对应的大写字母。&#10;// 例如输入：c&#10;// 应该输出：C&#10;// 提示：先算它离 &#x27;a&#x27; 有几步，再从 &#x27;A&#x27; 走同样几步。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    char ch = 0;&#10;    cin &gt;&gt; ch;&#10;    cout &lt;&lt; char(ch + 1) &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【转成大写】&#10;// 输入一个小写字母。输出对应的大写字母。&#10;// 例如输入：c&#10;// 应该输出：C&#10;// 提示：先算它离 &#x27;a&#x27; 有几步，再从 &#x27;A&#x27; 走同样几步。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    char ch = 0;&#10;    cin &gt;&gt; ch;&#10;    cout &lt;&lt; char(ch + 1) &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- predict two chars -->
@@ -1083,9 +1083,9 @@ B</pre></div>
 <section id="page-17" class="slide clay lay-notes challenge" aria-label="凯撒密码" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">凯撒<br>密码</h2>
-  <p class="say r d2">一行读入一个大写字母和一个整数 n，用空格隔开。把字母往后挪 n 个，<b>过了 Z 就从 A 接着数</b>。</p>
+  <p class="say r d2">一行输入一个大写字母和一个整数 n，用空格隔开。把字母往后挪 n 个，<b>过了 Z 就从 A 接着数</b>。</p>
   <div class="slip tilt2 r d3 short" style="width:600px"><small>输入 C 3，输出</small><pre>F</pre><small>输入 Y 3，输出（Z、A、B）</small><pre>B</pre><small>输入 A 0，输出</small><pre>A</pre></div>
-  <div class="go r d3"><a class="ide" data-code="// 【凯撒密码】&#10;// 一行读入一个大写字母和一个整数 n，用空格隔开。&#10;// 把字母往后挪 n 个，过了 Z 就从 A 接着数。&#10;// 例如输入：C 3&#10;// 应该输出：F&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    char ch = 0;&#10;    int n = 0;&#10;    cin &gt;&gt; ch &gt;&gt; n;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="// 【凯撒密码】&#10;// 一行输入一个大写字母和一个整数 n，用空格隔开。&#10;// 把字母往后挪 n 个，过了 Z 就从 A 接着数。&#10;// 例如输入：C 3&#10;// 应该输出：F&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    char ch = 0;&#10;    int n = 0;&#10;    cin &gt;&gt; ch &gt;&gt; n;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 

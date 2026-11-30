@@ -979,13 +979,13 @@ dialog p{color:var(--muted);font-size:15px}
 
 <!-- average -->
 <section id="page-9" class="slide lay-try" aria-label="平均分保留两位" data-chapter="动手">
-  <div class="band r"><b>动手<br>改一改</b><span>读入的部分写好了。小数怎么算出来、怎么输出？</span></div>
+  <div class="band r"><b>动手<br>改一改</b><span>输入的部分写好了。小数怎么算出来、怎么输出？</span></div>
   <div class="turn">
     <h2 class="r d1">平均分保留两位</h2>
-    <p class="say r d1">读入三个整数分数，用 printf 输出它们的平均分，保留两位小数。</p>
+    <p class="say r d1">输入三个整数分数，用 printf 输出它们的平均分，保留两位小数。</p>
     <div class="sheet three r d2"><div><small>输入 90 85 78</small><pre>84.33</pre></div><div><small>输入 100 100 100</small><pre>100.00</pre></div><div><small>输入 0 0 1</small><pre>0.33</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【平均分保留两位】&#10;// 读入三个整数分数，用 printf 输出它们的平均分，保留两位小数。&#10;// 例如输入：90 85 78&#10;// 应该输出：84.33&#10;// 提示：整数相除会去掉小数，除以 3.0。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0, c = 0;&#10;    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;&#10;    // 在这里算出平均分，用 printf 保留两位小数输出&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【平均分保留两位】&#10;// 输入三个整数分数，用 printf 输出它们的平均分，保留两位小数。&#10;// 例如输入：90 85 78&#10;// 应该输出：84.33&#10;// 提示：整数相除会去掉小数，除以 3.0。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0, c = 0;&#10;    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;&#10;    // 在这里算出平均分，用 printf 保留两位小数输出&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- scanf -->
@@ -1058,10 +1058,10 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="band r"><b>动手<br>改一改</b><span>从 total 开始。多读一个数，再减一下。</span></div>
   <div class="turn">
     <h2 class="r d1">找零多少？</h2>
-    <p class="say r d1">一行读入付的钱、单价（都可能是小数）和买的个数（整数），用 printf 输出找零，保留两位小数。</p>
+    <p class="say r d1">一行输入付的钱、单价（都可能是小数）和买的个数（整数），用 printf 输出找零，保留两位小数。</p>
     <div class="sheet three r d2"><div><small>输入 20 3.5 4</small><pre>6.00</pre></div><div><small>输入 50 12.8 3</small><pre>11.60</pre></div><div><small>输入 10 2.5 4</small><pre>0.00</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【找零多少？】&#10;// 一行读入付的钱、单价（都可能是小数）和买的个数（整数），&#10;//   用 printf 输出找零，保留两位小数。&#10;// 例如输入：20 3.5 4&#10;// 应该输出：6.00&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double price = 0;&#10;    int n = 0;&#10;    scanf(&quot;%lf %d&quot;, &amp;price, &amp;n);&#10;    printf(&quot;%.2f\n&quot;, price * n);&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【找零多少？】&#10;// 一行输入付的钱、单价（都可能是小数）和买的个数（整数），&#10;//   用 printf 输出找零，保留两位小数。&#10;// 例如输入：20 3.5 4&#10;// 应该输出：6.00&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double price = 0;&#10;    int n = 0;&#10;    scanf(&quot;%lf %d&quot;, &amp;price, &amp;n);&#10;    printf(&quot;%.2f\n&quot;, price * n);&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <section id="page-15" class="slide lay-columns" aria-label="小测：回顾第 30 课">
@@ -1092,7 +1092,7 @@ dialog p{color:var(--muted);font-size:15px}
   <h2 class="t r">找错：输入 3,4，怎么输出 3？</h2>
   <div class="editor r d1" style="--fs:50px"><div class="tab">sum.cpp（只阅读）</div>
 <pre class="code pick" data-bug="2" data-yes="找到了！格式里两个 %d 中间是空格，输入里却是逗号，scanf 读到逗号就停了，b 还是 0。要写 &quot;%d,%d&quot;。" data-no="这一行没有问题。想一想：输入里的逗号，scanf 认得吗？b 读到了吗？"><span class="ln">    <span class="k">int</span> a = <span class="m">0</span>, b = <span class="m">0</span>;</span><span class="ln">    <span class="f">scanf</span>(<span class="s">"%d %d"</span>, &amp;a, &amp;b);</span><span class="ln">    <span class="k">int</span> sum = a + b;</span><span class="ln">    <span class="f">printf</span>(<span class="s">"%d\n"</span>, sum);</span></pre></div>
-  <p class="say r d2">题目是：一行读入两个整数，中间用逗号隔开，输出它们的和。<br>输入 3,4，应该是 7，屏幕上却是 3。<br>点你认为有问题的那一行。</p>
+  <p class="say r d2">题目是：一行输入两个整数，中间用逗号隔开，输出它们的和。<br>输入 3,4，应该是 7，屏幕上却是 3。<br>点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
   <div class="foot"></div>
 </section>
@@ -1101,9 +1101,9 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-18" class="slide clay lay-notes challenge" aria-label="几点结束" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">几点<br>结束</h2>
-  <p class="say r d2">一行读入开始时间（像 8:50）和要过的分钟数 k，输出结束时间，小时和分钟<b>都写两位</b>。结束时间不超过 23:59。</p>
+  <p class="say r d2">一行输入开始时间（像 8:50）和要过的分钟数 k，输出结束时间，小时和分钟<b>都写两位</b>。结束时间不超过 23:59。</p>
   <div class="slip tilt2 r d3 short" style="width:600px"><small>输入 8:50 25，输出</small><pre>09:15</pre><small>输入 23:00 59，输出</small><pre>23:59</pre></div>
-  <div class="go r d3"><a class="ide" data-code="// 【几点结束】&#10;// 一行读入开始的时间（像 8:50 这样，冒号隔开）和要过的分钟数 k，&#10;//   输出结束的时间。&#10;// 小时和分钟都写两位，比如 09:15。结束时间还在当天，不超过 23:59。&#10;// 例如输入：8:50 25&#10;// 应该输出：09:15&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    // 在这里读入开始时间和 k，算出结束时间，再输出&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="// 【几点结束】&#10;// 一行输入开始的时间（像 8:50 这样，冒号隔开）和要过的分钟数 k，&#10;//   输出结束的时间。&#10;// 小时和分钟都写两位，比如 09:15。结束时间还在当天，不超过 23:59。&#10;// 例如输入：8:50 25&#10;// 应该输出：09:15&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    // 在这里读入开始时间和 k，算出结束时间，再输出&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 

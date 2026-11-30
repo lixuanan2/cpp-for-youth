@@ -981,10 +981,10 @@ t</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 letters 开始。i 倒着走，字母连在一行里。</span></div>
   <div class="turn">
     <h2 class="r d1">倒着念</h2>
-    <p class="say r d1">读入一个英文单词。把它倒过来输出在一行里，结尾换行。</p>
+    <p class="say r d1">输入一个英文单词。把它倒过来输出在一行里，结尾换行。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"><div><small>输入 cat</small><pre>tac</pre></div><div><small>输入 Hello</small><pre>olleH</pre></div><div><small>输入 a</small><pre>a</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【倒着念】&#10;// 读入一个英文单词。把它倒过来输出在一行里，结尾换行。&#10;// 例如输入：cat&#10;// 应该输出：tac&#10;// 提示：i 倒着走，字母连在一行里。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    string word;&#10;    cin &gt;&gt; word;&#10;    int n = word.size();&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; word[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【倒着念】&#10;// 输入一个英文单词。把它倒过来输出在一行里，结尾换行。&#10;// 例如输入：cat&#10;// 应该输出：tac&#10;// 提示：i 倒着走，字母连在一行里。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    string word;&#10;    cin &gt;&gt; word;&#10;    int n = word.size();&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; word[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <section id="page-10" class="slide lay-columns" aria-label="小测：回顾第 15 课">
@@ -1005,7 +1005,7 @@ t</pre></div>
   <h2 class="t r">这个字母出现几次？</h2>
   <div class="editor r d1" style="--fs:50px"><div class="tab">count.cpp</div>
 <pre class="code" data-file="solutions/05_count.cpp" data-lines="11-15" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    string word;&#10;    char target = 0;&#10;    cin &gt;&gt; word &gt;&gt; target;&#10;    int n = word.size();&#10;    int count = 0;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        if (word[i] == target) {&#10;            count++;&#10;        }&#10;    }&#10;    cout &lt;&lt; count &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 10"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        <span class="k">if</span> (word[i] == target) {</span><span class="ln">            count++;</span><span class="ln">        }</span><span class="ln">    }</span></pre></div>
-  <p class="say r d2">读入一个单词和一个字母 target，用空格隔开。<br>就是第 13 课的查找：每个 word[i] 都和 target 比。</p>
+  <p class="say r d2">输入一个单词和一个字母 target，用空格隔开。<br>就是第 13 课的查找：每个 word[i] 都和 target 比。</p>
   <div class="answer">
     <div class="slip tilt r d3 short" style="width:450px"><small>输入 banana a</small><pre>3</pre></div>
     <a class="ide r d3">▶ 在 IDE 打开</a>
@@ -1033,10 +1033,10 @@ t</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 count 开始。大写字母的编号从 'A' 到 'Z' 连着，想想第 5 课的 &amp;&amp;。</span></div>
   <div class="turn">
     <h2 class="r d1">有几个大写字母？</h2>
-    <p class="say r d1">读入一个英文单词。输出它里面有几个大写字母。</p>
+    <p class="say r d1">输入一个英文单词。输出它里面有几个大写字母。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 HeLLo</small><pre>3</pre></div><div><small>输入 cat</small><pre>0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【有几个大写字母？】&#10;// 读入一个英文单词。输出它里面有几个大写字母。&#10;// 例如输入：HeLLo&#10;// 应该输出：3&#10;// 提示：大写字母的编号从 &#x27;A&#x27; 到 &#x27;Z&#x27; 连着，想想第 5 课的 &amp;&amp;。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    string word;&#10;    char target = 0;&#10;    cin &gt;&gt; word &gt;&gt; target;&#10;    int n = word.size();&#10;    int count = 0;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        if (word[i] == target) {&#10;            count++;&#10;        }&#10;    }&#10;    cout &lt;&lt; count &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【有几个大写字母？】&#10;// 输入一个英文单词。输出它里面有几个大写字母。&#10;// 例如输入：HeLLo&#10;// 应该输出：3&#10;// 提示：大写字母的编号从 &#x27;A&#x27; 到 &#x27;Z&#x27; 连着，想想第 5 课的 &amp;&amp;。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    string word;&#10;    char target = 0;&#10;    cin &gt;&gt; word &gt;&gt; target;&#10;    int n = word.size();&#10;    int count = 0;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        if (word[i] == target) {&#10;            count++;&#10;        }&#10;    }&#10;    cout &lt;&lt; count &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- password -->
@@ -1092,9 +1092,9 @@ t</pre></div>
 <section id="page-18" class="slide clay lay-notes challenge" aria-label="回文单词" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">回文<br>单词</h2>
-  <p class="say r d2">读入一个英文单词。正着读和倒着读一模一样，输出 YES，否则输出 NO。<b>大小写不同算不一样</b>。</p>
+  <p class="say r d2">输入一个英文单词。正着读和倒着读一模一样，输出 YES，否则输出 NO。<b>大小写不同算不一样</b>。</p>
   <div class="slip tilt2 r d3 short" style="width:560px"><small>输入 level，输出</small><pre>YES</pre><small>输入 cat，输出</small><pre>NO</pre><small>输入 abba，输出</small><pre>YES</pre></div>
-  <div class="go r d3"><a class="ide" data-code="// 【回文单词】&#10;// 读入一个英文单词。正着读和倒着读一模一样，输出 YES，&#10;//   否则输出 NO。&#10;// 大小写不同算不一样。&#10;// 例如输入：level&#10;// 应该输出：YES&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    string word;&#10;    cin &gt;&gt; word;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="// 【回文单词】&#10;// 输入一个英文单词。正着读和倒着读一模一样，输出 YES，&#10;//   否则输出 NO。&#10;// 大小写不同算不一样。&#10;// 例如输入：level&#10;// 应该输出：YES&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    string word;&#10;    cin &gt;&gt; word;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 
