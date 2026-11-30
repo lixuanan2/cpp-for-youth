@@ -20,6 +20,11 @@
     "expected": "tests/01_sum-04.out"
   },
   {
+    "source": "solutions/01_sum.cpp",
+    "input": "tests/01_sum-05.in",
+    "expected": "tests/01_sum-05.out"
+  },
+  {
     "source": "solutions/02_square_sum.cpp",
     "input": "tests/02_square_sum-01.in",
     "expected": "tests/02_square_sum-01.out"
@@ -38,6 +43,11 @@
     "source": "solutions/02_square_sum.cpp",
     "input": "tests/02_square_sum-04.in",
     "expected": "tests/02_square_sum-04.out"
+  },
+  {
+    "source": "solutions/02_square_sum.cpp",
+    "input": "tests/02_square_sum-05.in",
+    "expected": "tests/02_square_sum-05.out"
   },
   {
     "source": "solutions/03_fact.cpp",
@@ -85,6 +95,11 @@
     "expected": "tests/04_odd_sum-05.out"
   },
   {
+    "source": "solutions/04_odd_sum.cpp",
+    "input": "tests/04_odd_sum-06.in",
+    "expected": "tests/04_odd_sum-06.out"
+  },
+  {
     "source": "solutions/05_stairs.cpp",
     "input": "tests/05_stairs-01.in",
     "expected": "tests/05_stairs-01.out"
@@ -108,5 +123,10 @@
     "source": "solutions/05_stairs.cpp",
     "input": "tests/05_stairs-05.in",
     "expected": "tests/05_stairs-05.out"
+  },
+  {
+    "source": "solutions/05_stairs.cpp",
+    "input": "tests/05_stairs-06.in",
+    "expected": "tests/05_stairs-06.out"
   }
 ]

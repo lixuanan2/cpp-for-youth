@@ -110,7 +110,7 @@
 <!-- quiz: min from zero -->
 <section class="slide lay-ask" aria-label="小测：找最小值先放 0">
   <h2 class="t r">小测：找最小值，best 先放 0 会怎样？</h2>
-  <div class="editor r d2" style="--fs:36px"><div class="tab">输入 3 5 4</div>
+  <div class="editor r d2" style="--fs:36px"><div class="tab">输入 3，再输入 3 5 4</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int best = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &lt; best) {&#10;            best = x;&#10;        }&#10;    }&#10;    cout &lt;&lt; best &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 4" data-mod="7:原来是 x &gt; best">int n = 0;
 cin &gt;&gt; n;
 int best = 0;
@@ -163,7 +163,7 @@ cout &lt;&lt; best &lt;&lt; endl;</pre></div>
 <!-- quiz: ties -->
 <section class="slide lay-ask" aria-label="小测：写成大于等于">
   <h2 class="t r">小测：&gt; 改成 &gt;=，第二行输出几？</h2>
-  <div class="editor r d2" style="--fs:31px"><div class="tab">输入 3 9 5 9</div>
+  <div class="editor r d2" style="--fs:31px"><div class="tab">输入 4，再输入 3 9 5 9</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int best = 0;&#10;    cin &gt;&gt; best;&#10;    int pos = 1;&#10;    for (int i = 2; i &lt;= n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &gt;= best) {&#10;            best = x;&#10;            pos = i;&#10;        }&#10;    }&#10;    cout &lt;&lt; best &lt;&lt; endl;&#10;    cout &lt;&lt; pos &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 6" data-mod="7:原来是 x &gt; best">int best = 0;
 cin &gt;&gt; best;
 int pos = 1;

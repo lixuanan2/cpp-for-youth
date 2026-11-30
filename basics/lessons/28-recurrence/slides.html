@@ -127,7 +127,7 @@ cout &lt;&lt; f[n] &lt;&lt; endl;</pre></div>
 
 <section class="slide lay-columns" aria-label="小测：回顾第 27 课">
   <h2 class="t r">回顾第 27 课：count 最后是几？</h2>
-  <p class="r d1 out" style="font:700 44px/1.5 var(--code)">for (int i = 1; i &lt;= 20; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;if (i % 4 == 0 || i % 6 == 0) count++;</p>
+  <p class="r d1 out" style="font:700 44px/1.5 var(--code)">int count = 0;<br>for (int i = 1; i &lt;= 20; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;if (i % 4 == 0 || i % 6 == 0) count++;</p>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！4 的倍数 4 8 12 16 20，6 的倍数 6 12 18，12 两边都有，只算一次：一共 7 个。"><i>1</i>7</button>
     <button type="button" data-fb="12 既是 4 的倍数又是 6 的倍数，可 i 是 12 时 count 只加一次。"><i>2</i>8</button>
