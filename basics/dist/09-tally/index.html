@@ -979,10 +979,10 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="band r"><b>动手<br>改一改</b><span>从 sum 开始。不是每个数都放进罐子，加一个筛子。</span></div>
   <div class="turn">
     <h2 class="r d1">偶数的和</h2>
-    <p class="say r d1">读入整数 n。输出 1 到 n 里所有偶数的和。</p>
+    <p class="say r d1">输入整数 n。输出 1 到 n 里所有偶数的和。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 6（2 + 4 + 6）</small><pre>12</pre></div><div><small>输入 1（没有偶数）</small><pre>0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【偶数的和】&#10;// 读入整数 n。输出 1 到 n 里所有偶数的和。&#10;// 例如输入：6&#10;// 应该输出：12&#10;// 提示：不是每个数都放进罐子，加一个筛子。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int total = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        total += i;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【偶数的和】&#10;// 输入整数 n。输出 1 到 n 里所有偶数的和。&#10;// 例如输入：6&#10;// 应该输出：12&#10;// 提示：不是每个数都放进罐子，加一个筛子。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int total = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        total += i;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- class total -->
@@ -990,10 +990,10 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="band r"><b>动手<br>改一改</b><span>也从 sum 开始。这回放进罐子的，是读进来的数。</span></div>
   <div class="turn">
     <h2 class="r d1">全班总分</h2>
-    <p class="say r d1">先读入 n，再读入 n 个成绩，都是整数。输出总分。</p>
+    <p class="say r d1">先输入 n，再输入 n 个成绩，都是整数。输出总分。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 3，再输入 80 85 90</small><pre>255</pre></div><div><small>输入 0</small><pre>0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【全班总分】&#10;// 先读入 n，再读入 n 个成绩，都是整数。输出总分。&#10;// 例如输入（每个一行）：3、80 85 90&#10;// 应该输出：255&#10;// 提示：这回放进罐子的，是读进来的数。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int total = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        total += i;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【全班总分】&#10;// 先输入 n，再输入 n 个成绩，都是整数。输出总分。&#10;// 例如输入（每个一行）：3、80 85 90&#10;// 应该输出：255&#10;// 提示：这回放进罐子的，是读进来的数。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int total = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        total += i;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- count -->
@@ -1057,11 +1057,11 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="band r"><b>动手<br>改一改</b><span>从 none 开始，改筛子，改最后说的话。</span></div>
   <div class="turn">
     <h2 class="r d1">7 的倍数在哪？</h2>
-    <p class="say r d1">读入整数 n。输出 1 到 n 里 7 的倍数，每个数占一行。<b>一个也没有，就输出一次 None</b>。</p>
+    <p class="say r d1">输入整数 n。输出 1 到 n 里 7 的倍数，每个数占一行。<b>一个也没有，就输出一次 None</b>。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 15</small><pre>7
 14</pre></div><div><small>输入 6</small><pre>None</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【7 的倍数在哪？】&#10;// 读入整数 n。输出 1 到 n 里 7 的倍数，每个数占一行。一个也没有，&#10;//   就输出一次 None。&#10;// 例如输入：15&#10;// 应该输出（每个一行）：7、14&#10;// 提示：改筛子，改最后说的话。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int count = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 2 == 0) {&#10;            cout &lt;&lt; i &lt;&lt; endl;&#10;            count++;&#10;        }&#10;    }&#10;    if (count == 0) {&#10;        cout &lt;&lt; &quot;No&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【7 的倍数在哪？】&#10;// 输入整数 n。输出 1 到 n 里 7 的倍数，每个数占一行。一个也没有，&#10;//   就输出一次 None。&#10;// 例如输入：15&#10;// 应该输出（每个一行）：7、14&#10;// 提示：改筛子，改最后说的话。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int count = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 2 == 0) {&#10;            cout &lt;&lt; i &lt;&lt; endl;&#10;            count++;&#10;        }&#10;    }&#10;    if (count == 0) {&#10;        cout &lt;&lt; &quot;No&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- pass count -->
@@ -1069,10 +1069,10 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="band r"><b>动手<br>改一改</b><span>从 count 开始。这回要数的，是读进来的数。</span></div>
   <div class="turn">
     <h2 class="r d1">几个人达标？</h2>
-    <p class="say r d1">先读入 n，再读入 n 个跳绳成绩，都是整数。<b>100 下及以上算达标</b>，输出达标人数。</p>
+    <p class="say r d1">先输入 n，再输入 n 个跳绳成绩，都是整数。<b>100 下及以上算达标</b>，输出达标人数。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 4，再输入 120 95 100 80</small><pre>2</pre></div><div><small>输入 2，再输入 0 99</small><pre>0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【几个人达标？】&#10;// 先读入 n，再读入 n 个跳绳成绩，都是整数。100 下及以上算达标，&#10;//   输出达标人数。&#10;// 例如输入（每个一行）：4、120 95 100 80&#10;// 应该输出：2&#10;// 提示：这回要数的，是读进来的数。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int count = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 3 == 0) {&#10;            count++;&#10;        }&#10;    }&#10;    cout &lt;&lt; count &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【几个人达标？】&#10;// 先输入 n，再输入 n 个跳绳成绩，都是整数。100 下及以上算达标，&#10;//   输出达标人数。&#10;// 例如输入（每个一行）：4、120 95 100 80&#10;// 应该输出：2&#10;// 提示：这回要数的，是读进来的数。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int count = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 3 == 0) {&#10;            count++;&#10;        }&#10;    }&#10;    cout &lt;&lt; count &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- predict average -->
@@ -1160,11 +1160,11 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-23" class="slide clay lay-notes challenge" aria-label="几位数，各位加起来" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">拆开<br>一个数</h2>
-  <p class="say r d2">读入一个正整数 n。第一行输出 n 有几位，第二行输出各位数字的和。</p>
+  <p class="say r d2">输入一个正整数 n。第一行输出 n 有几位，第二行输出各位数字的和。</p>
   <div class="slip tilt2 r d3 short" style="width:640px"><small>输入 1234，输出</small><pre>4
 10</pre><small>输入 7，输出</small><pre>1
 7</pre></div>
-  <div class="go r d3"><a class="ide" data-code="// 【拆开一个数】&#10;// 读入一个正整数 n。第一行输出 n 有几位，第二行输出各位数字的和。&#10;// 例如输入：1234&#10;// 应该输出（每个一行）：4、10&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="// 【拆开一个数】&#10;// 输入一个正整数 n。第一行输出 n 有几位，第二行输出各位数字的和。&#10;// 例如输入：1234&#10;// 应该输出（每个一行）：4、10&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 
@@ -1195,7 +1195,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="hints qa">
     <p><i>Q1</i><span>为什么人数 n 是 0 时，不能算平均分？<em class="step s2" style="display:block">平均分要除以 n，除以 0 没有正确答案。</em></span></p>
     <p><i>Q2</i><span>total += i 写成 total += 1，输入 4 有什么不同？<em class="step s3" style="display:block">原来是 1 + 2 + 3 + 4 = 10；写成 += 1 就成了数个数，得 4。</em></span></p>
-    <p><i>Q3</i><span>读入 n 个数，数有几个负数，一个也没有就输出 None，怎么写？<em class="step s4" style="display:block">count 先放 0，x &lt; 0 就 count++；最后还是 0 就输出 None。</em></span></p>
+    <p><i>Q3</i><span>输入 n 个数，数有几个负数，一个也没有就输出 None，怎么写？<em class="step s4" style="display:block">count 先放 0，x &lt; 0 就 count++；最后还是 0 就输出 None。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>

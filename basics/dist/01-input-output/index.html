@@ -1103,18 +1103,18 @@ I can code</pre></div>
 </section>
 
 <!-- write -->
-<section id="page-18" class="slide lay-try" aria-label="写出读入年龄">
+<section id="page-18" class="slide lay-try" aria-label="写出输入年龄">
   <div class="band r"><b>动手<br>写一写</b><span>先自己写，写不出来再翻回去看一眼。</span></div>
   <div class="turn">
     <h2 class="r d1">听你说，再回答你</h2>
-    <p class="say r d1">读入年龄，是一个整数。起始程序还不会读入，也少了前面的文字，把它补全。</p>
+    <p class="say r d1">输入年龄，是一个整数。起始程序还没读年龄，也少了前面的文字，把它补全。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 12</small><pre>You are 12</pre></div><div><small>输入 0</small><pre>You are 0</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int age = 0;&#10;    // 读入 age，再输出 You are 和年龄。&#10;    cout &lt;&lt; age &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a>
+  <a class="ide r d3" data-code="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int age = 0;&#10;    // 输入 age，再输出 You are 和年龄。&#10;    cout &lt;&lt; age &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a>
 </section>
 
 <!-- two numbers -->
-<section id="page-19" class="slide dark lay-predict" aria-label="预测：读入两个数" data-steps="3" data-at="3">
+<section id="page-19" class="slide dark lay-predict" aria-label="预测：输入两个数" data-steps="3" data-at="3">
   <h2 class="t">猜一猜：一次读两个数</h2>
   <div class="editor" style="--fs:49px"><div class="tab">swap.cpp</div>
 <pre class="code" data-file="solutions/05_swap.cpp" data-lines="5-7" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0;&#10;    cin &gt;&gt; a &gt;&gt; b;&#10;    cout &lt;&lt; b &lt;&lt; &quot; &quot; &lt;&lt; a &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln">    <span class="k">int</span> a = <span class="m">0</span>, b = <span class="m">0</span>;</span><span class="ln l2">    cin &gt;&gt; a &gt;&gt; b;</span><span class="ln l3">    cout &lt;&lt; b &lt;&lt; <span class="s">" "</span> &lt;&lt; a &lt;&lt; endl;</span></pre></div>
@@ -1138,15 +1138,15 @@ I can code</pre></div>
 </section>
 
 <!-- card -->
-<section id="page-20" class="slide lay-try" aria-label="读入年龄和身高">
+<section id="page-20" class="slide lay-try" aria-label="输入年龄和身高">
   <div class="band r"><b>动手<br>写一写</b><span>两句 cout，每句一行。</span></div>
   <div class="turn">
     <h2 class="r d1">我的信息卡</h2>
-    <p class="say r d1">一行读入年龄和身高，都是整数，用空格隔开。分两行输出。</p>
+    <p class="say r d1">一行输入年龄和身高，都是整数，用空格隔开。分两行输出。</p>
     <div class="sheet r d2"><small>输入 12 150，输出</small><pre>Age 12
 Height 150</pre></div>
   </div>
-  <a class="ide r d3" data-code="// 【我的信息卡】&#10;// 一行读入年龄和身高，都是整数，用空格隔开。分两行输出。&#10;// 例如输入：12 150&#10;// 应该输出（每个一行）：Age 12、Height 150&#10;// 提示：两句 cout，每句一行。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int age = 0, height = 0;&#10;    cin &gt;&gt; age &gt;&gt; height;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a>
+  <a class="ide r d3" data-code="// 【我的信息卡】&#10;// 一行输入年龄和身高，都是整数，用空格隔开。分两行输出。&#10;// 例如输入：12 150&#10;// 应该输出（每个一行）：Age 12、Height 150&#10;// 提示：两句 cout，每句一行。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int age = 0, height = 0;&#10;    cin &gt;&gt; age &gt;&gt; height;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a>
 </section>
 
 <!-- mistakes -->
@@ -1176,9 +1176,9 @@ Height 150</pre></div>
 <section id="page-23" class="slide clay lay-notes challenge" aria-label="换一种日期写法" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">换一种<br>日期写法</h2>
-  <p class="say r d2">一行读入年、月、日，都是整数，用空格隔开。改成“月/日/年”的样子输出，<b>中间不要有空格</b>。</p>
+  <p class="say r d2">一行输入年、月、日，都是整数，用空格隔开。改成“月/日/年”的样子输出，<b>中间不要有空格</b>。</p>
   <div class="slip tilt2 r d3 short" style="width:640px"><small>输入</small><pre>2026 11 2</pre><small>输出</small><pre>11/2/2026</pre></div>
-  <div class="go r d3"><a class="ide" data-code="// 【换一种日期写法】&#10;// 一行读入年、月、日，都是整数，用空格隔开。&#10;// 改成“月/日/年”的样子输出，中间不要有空格。&#10;// 例如输入：2026 11 2&#10;// 应该输出：11/2/2026&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int year = 0, month = 0, day = 0;&#10;    cin &gt;&gt; year &gt;&gt; month &gt;&gt; day;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="go r d3"><a class="ide" data-code="// 【换一种日期写法】&#10;// 一行输入年、月、日，都是整数，用空格隔开。&#10;// 改成“月/日/年”的样子输出，中间不要有空格。&#10;// 例如输入：2026 11 2&#10;// 应该输出：11/2/2026&#10;// ↓ 从这里开始写&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int year = 0, month = 0, day = 0;&#10;    cin &gt;&gt; year &gt;&gt; month &gt;&gt; day;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
   <div class="foot"></div>
 </section>
 
@@ -1187,7 +1187,7 @@ Height 150</pre></div>
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>三个数读进三个盒子，起始程序已经写好了。重点是怎么输出。</span></p>
-    <p class="step s2"><i>提示 2</i><span>输出的顺序不用和读入一样，想想先送哪个盒子。</span></p>
+    <p class="step s2"><i>提示 2</i><span>输出的顺序不用和输入一样，想想先送哪个盒子。</span></p>
     <p class="step s3"><i>提示 3</i><span>斜杠也是文字，要放在引号里，用 &lt;&lt; 接在两个盒子中间。</span></p>
   </div>
   <div class="foot"></div>
@@ -1209,7 +1209,7 @@ Height 150</pre></div>
   <div class="hints qa">
     <p><i>Q1</i><span>程序运行到一半停住不动了，为什么？<em class="step s2" style="display:block">运行到 cin 停下来等你打字。打完按回车，后面的行才接着运行。</em></span></p>
     <p><i>Q2</i><span>a 是 12，cout &lt;&lt; a &lt;&lt; a; 和中间加上 " " 有什么不同？<em class="step s3" style="display:block">前一句输出 1212，像一个数；加上 " " 才是 12 12。</em></span></p>
-    <p><i>Q3</i><span>读入年级和班级（5 3），输出 Grade 5 Class 3，怎么写？<em class="step s4" style="display:block">cin &gt;&gt; g &gt;&gt; c; 再输出 "Grade " &lt;&lt; g &lt;&lt; " Class " &lt;&lt; c</em></span></p>
+    <p><i>Q3</i><span>输入年级和班级（5 3），输出 Grade 5 Class 3，怎么写？<em class="step s4" style="display:block">cin &gt;&gt; g &gt;&gt; c; 再输出 "Grade " &lt;&lt; g &lt;&lt; " Class " &lt;&lt; c</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>

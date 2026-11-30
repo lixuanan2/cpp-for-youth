@@ -67,7 +67,7 @@
   <div class="band r"><b>动手<br>改一改</b><span>for 不用动，只换筛子。</span></div>
   <div class="turn">
     <h2 class="r d1">筛出 3 的倍数</h2>
-    <p class="say r d1">读入整数 n。输出 1 到 n 里 3 的倍数，每个数占一行。</p>
+    <p class="say r d1">输入整数 n。输出 1 到 n 里 3 的倍数，每个数占一行。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 10</small><pre>3
 6
 9</pre></div><div><small>输入 2</small><pre class="muted" style="font-weight:400;font-size:40px;line-height:78px">什么也没有</pre></div></div>
@@ -80,7 +80,7 @@
   <div class="band r"><b>动手<br>改一改</b><span>27 % 10 是 7。一个数除以 10 的余数，就是它的个位。</span></div>
   <div class="turn">
     <h2 class="r d1">个位是 7</h2>
-    <p class="say r d1">读入整数 n。输出 1 到 n 里个位是 7 的数，每个数占一行。</p>
+    <p class="say r d1">输入整数 n。输出 1 到 n 里个位是 7 的数，每个数占一行。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 30</small><pre>7
 17
 27</pre></div><div><small>输入 6</small><pre class="muted" style="font-weight:400;font-size:40px;line-height:78px">什么也没有</pre></div></div>
@@ -129,7 +129,7 @@ Clap!
   <div class="band r"><b>动手<br>改一改</b><span>三选一，用第 4 课的 else if。</span></div>
   <div class="turn">
     <h2 class="r d1">拍手和跺脚</h2>
-    <p class="say r d1">读入整数 n。从 1 数到 n：7 的倍数输出 Clap!；<b>不是 7 的倍数</b>但个位是 7，输出 Stomp!；其余输出这个数。</p>
+    <p class="say r d1">输入整数 n。从 1 数到 n：7 的倍数输出 Clap!；<b>不是 7 的倍数</b>但个位是 7，输出 Stomp!；其余输出这个数。</p>
     <div class="sheet r d2"><small>输入 17，最后四行</small><pre>Clap!
 15
 16
@@ -180,7 +180,7 @@ for (int i = 1; i &lt;= n; i++) {
   <div class="band r"><b>动手<br>改一改</b><span>要同时满足两头，想想第 5 课的 &amp;&amp;。</span></div>
   <div class="turn">
     <h2 class="r d1">能坐过山车吗？</h2>
-    <p class="say r d1">先读入 n，再读入 n 个身高，都是整数。输出 120 到 200 之间的身高，<b>包含 120 和 200</b>，每个数占一行。</p>
+    <p class="say r d1">先输入 n，再输入 n 个身高，都是整数。输出 120 到 200 之间的身高，<b>包含 120 和 200</b>，每个数占一行。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 4，再输入 100 130 200 210</small><pre>130
 200</pre></div><div><small>输入 1，再输入 119</small><pre class="muted" style="font-weight:400;font-size:40px;line-height:78px">什么也没有</pre></div></div>
   </div>
@@ -233,7 +233,7 @@ No</pre></div>
 <section class="slide clay lay-notes challenge" aria-label="找因数" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">n 的<br>所有因数</h2>
-  <p class="say r d2">读入一个正整数 n。从小到大输出 n 的所有因数，每个数占一行。</p>
+  <p class="say r d2">输入一个正整数 n。从小到大输出 n 的所有因数，每个数占一行。</p>
   <div class="slip tilt2 r d3" style="width:660px"><small>规则</small><div style="font:700 44px/1.6 var(--text)">n 能被谁整除<br>谁就是 n 的因数</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:24px"><div><small>输入 12，输出</small><pre>1
 2
 3
@@ -264,7 +264,7 @@ No</pre></div>
   <div class="hints qa">
     <p><i>Q1</i><span>逢七拍手为什么用 ||，不用 &amp;&amp;？<em class="step s2" style="display:block">两种情况满足一个就拍；用 &amp;&amp; 要同时满足，1 到 30 只有 7 会拍。</em></span></p>
     <p><i>Q2</i><span>把 cout &lt;&lt; x 挪到 if 外面（还在循环里），有什么不同？<em class="step s3" style="display:block">每个数都会输出，筛子就没用了。</em></span></p>
-    <p><i>Q3</i><span>读入 n 个数，只输出负数，怎么写？<em class="step s4" style="display:block">循环里读 x，if (x &lt; 0) 就输出 x。</em></span></p>
+    <p><i>Q3</i><span>输入 n 个数，只输出负数，怎么写？<em class="step s4" style="display:block">循环里读 x，if (x &lt; 0) 就输出 x。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>

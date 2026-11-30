@@ -101,7 +101,7 @@
   <div class="band r"><b>动手<br>改一改</b><span>从 max 开始，比赛规则反过来：谁小谁上台。</span></div>
   <div class="turn">
     <h2 class="r d1">找最小值</h2>
-    <p class="say r d1">先读入正整数 n，再读入 n 个整数。输出最小的数。</p>
+    <p class="say r d1">先输入正整数 n，再输入 n 个整数。输出最小的数。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 3，再输入 -4 -2 -8</small><pre>-8</pre></div><div><small>输入 3，再输入 7 7 7</small><pre>7</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/02_min.cpp">▶ 在 IDE 开始改</a>
@@ -137,7 +137,7 @@ cout &lt;&lt; best &lt;&lt; endl;</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 max 开始。一个擂台不够，就摆两个。</span></div>
   <div class="turn">
     <h2 class="r d1">相差多少？</h2>
-    <p class="say r d1">先读入正整数 n，再读入 n 个整数。输出最大值减最小值。</p>
+    <p class="say r d1">先输入正整数 n，再输入 n 个整数。输出最大值减最小值。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 3，再输入 -4 -2 -8</small><pre>6</pre></div><div><small>输入 1，再输入 5</small><pre>0</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/03_gap.cpp">▶ 在 IDE 开始改</a>
@@ -192,7 +192,7 @@ cout &lt;&lt; pos &lt;&lt; endl;</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 pos 开始。这回要最小的，并列时留第一个。</span></div>
   <div class="turn">
     <h2 class="r d1">最矮的是第几个？</h2>
-    <p class="say r d1">先读入正整数 n，再读入 n 个整数。第一行输出最小的数，第二行输出它是第几个。</p>
+    <p class="say r d1">先输入正整数 n，再输入 n 个整数。第一行输出最小的数，第二行输出它是第几个。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 4，再输入 7 2 5 2</small><pre>2
 2</pre></div><div><small>输入 1，再输入 -5</small><pre>-5
 1</pre></div></div>
@@ -246,7 +246,7 @@ cout &lt;&lt; pos &lt;&lt; endl;</pre></div>
 <section class="slide clay lay-notes challenge" aria-label="评委打分" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">评委<br>打分</h2>
-  <p class="say r d2">第一行读入 n，至少是 3，第二行读入 n 个分数，都是整数。去掉一个最高分和一个最低分，输出其余分数的平均分，<b>不是整数时带小数</b>，比如 2.5。</p>
+  <p class="say r d2">第一行输入 n，至少是 3，第二行输入 n 个分数，都是整数。去掉一个最高分和一个最低分，输出其余分数的平均分，<b>不是整数时带小数</b>，比如 2.5。</p>
   <div class="slip tilt2 r d3 short" style="width:640px"><small>输入</small><pre>5
 9 7 8 10 6</pre><small>输出</small><pre>8</pre><small>输入 4，再输入 1 2 3 4</small><pre>2.5</pre><small>输入 3，再输入 5 5 5</small><pre>5</pre></div>
   <div class="go r d3"><a class="ide" data-code-file="starter/06_judges.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
@@ -272,7 +272,7 @@ cout &lt;&lt; pos &lt;&lt; endl;</pre></div>
   <div class="hints qa">
     <p><i>Q1</i><span>找最小值，为什么只要把 &gt; 改成 &lt;，别的都不用动？<em class="step s2" style="display:block">擂台的办法一样，只是“赢”反过来了：更小的才换上台。</em></span></p>
     <p><i>Q2</i><span>去掉 if，只留 best = x;，结果有什么不同？<em class="step s3" style="display:block">每个数都会上台，最后输出的是最后一个数，不一定最大。</em></span></p>
-    <p><i>Q3</i><span>读入 n 个跑步时间，找最快的，要改哪里？<em class="step s4" style="display:block">最快就是时间最少：比较写成 x &lt; best。</em></span></p>
+    <p><i>Q3</i><span>输入 n 个跑步时间，找最快的，要改哪里？<em class="step s4" style="display:block">最快就是时间最少：比较写成 x &lt; best。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>

@@ -113,7 +113,7 @@
   <div class="band r"><b>动手<br>改一改</b><span>从 sum 开始。不是每个数都放进罐子，加一个筛子。</span></div>
   <div class="turn">
     <h2 class="r d1">偶数的和</h2>
-    <p class="say r d1">读入整数 n。输出 1 到 n 里所有偶数的和。</p>
+    <p class="say r d1">输入整数 n。输出 1 到 n 里所有偶数的和。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 6（2 + 4 + 6）</small><pre>12</pre></div><div><small>输入 1（没有偶数）</small><pre>0</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/02_even_sum.cpp">▶ 在 IDE 开始改</a>
@@ -124,7 +124,7 @@
   <div class="band r"><b>动手<br>改一改</b><span>也从 sum 开始。这回放进罐子的，是读进来的数。</span></div>
   <div class="turn">
     <h2 class="r d1">全班总分</h2>
-    <p class="say r d1">先读入 n，再读入 n 个成绩，都是整数。输出总分。</p>
+    <p class="say r d1">先输入 n，再输入 n 个成绩，都是整数。输出总分。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 3，再输入 80 85 90</small><pre>255</pre></div><div><small>输入 0</small><pre>0</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/03_class_total.cpp">▶ 在 IDE 开始改</a>
@@ -199,7 +199,7 @@ cout &lt;&lt; count &lt;&lt; endl;</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 none 开始，改筛子，改最后说的话。</span></div>
   <div class="turn">
     <h2 class="r d1">7 的倍数在哪？</h2>
-    <p class="say r d1">读入整数 n。输出 1 到 n 里 7 的倍数，每个数占一行。<b>一个也没有，就输出一次 None</b>。</p>
+    <p class="say r d1">输入整数 n。输出 1 到 n 里 7 的倍数，每个数占一行。<b>一个也没有，就输出一次 None</b>。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 15</small><pre>7
 14</pre></div><div><small>输入 6</small><pre>None</pre></div></div>
   </div>
@@ -211,7 +211,7 @@ cout &lt;&lt; count &lt;&lt; endl;</pre></div>
   <div class="band r"><b>动手<br>改一改</b><span>从 count 开始。这回要数的，是读进来的数。</span></div>
   <div class="turn">
     <h2 class="r d1">几个人达标？</h2>
-    <p class="say r d1">先读入 n，再读入 n 个跳绳成绩，都是整数。<b>100 下及以上算达标</b>，输出达标人数。</p>
+    <p class="say r d1">先输入 n，再输入 n 个跳绳成绩，都是整数。<b>100 下及以上算达标</b>，输出达标人数。</p>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 4，再输入 120 95 100 80</small><pre>2</pre></div><div><small>输入 2，再输入 0 99</small><pre>0</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/08_reach_count.cpp">▶ 在 IDE 开始改</a>
@@ -305,7 +305,7 @@ cout &lt;&lt; count &lt;&lt; endl;</pre></div>
 <section class="slide clay lay-notes challenge" aria-label="几位数，各位加起来" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">拆开<br>一个数</h2>
-  <p class="say r d2">读入一个正整数 n。第一行输出 n 有几位，第二行输出各位数字的和。</p>
+  <p class="say r d2">输入一个正整数 n。第一行输出 n 有几位，第二行输出各位数字的和。</p>
   <div class="slip tilt2 r d3 short" style="width:640px"><small>输入 1234，输出</small><pre>4
 10</pre><small>输入 7，输出</small><pre>1
 7</pre></div>
@@ -332,7 +332,7 @@ cout &lt;&lt; count &lt;&lt; endl;</pre></div>
   <div class="hints qa">
     <p><i>Q1</i><span>为什么人数 n 是 0 时，不能算平均分？<em class="step s2" style="display:block">平均分要除以 n，除以 0 没有正确答案。</em></span></p>
     <p><i>Q2</i><span>total += i 写成 total += 1，输入 4 有什么不同？<em class="step s3" style="display:block">原来是 1 + 2 + 3 + 4 = 10；写成 += 1 就成了数个数，得 4。</em></span></p>
-    <p><i>Q3</i><span>读入 n 个数，数有几个负数，一个也没有就输出 None，怎么写？<em class="step s4" style="display:block">count 先放 0，x &lt; 0 就 count++；最后还是 0 就输出 None。</em></span></p>
+    <p><i>Q3</i><span>输入 n 个数，数有几个负数，一个也没有就输出 None，怎么写？<em class="step s4" style="display:block">count 先放 0，x &lt; 0 就 count++；最后还是 0 就输出 None。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>
