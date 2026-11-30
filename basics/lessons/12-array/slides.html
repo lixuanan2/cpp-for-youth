@@ -146,13 +146,14 @@
 </section>
 
 <!-- quiz: last index -->
-<section class="slide lay-ask" aria-label="小测：倒数第二个">
+<section class="slide lay-columns" aria-label="小测：倒数第二个">
   <h2 class="t r">小测：读入了 n 个数，倒数第二个是？</h2>
+  <p class="say r d1">n 至少是 2。</p>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！最后一个是 a[n - 1]，再往前一个是 a[n - 2]。"><i>1</i>a[n - 2]</button>
     <button type="button" data-fb="a[n - 1] 是最后一个。"><i>2</i>a[n - 1]</button>
     <button type="button" data-fb="a[2] 是第 3 个，只有 n 是 4 时才碰巧对。"><i>3</i>a[2]</button>
-    <button type="button" data-fb="a[n] 是下一个空盒子，没有存数。"><i>4</i>a[n]</button>
+    <button type="button" data-fb="a[n] 在最后一个数后面，没有读进数。"><i>4</i>a[n]</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -173,7 +174,7 @@
 
 <section class="slide lay-columns" aria-label="小测：回顾第 9 课">
   <h2 class="t r">回顾第 9 课：循环后 total 是几？</h2>
-  <p class="r d1 out" style="font:700 44px/1.5 var(--code)">int a[4] = {4, 7, 2, 5};<br>for (int i = 0; i &lt; 4; i++) total += a[i];</p>
+  <p class="r d1 out" style="font:700 44px/1.5 var(--code)">int a[4] = {4, 7, 2, 5};<br>int total = 0;<br>for (int i = 0; i &lt; 4; i++) total += a[i];</p>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！4 + 7 + 2 + 5 = 18。累加的写法没变，只是加的数从数组里取。"><i>1</i>18</button>
     <button type="button" data-fb="i 也会是 3，别漏了最后的 5。"><i>2</i>13</button>

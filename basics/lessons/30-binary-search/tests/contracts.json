@@ -30,6 +30,11 @@
     "expected": "tests/01_guess-06.out"
   },
   {
+    "source": "solutions/01_guess.cpp",
+    "input": "tests/01_guess-07.in",
+    "expected": "tests/01_guess-07.out"
+  },
+  {
     "source": "solutions/02_count.cpp",
     "input": "tests/02_count-01.in",
     "expected": "tests/02_count-01.out"
@@ -58,6 +63,11 @@
     "source": "solutions/02_count.cpp",
     "input": "tests/02_count-06.in",
     "expected": "tests/02_count-06.out"
+  },
+  {
+    "source": "solutions/02_count.cpp",
+    "input": "tests/02_count-07.in",
+    "expected": "tests/02_count-07.out"
   },
   {
     "source": "solutions/03_find.cpp",

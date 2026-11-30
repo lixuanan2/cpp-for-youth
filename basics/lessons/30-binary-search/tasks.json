@@ -5,7 +5,7 @@
     "page": 3,
     "starter": "starter/01_guess.cpp",
     "solution": "solutions/01_guess.cpp",
-    "scope": "两个整数 n 和 s，1 ≤ s ≤ n",
+    "scope": "两个整数 n 和 s，1 ≤ s ≤ n，n 不超过 1000000",
     "sample_input": "100 37\n",
     "sample_output": "50\n25\n37\n",
     "description": "每次猜 lo 和 hi 的中间，输出每一次猜的数。"

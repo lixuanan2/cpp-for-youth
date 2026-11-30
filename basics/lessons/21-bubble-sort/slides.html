@@ -167,7 +167,7 @@
   <div class="editor"><div class="tab">sort.cpp（只阅读）</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 1; pass++) {&#10;        for (int j = 0; j &lt; n - pass; j++) {&#10;            if (a[j] &gt; a[j + 1]) {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 11" data-light="1:2">        for (int j = 0; j &lt; n - pass; j++) {</pre></div>
   <div class="turns">
-    <p class="say only1">输入 3，再输入 3 1 2，屏幕上是什么？</p>
+    <p class="say only1">数组开的是 int a[20] = {};<br>输入 3，再输入 3 1 2，屏幕上是什么？</p>
     <p class="say only2">第一轮 j 走到 2，要比 a[2] 和 a[3]。可是只读了 3 个数，a[3] 里是 = {} 放的 0。</p>
     <p class="say step s3">3 被换到了读入的数据后面，原本不属于输入的 0 被换了进来。数据丢了一个，还多了一个不该有的数。<br>写 a[j + 1] 时要算清楚：j 最大只能到 n - 2，再减去已经排好的。</p>
   </div>
