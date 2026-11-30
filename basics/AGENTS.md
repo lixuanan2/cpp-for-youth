@@ -19,7 +19,7 @@
 - `template/layouts.css`：8 种版式（封面、便签、代码走一遍、猜一猜、分栏、动手、提问、提示），从 Python 课同步来。有页写了版式的课，构建时把它内联进去；没有的课不带它。版式怎么写见 [PROMPT.md](PROMPT.md) 的“版式和格子”。
 - `course.json`：课程路线。有 `id` 的已做好，其余是首页显示的规划中课程。上下集各占一行。全部页都换成版式写法的课加 `"structured": true`。
 - `site.json`：网站名称、首页文字、语言、IDE 平台和谢谢页的文案、链接。换 IDE 只改这里。谢谢页加链接就在 `thanks.links` 加一项，图标放 `template/icons/`。
-- `pdf.json`：每份 `dist/<课>/slides.pdf` 照哪一版页面打印、PDF 本身的哈希，由 `build.py --pdf` 写，不要手改。`check.py` 比对它，PDF 跟不上页面就报错。
+- `pdf.json`：每份 `dist/<课>/slides.pdf` 照哪一版页面打印、PDF 本身的哈希，由 `build.py --pdf` 写，不要手改。`check.py` 比对它，PDF 跟不上页面就报错。打印后 `build.py` 把 PDF 里指向本机的 `file://` 链接换回相对地址；`check.py` 查每份 PDF 里没有本机路径，链接都打得开。
 - `dist/`：生成结果，提交进仓库，不要手改。
 
 ## 命令
