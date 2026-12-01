@@ -1,0 +1,111 @@
+[
+  {
+    "source": "solutions/01_write.cpp",
+    "input": "tests/01_write-01.in",
+    "expected": "tests/01_write-01.out"
+  },
+  {
+    "source": "solutions/02_read.cpp",
+    "input": "tests/02_read-01.in",
+    "expected": "tests/02_read-01.out"
+  },
+  {
+    "source": "solutions/04_save_load.cpp",
+    "input": "tests/04_save_load-01.in",
+    "expected": "tests/04_save_load-01.out"
+  },
+  {
+    "source": "solutions/05_three_runs.cpp",
+    "input": "tests/05_three_runs-01.in",
+    "expected": "tests/05_three_runs-01.out"
+  },
+  {
+    "source": "solutions/07_sum.cpp",
+    "input": "tests/07_sum-01.in",
+    "expected": "tests/07_sum-01.out"
+  },
+  {
+    "source": "solutions/08_names.cpp",
+    "input": "tests/08_names-01.in",
+    "expected": "tests/08_names-01.out"
+  },
+  {
+    "source": "solutions/03_two_scores.cpp",
+    "input": "tests/03_two_scores-01.in",
+    "expected": "tests/03_two_scores-01.out",
+    "then": [
+      {
+        "input": "tests/03_two_scores-02.in",
+        "expected": "tests/03_two_scores-02.out"
+      }
+    ]
+  },
+  {
+    "source": "solutions/03_two_scores.cpp",
+    "input": "tests/03_two_scores-03.in",
+    "expected": "tests/03_two_scores-03.out"
+  },
+  {
+    "source": "solutions/03_two_scores.cpp",
+    "input": "tests/03_two_scores-04.in",
+    "expected": "tests/03_two_scores-04.out"
+  },
+  {
+    "source": "solutions/06_book.cpp",
+    "input": "tests/06_book-01.in",
+    "expected": "tests/06_book-01.out",
+    "then": [
+      {
+        "input": "tests/06_book-02.in",
+        "expected": "tests/06_book-02.out"
+      },
+      {
+        "input": "tests/06_book-03.in",
+        "expected": "tests/06_book-03.out"
+      }
+    ]
+  },
+  {
+    "source": "solutions/06_book.cpp",
+    "input": "tests/06_book-04.in",
+    "expected": "tests/06_book-04.out",
+    "then": [
+      {
+        "input": "tests/06_book-05.in",
+        "expected": "tests/06_book-05.out"
+      }
+    ]
+  },
+  {
+    "source": "solutions/09_best.cpp",
+    "input": "tests/09_best-01.in",
+    "expected": "tests/09_best-01.out",
+    "then": [
+      {
+        "input": "tests/09_best-02.in",
+        "expected": "tests/09_best-02.out"
+      }
+    ]
+  },
+  {
+    "source": "solutions/09_best.cpp",
+    "input": "tests/09_best-03.in",
+    "expected": "tests/09_best-03.out",
+    "then": [
+      {
+        "input": "tests/09_best-04.in",
+        "expected": "tests/09_best-04.out"
+      }
+    ]
+  },
+  {
+    "source": "solutions/09_best.cpp",
+    "input": "tests/09_best-05.in",
+    "expected": "tests/09_best-05.out"
+  },
+  {
+    "source": "solutions/09_best.cpp",
+    "input": "tests/09_best-06.in",
+    "expected": "tests/09_best-06.out"
+  }
+]
