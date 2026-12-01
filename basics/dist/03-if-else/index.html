@@ -1133,13 +1133,13 @@ dialog p{color:var(--muted);font-size:15px}
 <!-- negative trap -->
 <section id="page-19" class="slide lay-ask" aria-label="小测：负奇数">
   <h2 class="t r">小测：这样判断奇数，输入哪个会答错？</h2>
-  <div class="editor r d2" style="--fs:45px"><div class="tab">odd.cpp（只阅读，这样写有问题）</div>
+  <div class="editor r d2" style="width:840px;--fs:36px"><div class="tab">odd.cpp（只阅读，这样写有问题）</div>
 <pre class="code" data-file="solutions/demo_odd.cpp" data-lines="7-11" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    if (n % 2 == 1) {&#10;        cout &lt;&lt; &quot;Odd&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Even&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6"><span class="ln">    <span class="k">if</span> (n % <span class="m">2</span> == <span class="m">1</span>) {</span><span class="ln">        cout &lt;&lt; <span class="s">"Odd"</span> &lt;&lt; endl;</span><span class="ln">    } <span class="k">else</span> {</span><span class="ln">        cout &lt;&lt; <span class="s">"Even"</span> &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
   <div class="quiz r d1" data-right="3">
     <button type="button" data-fb="7 % 2 是 1，输出 Odd，是对的。"><i>1</i>7</button>
     <button type="button" data-fb="0 % 2 是 0，走 else，输出 Even，是对的。"><i>2</i>0</button>
     <button type="button" data-fb="-4 % 2 是 0，输出 Even，是对的。负数不一定会错。"><i>3</i>-4</button>
-    <button type="button" data-fb="答对了！C++ 里 -3 % 2 是 -1，不是 1，走了 else。写 n % 2 == 0 就没有这个问题。"><i>4</i>-3</button>
+    <button type="button" data-fb="答对了！C++ 里 -3 % 2 是 -1，走了 else。写 n % 2 == 0 就没事。"><i>4</i>-3</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

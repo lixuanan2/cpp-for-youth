@@ -1077,12 +1077,12 @@ dialog p{color:var(--muted);font-size:15px}
 <section id="page-16" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;struct Record {&#10;    int id;&#10;    int score;&#10;};&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    Record s[100];&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; s[i].id &gt;&gt; s[i].score;&#10;    }&#10;    int best = 0;&#10;    for (int i = 1; i &lt; n; i++) {&#10;        if (s[i].score &lt; s[0].score) {&#10;            best = i;&#10;        }&#10;    }&#10;    cout &lt;&lt; s[best].id &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：哪三个分数会答错">
   <h2 class="t r">找错：哪三个分数会让它答错？再点出那一行</h2>
   <div class="editor r d1" style="--fs:43px"><div class="tab">想找最低分的编号（只阅读）</div>
-<pre class="code pick" data-bug="3" data-yes="找到了！只和第一张比，80 也比 85 低，把 70 换掉了。要写 s[best]。" data-no="这一行没有问题。想一想：新卡片应该和谁比？"><span class="ln"><span class="k">int</span> best = <span class="m">0</span>;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt; n; i++) {</span><span class="ln">    <span class="k">if</span> (s[i].score &lt; s[<span class="m">0</span>].score) {</span><span class="ln">        best = i;</span><span class="ln">    }</span><span class="ln">}</span><span class="ln">cout &lt;&lt; s[best].id &lt;&lt; endl;</span></pre></div>
+<pre class="code pick" data-bug="3" data-yes="找到了！只和第一张比，80 把 70 换掉了。要写 s[best]。" data-no="这一行没有问题。想一想：新卡片应该和谁比？"><span class="ln"><span class="k">int</span> best = <span class="m">0</span>;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt; n; i++) {</span><span class="ln">    <span class="k">if</span> (s[i].score &lt; s[<span class="m">0</span>].score) {</span><span class="ln">        best = i;</span><span class="ln">    }</span><span class="ln">}</span><span class="ln">cout &lt;&lt; s[best].id &lt;&lt; endl;</span></pre></div>
   <div class="quiz r d2" data-right="3">
     <button type="button" data-fb="后面没有比第一张低的，它答第一张，是对的。"><i>1</i>70、85、80</button>
     <button type="button" data-fb="最后一张就是最低的，它答第三张，是对的。"><i>2</i>85、80、70</button>
     <button type="button" data-fb="只有 70 比第一张低，它答第三张，是对的。"><i>3</i>85、90、70</button>
-    <button type="button" data-fb="对！最低的是第二张的 70，它却答第三张。再点出有问题的那一行。"><i>4</i>85、70、80</button>
+    <button type="button" data-fb="对！该答第二张的 70，它答第三张。再点那一行。"><i>4</i>85、70、80</button>
   </div>
   <p class="fb" data-empty="先点输入，再点代码里的一行"></p>
   <div class="foot"></div>
