@@ -249,7 +249,7 @@
   <div class="ledger" style="--key:600px;--mid:600px">
     <div class="r d1" style="padding:26px 0 28px"><code style="font-size:44px">int a[3] = {1,2,3,4};</code><b style="font-size:44px">int a[4] = {1,2,3,4};</b><span>大括号里的数不能比盒子多</span></div>
     <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a[n];</code><b style="font-size:44px">cout &lt;&lt; a[n - 1];</b><span>第 n 个的下标是 n - 1</span></div>
-    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a;</code><b style="font-size:44px">cout &lt;&lt; a[i];</b><span>整排输出得到的是位置，要用循环一个个输出</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a;</code><b style="font-size:44px">cout &lt;&lt; a[i];</b><span>能运行，得到的却是位置，要用循环一个个输出</span></div>
   </div>
   <div class="foot"></div>
 </section>
@@ -270,24 +270,11 @@
   <div class="foot"></div>
 </section>
 
-<!-- cout whole array -->
-<section class="slide lay-predict" aria-label="数组不能一次输出" style="--predict-code:1000px">
-  <h2 class="t r">一次输出整排？不行</h2>
-  <div class="editor r d1" style="width:1000px"><div class="tab">whole.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a[3] = {4, 7, 2};&#10;    for (int i = 0; i &lt; 3; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4" data-light="2:1">    int a[3] = {4, 7, 2};
-    cout &lt;&lt; a &lt;&lt; endl;</pre></div>
-  <p class="say r d3">能运行，也没有 error，可是不会输出 4、7、2。这一串是盒子在内存里的位置。<br>想看里面的数，就用循环一个一个输出。</p>
-  <div class="answer">
-    <div class="slip tilt r d2 short" style="margin-right:16px"><small>屏幕上，每台电脑都可能不同</small><pre>0x16b98e578</pre></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- bug hunt -->
 <section class="slide dark lay-ask" aria-label="找错：下标写死了">
   <h2 class="t r">找错：哪一行有问题？</h2>
   <div class="editor r d1"><div class="tab">forward.cpp（只阅读）</div>
-<pre class="code pick" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[100] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" data-bug="2" data-yes="找到了！每一轮都读进 a[0]，前面的数被盖掉，别的盒子还是 0。要写成 a[i]。" data-no="这一行没有问题。想一想：读到的数都放进哪个盒子了？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cin &gt;&gt; a[<span class="m">0</span>];</span><span class="ln">    }</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cout &lt;&lt; a[i] &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
+<pre class="code pick" data-bug="2" data-yes="找到了！每一轮都读进 a[0]，前面的数被盖掉，别的盒子还是 0。要写成 a[i]。" data-no="这一行没有问题。想一想：读到的数都放进哪个盒子了？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cin &gt;&gt; a[<span class="m">0</span>];</span><span class="ln">    }</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cout &lt;&lt; a[i] &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
   <p class="say r d2">这段程序想原样输出。<br>输入 3，再输入 4 7 2，屏幕上是 2、0、0。<br>点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
   <div class="foot"></div>

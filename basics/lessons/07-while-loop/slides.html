@@ -82,7 +82,7 @@ while (a &gt; 1) {
     a = a / 2;
 }</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！每轮先输出再减半。a 变成 1 时 1 &gt; 1 不成立，1 没机会输出。"><i>1</i>8 4 2</button>
+    <button type="button" data-fb="答对了！先输出再减半。1 &gt; 1 不成立，1 没机会输出。"><i>1</i>8 4 2</button>
     <button type="button" data-fb="这是原来的顺序：先减半再输出。现在第一个输出的是 8。"><i>2</i>4 2 1</button>
     <button type="button" data-fb="a 变成 1 以后，条件 1 &gt; 1 不成立，不会再进大括号输出 1。"><i>3</i>8 4 2 1</button>
     <button type="button" data-fb="第一轮还没减半就输出了，所以有 8。"><i>4</i>4 2</button>
@@ -183,8 +183,8 @@ while (guess != 7) {
 }
 cout &lt;&lt; "Open!" &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！7 != 7 一开始就不成立，大括号一次也不运行。原来先放 0，就是为了能进循环。"><i>1</i>直接输出 Open!</button>
-    <button type="button" data-fb="想问一次，要先进大括号。可是进大括号之前就要查条件，7 != 7 不成立。"><i>2</i>问一次，再输出 Open!</button>
+    <button type="button" data-fb="答对了！7 != 7 不成立，进不去。先放 0 就是为了进循环。"><i>1</i>直接输出 Open!</button>
+    <button type="button" data-fb="想问一次，要先进大括号。可 7 != 7 不成立，进不去。"><i>2</i>问一次，再输出 Open!</button>
     <button type="button" data-fb="条件一开始就不成立，大括号一次也不运行，所以不会一直问。"><i>3</i>一直输出 Password?</button>
     <button type="button" data-fb="循环没有运行，但循环后面的第 10 行还是要运行的。"><i>4</i>什么也不输出</button>
   </div>
@@ -223,6 +223,25 @@ cout &lt;&lt; "Open!" &lt;&lt; endl;</pre></div>
   <div class="foot"></div>
 </section>
 
+<!-- review lesson 6 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 6 课">
+  <h2 class="t r">回顾第 6 课：哪个 for 和它输出一样？</h2>
+  <div class="editor r d2" style="width:700px"><div class="tab">右边的 for 里只有 cout</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int i = 9;&#10;    while (i &gt; 1) {&#10;        i -= 4;&#10;        cout &lt;&lt; i &lt;&lt; &quot; &quot;;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int i = 9;
+while (i &gt; 1) {
+    i -= 4;
+    cout &lt;&lt; i &lt;&lt; " ";
+}</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="这个 for 先输出再减，输出 9 5。这段 while 是先减再输出。"><i>1</i>int i = 9; i &gt; 1; i -= 4</button>
+    <button type="button" data-fb="答对了！while 先减再输出，是 5 1。for 要从 5 开始，1 也输出。"><i>2</i>int i = 5; i &gt;= 1; i -= 4</button>
+    <button type="button" data-fb="1 &gt; 1 不成立，少了 1，只输出 5。"><i>3</i>int i = 5; i &gt; 1; i -= 4</button>
+    <button type="button" data-fb="多了开头的 9，输出 9 5 1。"><i>4</i>int i = 9; i &gt;= 1; i -= 4</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
 <!-- skip -->
 <section class="slide lay-try" aria-label="隔一个倒着数">
   <div class="band r"><b>动手<br>改一改</b><span>起点、条件、更新都要动。i -= 2 是每轮减 2。</span></div>
@@ -253,7 +272,7 @@ cout &lt;&lt; "Done" &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="2">
     <button type="button" data-fb="5 减 2 两次是 1，1 != 0 还成立，还要接着转。"><i>1</i>转 2 轮后输出 Done</button>
     <button type="button" data-fb="第 3 轮后 n 是 -1，-1 != 0 也成立。"><i>2</i>转 3 轮后输出 Done</button>
-    <button type="button" data-fb="答对了！n 是 5、3、1、-1……正好跳过了 0，n != 0 一直成立。写成 n &gt; 0 才停得下来。"><i>3</i>停不下来</button>
+    <button type="button" data-fb="答对了！5、3、1、-1……跳过了 0。写 n &gt; 0 才停得下来。"><i>3</i>停不下来</button>
     <button type="button" data-fb="5 != 0 成立，可以进大括号。"><i>4</i>一次也不转</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>

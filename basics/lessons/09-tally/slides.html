@@ -218,34 +218,36 @@ cout &lt;&lt; count &lt;&lt; endl;</pre></div>
 </section>
 
 <!-- predict average -->
-<section class="slide dark lay-predict" aria-label="预测：平均分" data-chapter="平均分" data-steps="3" data-at="3">
+<section class="slide dark lay-predict" aria-label="预测：平均分" data-chapter="平均分" data-steps="4" data-at="4">
   <h2 class="t">猜一猜：平均分是多少？</h2>
   <div class="editor"><div class="tab">average.cpp</div>
-<pre class="code" data-file="solutions/demo_avg.cpp" data-lines="13-13" style="counter-reset:ln 12" data-light="1:2"></pre></div>
-  <div class="turns">
-    <p class="say only1">3 个成绩 80 85 86，total 是 251，n 是 3。<br>屏幕上是几？</p>
-    <p class="say only2">251 除以 3 约等于 83.67。<br>可是 total 和 n 都是 int。</p>
-    <p class="say step s3">这是第 2 课的整数除法：两个 int 相除，小数被去掉了。<br>总分是整数没问题，问题出在除的时候。</p>
+<pre class="code was" data-file="solutions/demo_avg.cpp" data-lines="13-13" style="counter-reset:ln 12" data-light="1:2"></pre>
+<pre class="code" data-change="3" data-file="solutions/09_average.cpp" data-lines="13-13" style="counter-reset:ln 12"></pre></div>
+  <div class="says">
+    <div class="turns">
+      <p class="say only1">3 个成绩 80 85 86，total 是 251，n 是 3。<br>屏幕上是几？</p>
+      <p class="say only2">251 除以 3 约等于 83.67。可是 total 和 n 都是 int：<br>这是第 2 课的整数除法，小数被去掉了，只剩 83。</p>
+      <p class="say step s3">total / n 是两个 int 相除，只剩 83。<br>先乘 1.0 得到一个带小数的数，再除就不会丢掉小数。<br>第 2 课的 7.0 / 2 也是这个道理。</p>
+    </div>
+    <p class="say step s4"><b>n 要从 1 开始。</b>总共 0 个人，没有平均分。</p>
   </div>
   <div class="answer turns">
     <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>83</pre></div>
+    <div class="slip tilt only2 short" style="width:450px"><small>屏幕上</small><pre>83</pre></div>
+    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>83.6667</pre></div>
   </div>
-  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 
-<!-- average -->
-<section class="slide dark lay-predict" aria-label="乘 1.0 得到小数" data-steps="2" data-at="2">
-  <h2 class="t r">先乘 1.0，再除</h2>
-  <div class="editor r d1"><div class="tab">average.cpp</div>
-<pre class="code" data-file="solutions/09_average.cpp" data-lines="13-13" style="counter-reset:ln 12"></pre></div>
-  <div class="turns">
-    <p class="say only1">total * 1.0 得到一个带小数的数，再除就不会丢掉小数。<br>第 2 课的 7.0 / 2 也是这个道理。</p>
-    <p class="say step s2"><b>n 要从 1 开始。</b>总共 0 个人时不能算平均分：<br>整数除以 0 没有正确答案，程序可能直接退出，也可能给出错的数。</p>
-  </div>
+<!-- long long -->
+<section class="slide dark lay-predict" aria-label="int 装不下" data-chapter="long long">
+  <h2 class="t r">罐子太小：int 装不下</h2>
+  <div class="editor r d1"><div class="tab">big.cpp</div>
+<pre class="code" data-file="solutions/10_big.cpp" data-lines="7-11" style="counter-reset:ln 6" data-light="1:1"></pre></div>
+  <p class="say r d2">常见的 int 最大约 21 亿，1 到 100000 的和超过了它。<br>用 int 时结果不可靠：我们试的电脑上是 705082704，换一台可能不同，也没有 error。<br><b>long long</b> 是更大的整数盒子，和有可能很大时用它。</p>
   <div class="answer">
-    <div class="slip tilt r d3 short" style="width:450px"><small>屏幕上</small><pre>83.6667</pre></div>
+    <div class="slip tilt r d3" style="width:450px"><small>输入 100000，屏幕上</small><pre>5000050000</pre></div>
     <a class="ide r d3">▶ 在 IDE 打开</a>
   </div>
   <div class="foot"></div>
@@ -282,22 +284,9 @@ cout &lt;&lt; count &lt;&lt; endl;</pre></div>
 <section class="slide dark lay-ask" aria-label="找错：加反了">
   <h2 class="t r">找错：哪一行有问题？</h2>
   <div class="editor r d1"><div class="tab">sum.cpp（只阅读）</div>
-<pre class="code pick" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int total = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        total += i;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}" data-bug="3" data-yes="找到了！=+ 不是 +=。它的意思是 total = +i，每轮把 total 换成 i。两个符号要写成 +=。" data-no="这一行没有问题。想一想：total 每轮是在加，还是被换掉了？"><span class="ln">    <span class="k">int</span> total = <span class="m">0</span>;</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= n; i++) {</span><span class="ln">        total =+ i;</span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; total &lt;&lt; endl;</span></pre></div>
+<pre class="code pick" data-bug="3" data-yes="找到了！=+ 不是 +=。它的意思是 total = +i，每轮把 total 换成 i。两个符号要写成 +=。" data-no="这一行没有问题。想一想：total 每轮是在加，还是被换掉了？"><span class="ln">    <span class="k">int</span> total = <span class="m">0</span>;</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= n; i++) {</span><span class="ln">        total =+ i;</span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; total &lt;&lt; endl;</span></pre></div>
   <p class="say r d2">这段程序想算 1 到 n 的和。<br>它没有报 error，可是输入 3，屏幕上是 3，不是 6。<br>点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
-  <div class="foot"></div>
-</section>
-
-<!-- long long -->
-<section class="slide dark lay-predict" aria-label="int 装不下">
-  <h2 class="t r">罐子太小：int 装不下</h2>
-  <div class="editor r d1"><div class="tab">big.cpp</div>
-<pre class="code" data-file="solutions/10_big.cpp" data-lines="7-11" style="counter-reset:ln 6" data-light="1:1"></pre></div>
-  <p class="say r d2">常见的 int 最大约 21 亿，1 到 100000 的和超过了它。<br>用 int 时结果不可靠：我们试的电脑上是 705082704，换一台可能不同，也没有 error。<br><b>long long</b> 是更大的整数盒子，和有可能很大时用它。</p>
-  <div class="answer">
-    <div class="slip tilt r d3" style="width:450px"><small>输入 100000，屏幕上</small><pre>5000050000</pre></div>
-    <a class="ide r d3">▶ 在 IDE 打开</a>
-  </div>
   <div class="foot"></div>
 </section>
 

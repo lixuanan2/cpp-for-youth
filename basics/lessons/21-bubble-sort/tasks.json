@@ -60,7 +60,7 @@
   {
     "id": "C",
     "role": "独立迁移",
-    "page": 16,
+    "page": 15,
     "starter": "starter/06_rank.cpp",
     "solution": "solutions/06_rank.cpp",
     "scope": "n 为 1 到 20（数组开 20 格），每行一个编号和分数",

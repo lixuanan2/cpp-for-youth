@@ -62,18 +62,18 @@
     "id": "B2",
     "role": "学生小改写",
     "page": 12,
-    "starter": "starter/05_median.cpp",
-    "solution": "solutions/05_median.cpp",
-    "scope": "奇数个非零整数，最后一个是 0，0 不算",
-    "sample_input": "3 1 4 2 5 0\n",
+    "starter": "starter/05_nearest.cpp",
+    "solution": "solutions/05_nearest.cpp",
+    "scope": "至少两个非零整数，最后一个是 0，0 不算",
+    "sample_input": "9 2 14 6 0\n",
     "sample_output": "3\n",
-    "description": "排好后输出正中间的数。",
+    "description": "排好后找相邻两个数最小的差。",
     "brief": {
-      "title": "正中间的数",
+      "title": "离得最近的两个数",
       "goal": [
-        "一直读整数，读到 0 停，0 不算，读到的是奇数个。排好以后，只输出正中间的那个数。"
+        "一直读整数，读到 0 停，0 不算，至少有两个数。离得最近的两个数，差是几？只输出这个差。"
       ],
-      "hint": "排好以后，正中间的下标是几？"
+      "hint": "排好以后，离得最近的两个数在哪里？"
     }
   },
   {

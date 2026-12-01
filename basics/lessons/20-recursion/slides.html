@@ -84,13 +84,22 @@
 </section>
 
 <!-- quiz: how many calls -->
-<section class="slide lay-columns" aria-label="小测：谁先交回答案">
-  <h2 class="t r">小测：算 sum(3)，哪一次调用最先交回答案？</h2>
-  <div class="quiz r d1" data-right="2">
-    <button type="button" data-fb="sum(3) 最先开始，可它要等 sum(2) 的答案，最后才交回。"><i>1</i>sum(3)</button>
-    <button type="button" data-fb="sum(1) 还要等 sum(0)。"><i>2</i>sum(1)</button>
-    <button type="button" data-fb="答对了！sum(0) 是终点，不用问别人，直接交回 0。答案从它开始往回传。"><i>3</i>sum(0)</button>
-    <button type="button" data-fb="每一层都要等更小的那层，答案是一层一层往回传的。"><i>4</i>一起交回</button>
+<section class="slide lay-ask" aria-label="小测：输出写在后面">
+  <h2 class="t r">小测：main 里 show(3);，屏幕上是什么？</h2>
+  <div class="editor r d2"><div class="tab">show.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int show(int n) {&#10;    if (n == 0) {&#10;        return 0;&#10;    }&#10;    show(n - 1);&#10;    cout &lt;&lt; n &lt;&lt; &quot; &quot;;&#10;    return n;&#10;}&#10;&#10;int main() {&#10;    show(3);&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 3">int show(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    show(n - 1);
+    cout &lt;&lt; n &lt;&lt; " ";
+    return n;
+}</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="输出写在调用后面，要等 show(2) 做完才轮到 3。"><i>1</i>3 2 1</button>
+    <button type="button" data-fb="答对了！走到 show(0) 才往回：先 1，再 2，最后 3。"><i>2</i>1 2 3</button>
+    <button type="button" data-fb="show(2)、show(1) 也会运行到输出那一行。"><i>3</i>3</button>
+    <button type="button" data-fb="n 是 0 时先 return 了，走不到输出那一行。"><i>4</i>0 1 2 3</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

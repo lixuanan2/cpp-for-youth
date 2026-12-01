@@ -19,58 +19,48 @@
   },
   {
     "page": 5,
-    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"1 + 1\" << endl;\n    return 0;\n}\n",
-    "stdout": "1 + 1\n"
-  },
-  {
-    "page": 5,
-    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 1 + 1 << endl;\n    return 0;\n}\n",
-    "stdout": "2\n"
-  },
-  {
-    "page": 6,
     "ide": true,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0;\n    cin >> a >> b;\n    cout << a << b << endl;\n    return 0;\n}\n",
     "stdin": "3 4\n",
     "stdout": "34\n"
   },
   {
-    "page": 9,
+    "page": 8,
     "ide": true,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 80, b = 90;\n    cout << a + b / 2 << endl;\n    return 0;\n}\n",
     "stdout": "125\n"
   },
   {
-    "page": 9,
+    "page": 8,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 80, b = 90;\n    cout << (a + b) / 2 << endl;\n    return 0;\n}\n",
     "stdout": "85\n"
   },
   {
-    "page": 10,
+    "page": 9,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 7 / 2 << endl;\n    cout << 7.0 / 2 << endl;\n    cout << 7 % 2 << endl;\n    return 0;\n}\n",
     "stdin": "",
     "stdout": "3\n3.5\n1\n"
   },
   {
-    "page": 11,
+    "page": 10,
     "ide": true,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 10 / 4 << \" \" << 10 % 4 << endl;\n    return 0;\n}\n",
     "stdout": "2 2\n"
   },
   {
-    "page": 13,
+    "page": 12,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age = 12;\n    age = age + 1;\n    cout << age << endl;\n    return 0;\n}\n",
     "stdin": "",
     "stdout": "13\n"
   },
   {
-    "page": 14,
+    "page": 13,
     "ide": true,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 3, b = 5;\n    a = b;\n    b = a;\n    cout << a << \" \" << b << endl;\n    return 0;\n}\n",
     "stdout": "5 5\n"
   },
   {
-    "page": 18,
+    "page": 16,
     "ide": true,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 3, b = 5, c = 0;\n    a + b = c;\n    cout << c << endl;\n    return 0;\n}\n",
     "error": {
@@ -79,14 +69,14 @@
     }
   },
   {
-    "page": 19,
+    "page": 17,
     "ide": true,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0;\n    cin >> a >> b;\n    cout << (a + b) / 2 << endl;\n    return 0;\n}\n",
     "stdin": "90 85\n",
     "stdout": "87\n"
   },
   {
-    "page": 19,
+    "page": 17,
     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0;\n    cin >> a >> b;\n    cout << (a + b) / 2.0 << endl;\n    return 0;\n}\n",
     "stdin": "90 85\n",
     "stdout": "87.5\n"

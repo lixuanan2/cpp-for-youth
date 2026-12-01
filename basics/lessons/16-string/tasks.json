@@ -1,19 +1,8 @@
 [
   {
-    "id": "A",
-    "role": "基础例题",
-    "page": 6,
-    "starter": "starter/02_ends.cpp",
-    "solution": "solutions/02_ends.cpp",
-    "scope": "一个英文单词",
-    "sample_input": "cat\n",
-    "sample_output": "3\nc\nt\n",
-    "description": "依次输出长度、第一个字母、最后一个字母。"
-  },
-  {
     "id": "B",
     "role": "基础例题",
-    "page": 8,
+    "page": 7,
     "starter": "starter/03_letters.cpp",
     "solution": "solutions/03_letters.cpp",
     "scope": "一个英文单词",
@@ -24,7 +13,7 @@
   {
     "id": "B2",
     "role": "学生小改写",
-    "page": 9,
+    "page": 8,
     "starter": "starter/04_reverse.cpp",
     "solution": "solutions/04_reverse.cpp",
     "scope": "一个英文单词",
@@ -42,7 +31,7 @@
   {
     "id": "C",
     "role": "基础例题",
-    "page": 11,
+    "page": 10,
     "starter": "starter/05_count.cpp",
     "solution": "solutions/05_count.cpp",
     "scope": "一个英文单词和一个字母，用空格隔开",
@@ -53,7 +42,7 @@
   {
     "id": "C2",
     "role": "学生小改写",
-    "page": 13,
+    "page": 12,
     "starter": "starter/06_upper_count.cpp",
     "solution": "solutions/06_upper_count.cpp",
     "scope": "一个英文单词",
@@ -71,7 +60,7 @@
   {
     "id": "D",
     "role": "基础例题",
-    "page": 14,
+    "page": 13,
     "starter": "starter/07_password.cpp",
     "solution": "solutions/07_password.cpp",
     "scope": "一个英文单词",
@@ -82,7 +71,7 @@
   {
     "id": "E",
     "role": "独立迁移",
-    "page": 18,
+    "page": 17,
     "starter": "starter/08_palindrome.cpp",
     "solution": "solutions/08_palindrome.cpp",
     "scope": "一个英文单词",

@@ -924,10 +924,10 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d2" style="--fs:31px"><div class="tab">add_two_ways.cpp</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int addOne(int x) {&#10;    return x + 1;&#10;}&#10;&#10;void addOneRef(int &amp;x) {&#10;    x = x + 1;&#10;}&#10;&#10;int main() {&#10;    int a = 5, b = 5;&#10;    addOne(a);&#10;    addOneRef(b);&#10;    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 3"><span class="ln"><span class="k">int</span> <span class="f">addOne</span>(<span class="k">int</span> x) {</span><span class="ln">    <span class="k">return</span> x + <span class="m">1</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">void</span> <span class="f">addOneRef</span>(<span class="k">int</span> &amp;x) {</span><span class="ln">    x = x + <span class="m">1</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln">    <span class="k">int</span> a = <span class="m">5</span>, b = <span class="m">5</span>;</span><span class="ln">    <span class="f">addOne</span>(a);</span><span class="ln">    <span class="f">addOneRef</span>(b);</span><span class="ln">    cout &lt;&lt; a &lt;&lt; <span class="s">" "</span> &lt;&lt; b &lt;&lt; endl;</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！addOne 交回了 6，可是没人接住，a 还是 5；addOneRef 有 &amp;，改的就是 b。"><i>1</i>5 6</button>
-    <button type="button" data-fb="addOne 交回的 6 没有放回 a。要写 a = addOne(a); 才接得住。"><i>2</i>6 6</button>
+    <button type="button" data-fb="答对了！addOne 交回的 6 没人接；有 &amp; 的改到了 b。"><i>1</i>5 6</button>
+    <button type="button" data-fb="交回的 6 没有放回 a。要写 a = addOne(a); 才接得住。"><i>2</i>6 6</button>
     <button type="button" data-fb="addOneRef 有 &amp;，b 已经被改成 6 了。"><i>3</i>5 5</button>
-    <button type="button" data-fb="正好反了：没有 &amp; 的 addOne 改不到 a，有 &amp; 的 addOneRef 改到了 b。"><i>4</i>6 5</button>
+    <button type="button" data-fb="反了：没有 &amp; 的 addOne 改不到 a，有 &amp; 的改到了 b。"><i>4</i>6 5</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -1031,8 +1031,8 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d2" style="--fs:39px"><div class="tab">v 是 1 2 3，调用 addAll(v, v[0])，再输出 v</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;vector&gt;&#10;using namespace std;&#10;&#10;void addAll(vector&lt;int&gt; &amp;v, int k) {&#10;    int n = v.size();&#10;    for (int i = 0; i &lt; n; i++) {&#10;        v[i] = v[i] + k;&#10;    }&#10;}&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    vector&lt;int&gt; v;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        v.push_back(x);&#10;    }&#10;    addAll(v, v[0]);&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; v[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">void</span> <span class="f">addAll</span>(vector&lt;<span class="k">int</span>&gt; &amp;v, <span class="k">int</span> k) {</span><span class="ln">    <span class="k">int</span> n = v.<span class="f">size</span>();</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        v[i] = v[i] + k;</span><span class="ln">    }</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！k 没有 &amp;，调用那一刻复制了 v[0] 的 1。v[0] 后来变成 2，k 还是 1。"><i>1</i>2 3 4</button>
-    <button type="button" data-fb="这是把 k 当成了 v[0] 本身。k 是 int k，没有 &amp;，是调用那一刻的一份副本。"><i>2</i>2 4 5</button>
+    <button type="button" data-fb="答对了！k 没有 &amp;，复制了那一刻的 1。v[0] 变成 2，k 还是 1。"><i>1</i>2 3 4</button>
+    <button type="button" data-fb="k 没有 &amp;，是调用那一刻的一份副本，不是 v[0] 本身。"><i>2</i>2 4 5</button>
     <button type="button" data-fb="v 有 &amp;，函数改的就是外面的 v。"><i>3</i>1 2 3</button>
     <button type="button" data-fb="每个数加的都是同一个 k，不是各加自己。"><i>4</i>2 4 6</button>
   </div>

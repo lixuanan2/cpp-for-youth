@@ -95,7 +95,7 @@ if (age &gt; 6 &amp;&amp; age &lt; 12) {
 }</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="5 两种写法都不成立，结果一样是 No。"><i>1</i>5</button>
-    <button type="button" data-fb="答对了！6 &gt; 6 不成立，原来能报名的 6 岁变成了 No。12 岁也一样，分界上的数最容易出错。"><i>2</i>6</button>
+    <button type="button" data-fb="答对了！6 &gt; 6 不成立，6 岁变成 No。12 岁也一样。"><i>2</i>6</button>
     <button type="button" data-fb="9 两种写法都成立，结果一样是 Yes。"><i>3</i>9</button>
     <button type="button" data-fb="13 两种写法都不成立，结果一样是 No。"><i>4</i>13</button>
   </div>
@@ -105,24 +105,36 @@ if (age &gt; 6 &amp;&amp; age &lt; 12) {
 
 <!-- write it -->
 <section class="slide lay-try" aria-label="自己写出年龄区间" data-chapter="动手">
-  <div class="band r"><b>动手<br>写一写</b><span>先自己写，写不出来再翻回去看一眼。</span></div>
+  <div class="band r"><b>动手<br>写一写</b><span>一页做两步，改的是同一个程序。</span></div>
   <div class="turn">
-    <h2 class="r d1">6 到 12 岁输出 Yes</h2>
-    <p class="say r d1">年龄是整数，其余输出 No。写完运行四次，每次输入一个年龄。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"><div><small>输入 5</small><pre>No</pre></div><div><small>输入 6</small><pre>Yes</pre></div><div><small>输入 12</small><pre>Yes</pre></div><div><small>输入 13</small><pre>No</pre></div></div>
+    <h2 class="r d1">自己写出年龄区间</h2>
+    <p class="say r d1">年龄是整数。先想好每个数的结果，再运行。<br>第 1 步：6 到 12 岁输出 Yes，其余输出 No。<br>第 2 步：改成 13 到 15 岁，15 也要算在里面。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"><div><small>第 1 步，输入 5</small><pre>No</pre></div><div><small>第 1 步，输入 6</small><pre>Yes</pre></div><div><small>第 1 步，输入 12</small><pre>Yes</pre></div><div><small>第 1 步，输入 13</small><pre>No</pre></div><div><small>第 2 步，输入 12</small><pre>No</pre></div><div><small>第 2 步，输入 13</small><pre>Yes</pre></div><div><small>第 2 步，输入 15</small><pre>Yes</pre></div><div><small>第 2 步，输入 16</small><pre>No</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/01_interval.cpp">▶ 在 IDE 开始写</a>
 </section>
 
-<!-- change the range -->
-<section class="slide lay-try" aria-label="换一个区间">
-  <div class="band r"><b>动手<br>改一改</b><span>注意 15 也要算在里面。</span></div>
-  <div class="turn">
-    <h2 class="r d1">改成 13 到 15 岁</h2>
-    <p class="say r d1">先想好每个数的结果，再运行，看和你想的一样不一样。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"><div><small>输入 12</small><pre>No</pre></div><div><small>输入 13</small><pre>Yes</pre></div><div><small>输入 15</small><pre>Yes</pre></div><div><small>输入 16</small><pre>No</pre></div></div>
+<!-- review lesson 4 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 4 课">
+  <h2 class="t r">回顾第 4 课：去掉 &amp;&amp; t &lt; 30，哪个会变？</h2>
+  <div class="editor r d2"><div class="tab">分三档</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int t = 0;&#10;    cin &gt;&gt; t;&#10;    if (t &gt;= 30) {&#10;        cout &lt;&lt; &quot;Hot&quot; &lt;&lt; endl;&#10;    } else if (t &gt;= 15 &amp;&amp; t &lt; 30) {&#10;        cout &lt;&lt; &quot;Warm&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Cold&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int t = 0;
+cin &gt;&gt; t;
+if (t &gt;= 30) {
+    cout &lt;&lt; "Hot" &lt;&lt; endl;
+} else if (t &gt;= 15 &amp;&amp; t &lt; 30) {
+    cout &lt;&lt; "Warm" &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "Cold" &lt;&lt; endl;
+}</pre></div>
+  <div class="quiz r d1" data-right="3">
+    <button type="button" data-fb="35 &gt;= 30 先成立，运行第一段，后面不看，还是 Hot。"><i>1</i>35</button>
+    <button type="button" data-fb="30 &gt;= 30 也成立，运行第一段，走不到 else if。"><i>2</i>30</button>
+    <button type="button" data-fb="15 不到 30，有没有这半句都成立，还是 Warm。"><i>3</i>15</button>
+    <button type="button" data-fb="答对了！走到 else if，t 一定小于 30，不用再问。"><i>4</i>都不变</button>
   </div>
-  <a class="ide r d3" data-code-file="starter/02_interval_teen.cpp">▶ 在 IDE 开始改</a>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
 </section>
 
 <!-- or -->
@@ -139,34 +151,19 @@ if (age &gt; 6 &amp;&amp; age &lt; 12) {
   <div class="foot"></div>
 </section>
 
-<!-- predict both -->
-<section class="slide dark lay-predict" aria-label="预测：两门都优秀" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：两门都优秀算不算？</h2>
-  <div class="editor"><div class="tab">either.cpp</div>
-<pre class="code" data-file="solutions/03_either90.cpp" data-lines="7-11" style="counter-reset:ln 6" data-light="1:2 2:3"></pre></div>
-  <div class="turns">
-    <p class="say only1">输入 95 95。两边都成立，还算“至少一门”吗？</p>
-    <p class="say only2">左边成立，右边也成立。</p>
-    <p class="say step s3">“至少一门”包括两门都到。<br>生活里说的“或者”有时是二选一，<b>|| 不是二选一</b>。</p>
-  </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>Yes</pre></div>
-  </div>
-  <a class="ide step s3">▶ 在 IDE 验证</a>
-  <div class="foot"></div>
-</section>
-
 <!-- four cases -->
-<section class="slide lay-columns" aria-label="四种情况" data-steps="4" data-at="4">
-  <h2 class="t">|| 的四种情况</h2>
+<section class="slide lay-columns" aria-label="预测：四种情况" data-steps="5" data-at="5">
+  <h2 class="t">猜一猜：|| 的四种情况</h2>
   <div class="ledger">
-    <div class="step" style="padding:26px 0 28px"><code class="plain">输入 90 80</code><b>左边成立</b><span>Yes</span></div>
-    <div class="step s2" style="padding:26px 0 28px"><code class="plain">输入 80 90</code><b>右边成立</b><span>Yes</span></div>
-    <div class="step s3" style="padding:26px 0 28px"><code class="plain">输入 95 95</code><b>两边都成立</b><span>Yes</span></div>
-    <div class="step s4" style="padding:26px 0 28px"><code class="plain">输入 89 89</code><b>两边都不成立</b><span>No</span></div>
+    <div style="padding:26px 0 28px"><code class="plain">输入 90 80</code><b class="step s2">左边成立</b><span class="step s2">Yes</span></div>
+    <div style="padding:26px 0 28px"><code class="plain">输入 80 90</code><b class="step s3">右边成立</b><span class="step s3">Yes</span></div>
+    <div style="padding:26px 0 28px"><code class="plain">输入 95 95</code><b class="step s4">两边都成立</b><span class="step s4">Yes，|| 不是二选一</span></div>
+    <div style="padding:26px 0 28px"><code class="plain">输入 89 89</code><b class="step s5">两边都不成立</b><span class="step s5">No</span></div>
   </div>
-  <p class="say step s4">只有两边都不成立，才是 No。&amp;&amp; 要两边都成立，|| 有一边成立就够了。</p>
+  <div class="turns">
+    <p class="say only1">每一行输出 Yes 还是 No？生活里说的“或者”有时是二选一，这里呢？</p>
+    <p class="say step s5">只有两边都不成立，才是 No。&amp;&amp; 要两边都成立，|| 有一边成立就够了。</p>
+  </div>
   <div class="foot"></div>
 </section>
 

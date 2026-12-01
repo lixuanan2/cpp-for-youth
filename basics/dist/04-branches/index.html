@@ -964,8 +964,8 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d2" style="--fs:45px"><div class="tab">输入 25</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int t = 0;&#10;    cin &gt;&gt; t;&#10;    if (t &gt;= 20) {&#10;        cout &lt;&lt; &quot;Hot&quot; &lt;&lt; endl;&#10;    } else if (t &gt;= 15) {&#10;        cout &lt;&lt; &quot;Warm&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Cold&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> t = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; t;</span><span class="ln mod"><span class="k">if</span> (t &gt;= <span class="m">20</span>) {<span class="orig">原来是 t &gt;= 30</span></span><span class="ln">    cout &lt;&lt; <span class="s">"Hot"</span> &lt;&lt; endl;</span><span class="ln">} <span class="k">else</span> <span class="k">if</span> (t &gt;= <span class="m">15</span>) {</span><span class="ln">    cout &lt;&lt; <span class="s">"Warm"</span> &lt;&lt; endl;</span><span class="ln">} <span class="k">else</span> {</span><span class="ln">    cout &lt;&lt; <span class="s">"Cold"</span> &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！分界改成了 20，25 &gt;= 20 成立，运行第一段，后面的都不看。"><i>1</i>Hot</button>
-    <button type="button" data-fb="25 也满足 t &gt;= 15，可第一个条件已经成立了，第二个不会再检查。"><i>2</i>Warm</button>
+    <button type="button" data-fb="答对了！25 &gt;= 20 成立，运行第一段，后面的都不看。"><i>1</i>Hot</button>
+    <button type="button" data-fb="25 也满足 t &gt;= 15，可第一个成立了，第二个不再检查。"><i>2</i>Warm</button>
     <button type="button" data-fb="25 满足第一个条件，走不到 else。"><i>3</i>Cold</button>
     <button type="button" data-fb="这一串最多运行一段，只输出一行。"><i>4</i>Hot 和 Warm</button>
   </div>
@@ -1034,7 +1034,7 @@ if (t &gt;= 15) {         <span class="step s2 out">// 也检查：成立，运�
     <button type="button" data-fb="14 两个条件都不成立，第二个 if 走 else，只输出 Cold。"><i>1</i>14</button>
     <button type="button" data-fb="15 只满足 t &gt;= 15，只输出 Warm。"><i>2</i>15</button>
     <button type="button" data-fb="29 不到 30，只有第二个 if 成立，只输出 Warm。"><i>3</i>29</button>
-    <button type="button" data-fb="答对了！30 同时满足 t &gt;= 30 和 t &gt;= 15。两个 if 各自检查，Hot 和 Warm 都输出了。这个 else 只跟第二个 if 配对。"><i>4</i>30</button>
+    <button type="button" data-fb="答对了！30 两个条件都满足。两个 if 各自检查，都输出了。"><i>4</i>30</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

@@ -141,7 +141,7 @@
 
 <!-- descending -->
 <section class="slide lay-try" aria-label="从大到小" data-chapter="动手">
-  <div class="band r"><b>动手<br>改一改</b><span>从 sort 开始。只改一个符号。</span></div>
+  <div class="band r"><b>动手<br>改一改</b><span>从 sort 开始。只改一个符号，再说说两层循环为什么不用动。</span></div>
   <div class="turn">
     <h2 class="r d1">从大到小</h2>
     <p class="say r d1">输入同上。把这串数从大到小排好，在一行里输出，每个数后面空一格。</p>
@@ -161,23 +161,6 @@
   <a class="ide r d3" data-code-file="starter/05_middle.cpp">▶ 在 IDE 开始改</a>
 </section>
 
-<!-- predict out of range -->
-<section class="slide dark lay-predict" aria-label="预测：多比了一次" data-chapter="常见错误" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：内层写成 j &lt; n - pass</h2>
-  <div class="editor"><div class="tab">sort.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 1; pass++) {&#10;        for (int j = 0; j &lt; n - pass; j++) {&#10;            if (a[j] &gt; a[j + 1]) {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 11" data-light="1:2">        for (int j = 0; j &lt; n - pass; j++) {</pre></div>
-  <div class="turns">
-    <p class="say only1">数组开的是 int a[20] = {};<br>输入 3，再输入 3 1 2，屏幕上是什么？</p>
-    <p class="say only2">第一轮 j 走到 2，要比 a[2] 和 a[3]。可是只读了 3 个数，a[3] 里是 = {} 放的 0。</p>
-    <p class="say step s3">3 被换到了读入的数据后面，原本不属于输入的 0 被换了进来。数据丢了一个，还多了一个不该有的数。<br>写 a[j + 1] 时要算清楚：j 最大只能到 n - 2，再减去已经排好的。</p>
-  </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>1 0 2</pre></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- read an error -->
 <section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
   <h2 class="t r">易错点</h2>
@@ -191,12 +174,17 @@
 </section>
 
 <!-- bug hunt -->
-<section class="slide dark lay-ask" aria-label="找错：少比了一轮">
-  <h2 class="t r">找错：4 3 2 1 怎么没排好？</h2>
-  <div class="editor r d1"><div class="tab">sort.cpp（只阅读）</div>
-<pre class="code pick" data-bug="1" data-yes="找到了！n 个数要 n - 1 轮，这里只走了 n - 2 轮，最后一轮没比。要写 pass &amp;lt; n - 1。" data-no="这一行没有问题。想一想：4 个数要比几轮？这里比了几轮？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> pass = <span class="m">0</span>; pass &lt; n - <span class="m">2</span>; pass++) {</span><span class="ln">        <span class="k">for</span> (<span class="k">int</span> j = <span class="m">0</span>; j &lt; n - <span class="m">1</span> - pass; j++) {</span><span class="ln">            <span class="k">if</span> (a[j] &gt; a[j + <span class="m">1</span>]) {</span><span class="ln">                <span class="k">int</span> temp = a[j];</span><span class="ln">                a[j] = a[j + <span class="m">1</span>];</span><span class="ln">                a[j + <span class="m">1</span>] = temp;</span><span class="ln">            }</span><span class="ln">        }</span><span class="ln">    }</span></pre></div>
-  <p class="say r d2">输入 3 1 2 排对了；输入 4 3 2 1，排完却是 2 1 3 4。<br>点你认为有问题的那一行。</p>
-  <p class="fb" data-empty="点代码里的一行"></p>
+<section class="slide dark lay-ask" aria-label="找错：哪一串排不好">
+  <h2 class="t r">找错：哪一串排不好？再点出那一行</h2>
+  <div class="editor r d1"><div class="tab">想从小到大排（只阅读）</div>
+<pre class="code pick" data-bug="1" data-yes="找到了！少比一轮，1 还差一格没到位。要写 pass &lt; n - 1。" data-no="这一行没有问题。想一想：4 个数要比几轮？这里比了几轮？"><span class="ln"><span class="k">for</span> (<span class="k">int</span> pass = <span class="m">0</span>; pass &lt; n - <span class="m">2</span>; pass++) {</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> j = <span class="m">0</span>; j &lt; n - <span class="m">1</span> - pass; j++) {</span><span class="ln">        <span class="k">if</span> (a[j] &gt; a[j + <span class="m">1</span>]) {</span><span class="ln">            <span class="k">int</span> temp = a[j];</span><span class="ln">            a[j] = a[j + <span class="m">1</span>];</span><span class="ln">            a[j + <span class="m">1</span>] = temp;</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">}</span></pre></div>
+  <div class="quiz r d2" data-right="3">
+    <button type="button" data-fb="第一轮就换好了，是对的。"><i>1</i>2 1 4 3</button>
+    <button type="button" data-fb="第一轮 4 一路换到最后，是对的。"><i>2</i>4 1 2 3</button>
+    <button type="button" data-fb="两轮以后是 1 2 3 4，是对的。"><i>3</i>1 4 3 2</button>
+    <button type="button" data-fb="答对了！1 每轮往前一格，排完是 2 1 3 4。再点那一行。"><i>4</i>2 3 4 1</button>
+  </div>
+  <p class="fb" data-empty="先点输入，再点代码里的一行"></p>
   <div class="foot"></div>
 </section>
 

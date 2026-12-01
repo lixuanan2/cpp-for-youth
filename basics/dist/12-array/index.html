@@ -1115,7 +1115,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="ledger" style="--key:600px;--mid:600px">
     <div class="r d1" style="padding:26px 0 28px"><code style="font-size:44px">int a[3] = {1,2,3,4};</code><b style="font-size:44px">int a[4] = {1,2,3,4};</b><span>大括号里的数不能比盒子多</span></div>
     <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a[n];</code><b style="font-size:44px">cout &lt;&lt; a[n - 1];</b><span>第 n 个的下标是 n - 1</span></div>
-    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a;</code><b style="font-size:44px">cout &lt;&lt; a[i];</b><span>整排输出得到的是位置，要用循环一个个输出</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a;</code><b style="font-size:44px">cout &lt;&lt; a[i];</b><span>能运行，得到的却是位置，要用循环一个个输出</span></div>
   </div>
   <div class="foot"></div>
 </section>
@@ -1135,30 +1135,18 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<!-- cout whole array -->
-<section id="page-19" class="slide lay-predict" aria-label="数组不能一次输出" style="--predict-code:1000px">
-  <h2 class="t r">一次输出整排？不行</h2>
-  <div class="editor r d1" style="width:1000px;--fs:56px"><div class="tab">whole.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a[3] = {4, 7, 2};&#10;    for (int i = 0; i &lt; 3; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4"><span class="ln">    <span class="k">int</span> a[<span class="m">3</span>] = {<span class="m">4</span>, <span class="m">7</span>, <span class="m">2</span>};</span><span class="ln l1">    cout &lt;&lt; a &lt;&lt; endl;</span></pre></div>
-  <p class="say r d3">能运行，也没有 error，可是不会输出 4、7、2。这一串是盒子在内存里的位置。<br>想看里面的数，就用循环一个一个输出。</p>
-  <div class="answer">
-    <div class="slip tilt r d2 short" style="margin-right:16px"><small>屏幕上，每台电脑都可能不同</small><pre>0x16b98e578</pre></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- bug hunt -->
-<section id="page-20" class="slide dark lay-ask" aria-label="找错：下标写死了">
+<section id="page-19" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[100] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[0];&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：下标写死了">
   <h2 class="t r">找错：哪一行有问题？</h2>
   <div class="editor r d1" style="--fs:44px"><div class="tab">forward.cpp（只阅读）</div>
-<pre class="code pick" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[100] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" data-bug="2" data-yes="找到了！每一轮都读进 a[0]，前面的数被盖掉，别的盒子还是 0。要写成 a[i]。" data-no="这一行没有问题。想一想：读到的数都放进哪个盒子了？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cin &gt;&gt; a[<span class="m">0</span>];</span><span class="ln">    }</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cout &lt;&lt; a[i] &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
+<pre class="code pick" data-bug="2" data-yes="找到了！每一轮都读进 a[0]，前面的数被盖掉，别的盒子还是 0。要写成 a[i]。" data-no="这一行没有问题。想一想：读到的数都放进哪个盒子了？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cin &gt;&gt; a[<span class="m">0</span>];</span><span class="ln">    }</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">        cout &lt;&lt; a[i] &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
   <p class="say r d2">这段程序想原样输出。<br>输入 3，再输入 4 7 2，屏幕上是 2、0、0。<br>点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
   <div class="foot"></div>
 </section>
 
 <!-- challenge -->
-<section id="page-21" class="slide clay lay-notes challenge" aria-label="高于平均分" data-chapter="挑战">
+<section id="page-20" class="slide clay lay-notes challenge" aria-label="高于平均分" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">高于<br>平均分</h2>
   <p class="say r d2">第一行输入 n（1 到 100），第二行输入 n 个成绩，都是整数。输出有几个成绩高于平均分，一个也没有就输出 0。</p>
@@ -1169,7 +1157,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-22" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-21" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>要读完全部才知道平均分，这时前面的数还在吗？所以要存进数组。</span></p>
@@ -1179,7 +1167,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-23" class="slide dark" aria-label="参考答案：高于平均分" data-answer="C" data-steps="2" data-at="2">
+<section id="page-22" class="slide dark" aria-label="参考答案：高于平均分" data-answer="C" data-steps="2" data-at="2">
   <h2 class="t">参考答案：高于平均分</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:34px"><div class="tab">above.cpp</div>
@@ -1190,7 +1178,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-24" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-23" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>倒着输出为什么非要用数组，一个盒子 x 不行？<em class="step s2" style="display:block">要先读完再回头用前面的数；x 每读一个就把旧的换掉了。</em></span></p>
@@ -1202,7 +1190,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-25" class="slide lay-columns" aria-label="速查卡">
+<section id="page-24" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <p class="r d1" style="font:700 56px var(--code)">int a[100] = {};&nbsp;&nbsp;cin &gt;&gt; a[i];</p>
   <div class="sheet3">
@@ -1216,7 +1204,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-26" class="slide lay-columns" aria-label="后面再学">
+<section id="page-25" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>查找</code><span>某个数在不在数组里，在第几个</span></div>
@@ -1228,7 +1216,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-27" class="slide dark thanks" aria-label="谢谢">
+<section id="page-26" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>

@@ -13,7 +13,7 @@
   {
     "id": "A2",
     "role": "学生小改写",
-    "page": 10,
+    "page": 9,
     "starter": "starter/02_cube.cpp",
     "solution": "solutions/02_cube.cpp",
     "scope": "n 为 -100 到 100 的整数，三次方放得进 int",
@@ -31,7 +31,7 @@
   {
     "id": "B",
     "role": "基础例题",
-    "page": 11,
+    "page": 10,
     "starter": "starter/03_diff.cpp",
     "solution": "solutions/03_diff.cpp",
     "scope": "a、b 为整数，用空格隔开",
@@ -42,7 +42,7 @@
   {
     "id": "B2",
     "role": "学生小改写",
-    "page": 13,
+    "page": 12,
     "starter": "starter/04_perimeter.cpp",
     "solution": "solutions/04_perimeter.cpp",
     "scope": "长 w 和宽 h 为整数，用空格隔开",

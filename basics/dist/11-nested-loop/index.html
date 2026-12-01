@@ -959,7 +959,7 @@ dialog p{color:var(--muted);font-size:15px}
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int rows = 0, cols = 0;&#10;    cin &gt;&gt; rows &gt;&gt; cols;&#10;    for (int row = 1; row &lt;= rows; row++) {&#10;        for (int col = 1; col &lt;= rows; col++) {&#10;            cout &lt;&lt; &quot;*&quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> rows = <span class="m">0</span>, cols = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; rows &gt;&gt; cols;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> row = <span class="m">1</span>; row &lt;= rows; row++) {</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> col = <span class="m">1</span>; col &lt;= rows; col++) {</span><span class="ln">        cout &lt;&lt; <span class="s">"*"</span>;</span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="内层现在看的是 rows，不是 cols。"><i>1</i>3 行，每行 4 颗</button>
-    <button type="button" data-fb="答对了！外层还是 3 行，内层每行也只画 rows 也就是 3 颗，长方形变成了正方形。"><i>2</i>3 行，每行 3 颗</button>
+    <button type="button" data-fb="答对了！还是 3 行，内层也只画 rows 就是 3 颗，变成了正方形。"><i>2</i>3 行，每行 3 颗</button>
     <button type="button" data-fb="外层看的是 rows，还是 3 行。"><i>3</i>4 行，每行 4 颗</button>
     <button type="button" data-fb="外层管行数，rows 是 3，所以是 3 行。"><i>4</i>4 行，每行 3 颗</button>
   </div>
@@ -1049,8 +1049,8 @@ dialog p{color:var(--muted);font-size:15px}
 <!-- quiz: col digits -->
 <section id="page-13" class="slide lay-ask" aria-label="小测：输出 col">
   <h2 class="t r">小测：把 "*" 换成 col，输出什么？</h2>
-  <div class="editor r d2" style="--fs:33px"><div class="tab">输入 3</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int row = 1; row &lt;= n; row++) {&#10;        for (int col = 1; col &lt;= row; col++) {&#10;            cout &lt;&lt; col;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4"*""><span class="ln"><span class="k">int</span> n = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> row = <span class="m">1</span>; row &lt;= n; row++) {</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> col = <span class="m">1</span>; col &lt;= row; col++) {</span><span class="ln mod">        cout &lt;&lt; col;<span class="orig">原来是</span></span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
+  <div class="editor r d2" style="--fs:31px;width:930px"><div class="tab">输入 3</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int row = 1; row &lt;= n; row++) {&#10;        for (int col = 1; col &lt;= row; col++) {&#10;            cout &lt;&lt; col;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> n = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> row = <span class="m">1</span>; row &lt;= n; row++) {</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> col = <span class="m">1</span>; col &lt;= row; col++) {</span><span class="ln mod">        cout &lt;&lt; col;<span class="orig">原来是 "*"</span></span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！col 每行都从 1 开始，一直走到 row。"><i>1</i>1，12，123 各一行</button>
     <button type="button" data-fb="这是输出 row 的样子。col 在同一行里是变化的。"><i>2</i>1，22，333 各一行</button>
@@ -1121,7 +1121,7 @@ dialog p{color:var(--muted);font-size:15px}
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int row = 1; row &lt;= n; row++) {&#10;        for (int col = 1; col &lt;= n; col++) {&#10;            cout &lt;&lt; col &lt;&lt; &quot;x&quot; &lt;&lt; row;&#10;            cout &lt;&lt; &quot;=&quot; &lt;&lt; col * row &lt;&lt; &quot; &quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> n = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> row = <span class="m">1</span>; row &lt;= n; row++) {</span><span class="ln mod">    <span class="k">for</span> (<span class="k">int</span> col = <span class="m">1</span>; col &lt;= n; col++) {<span class="orig">原来是 row</span></span><span class="ln">        cout &lt;&lt; col &lt;&lt; <span class="s">"x"</span> &lt;&lt; row;</span><span class="ln">        cout &lt;&lt; <span class="s">"="</span> &lt;&lt; col * row &lt;&lt; <span class="s">" "</span>;</span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="6 个是三角形的 1 + 2 + 3。现在每行都走满 n 个。"><i>1</i>6 个</button>
-    <button type="button" data-fb="答对了！每行都是 3 个，3 × 3 = 9 个，三角形变成了正方形，1x2 和 2x1 都出现了。"><i>2</i>9 个</button>
+    <button type="button" data-fb="答对了！3 × 3 = 9 个，变成了正方形，1x2 和 2x1 都有。"><i>2</i>9 个</button>
     <button type="button" data-fb="外层 3 行，每行不止 1 个。"><i>3</i>3 个</button>
     <button type="button" data-fb="10 个是输入 4 时的三角形。"><i>4</i>10 个</button>
   </div>
@@ -1141,35 +1141,18 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<!-- predict wrong update -->
-<section id="page-20" class="slide dark lay-predict" aria-label="预测：内层写成 row++" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：内层写成了 row++</h2>
-  <div class="editor" style="--fs:35px"><div class="tab">stuck.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int rows = 0, cols = 0;&#10;    cin &gt;&gt; rows &gt;&gt; cols;&#10;    for (int row = 1; row &lt;= rows; row++) {&#10;        for (int col = 1; col &lt;= cols; row++) {&#10;            cout &lt;&lt; &quot;*&quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" data-stdin="2 3&#10;" style="counter-reset:ln 7"><span class="ln l2">        <span class="k">for</span> (<span class="k">int</span> col = <span class="m">1</span>; col &lt;= cols; row++) {</span><span class="ln">            cout &lt;&lt; <span class="s">"*"</span>;</span><span class="ln">        }</span></pre></div>
-  <div class="turns">
-    <p class="say only1" style="font-size:36px">输入 2 3，会怎样？</p>
-    <p class="say only2">内层的条件看 col，更新改的却是 row。col 一直是 1。</p>
-    <p class="say step s3">内层停不下来，星一直接着往后输出。在线 IDE 里点 Stop。<br>写内层时，三段都要写 col，一个字母也别抄错。</p>
-  </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上一直刷</small><pre>******…</pre></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- bug hunt -->
-<section id="page-21" class="slide dark lay-ask" aria-label="找错：只画了一行">
+<section id="page-20" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int rows = 0, cols = 0;&#10;    cin &gt;&gt; rows &gt;&gt; cols;&#10;    for (int i = 1; i &lt;= rows; i++) {&#10;        for (i = 1; i &lt;= cols; i++) {&#10;            cout &lt;&lt; &quot;*&quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：只画了一行">
   <h2 class="t r">找错：哪一行有问题？</h2>
   <div class="editor r d1" style="--fs:39px"><div class="tab">rect.cpp（只阅读）</div>
-<pre class="code pick" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int rows = 0, cols = 0;&#10;    cin &gt;&gt; rows &gt;&gt; cols;&#10;    for (int row = 1; row &lt;= rows; row++) {&#10;        for (int col = 1; col &lt;= cols; col++) {&#10;            cout &lt;&lt; &quot;*&quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" data-bug="2" data-yes="找到了！内层用的还是外层的 i，走完 i 变成 4，外层以为全画完了。内层换一个名字，比如 col。" data-no="这一行没有问题。想一想：i 走完内层后变成了几？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= rows; i++) {</span><span class="ln">        <span class="k">for</span> (i = <span class="m">1</span>; i &lt;= cols; i++) {</span><span class="ln">            cout &lt;&lt; <span class="s">"*"</span>;</span><span class="ln">        }</span><span class="ln">        cout &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
+<pre class="code pick" data-bug="2" data-yes="找到了！内层用的还是外层的 i，走完 i 变成 4，外层以为全画完了。内层换一个名字，比如 col。" data-no="这一行没有问题。想一想：i 走完内层后变成了几？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= rows; i++) {</span><span class="ln">        <span class="k">for</span> (i = <span class="m">1</span>; i &lt;= cols; i++) {</span><span class="ln">            cout &lt;&lt; <span class="s">"*"</span>;</span><span class="ln">        }</span><span class="ln">        cout &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
   <p class="say r d2">这段想画长方形。<br>它没有报 error，可是输入 3 3，屏幕上只有一行 ***。<br>点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
   <div class="foot"></div>
 </section>
 
 <!-- challenge -->
-<section id="page-22" class="slide clay lay-notes challenge" aria-label="空心方框" data-chapter="挑战">
+<section id="page-21" class="slide clay lay-notes challenge" aria-label="空心方框" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">空心<br>方框</h2>
   <p class="say r d2">输入一个整数 n。输出 n 行 n 列的方框：四条边是星，中间是空格。</p>
@@ -1183,7 +1166,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-23" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-22" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>还是 n 行 n 列，每个格子都要输出一个字符，只是有的是星，有的是空格。</span></p>
@@ -1193,7 +1176,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-24" class="slide dark" aria-label="参考答案：空心方框" data-answer="D" data-steps="2" data-at="2">
+<section id="page-23" class="slide dark" aria-label="参考答案：空心方框" data-answer="D" data-steps="2" data-at="2">
   <h2 class="t">参考答案：空心方框</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1728px;--fs:34px"><div class="tab">frame.cpp</div>
@@ -1204,19 +1187,19 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-25" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-24" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>为什么输出星的那一行运行了 rows × cols 次？<em class="step s2" style="display:block">外层每转一轮，内层都要从头走完一遍。</em></span></p>
     <p><i>Q2</i><span>内层写 col &lt;= row 和 col &lt;= rows，画出来有什么不同？<em class="step s3" style="display:block">写 row 每行越来越多，是三角形；写 rows 每行一样多，是正方形。</em></span></p>
-    <p><i>Q3</i><span>画 n 行数字，第几行就全是几（第 2 行是 22），怎么写？<em class="step s4" style="display:block">三角形的写法不变，内层输出 row，不输出 col。</em></span></p>
+    <p><i>Q3</i><span>画 n 行星，第几行就画它的两倍（第 2 行 4 颗），怎么写？<em class="step s4" style="display:block">三角形的写法不变，内层的条件改成 col &lt;= row * 2。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>
 </section>
 
 <!-- cheat sheet -->
-<section id="page-26" class="slide lay-columns" aria-label="速查卡">
+<section id="page-25" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <p class="r d1" style="font:700 56px var(--code)">for (row) { for (col) { … } cout &lt;&lt; endl; }</p>
   <div class="sheet3">
@@ -1230,7 +1213,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-27" class="slide lay-columns" aria-label="后面再学">
+<section id="page-26" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>数组</code><span>把一串数都存下来</span></div>
@@ -1242,7 +1225,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-28" class="slide dark thanks" aria-label="谢谢">
+<section id="page-27" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>

@@ -2,7 +2,7 @@
   {
     "id": "A",
     "role": "学生小改写",
-    "page": 8,
+    "page": 7,
     "starter": "starter/02_min.cpp",
     "solution": "solutions/02_min.cpp",
     "scope": "n 为正整数，每个数为整数",
@@ -20,7 +20,7 @@
   {
     "id": "A2",
     "role": "学生小改写",
-    "page": 10,
+    "page": 9,
     "starter": "starter/03_gap.cpp",
     "solution": "solutions/03_gap.cpp",
     "scope": "n 为正整数，每个数为整数",
@@ -67,7 +67,7 @@
   {
     "id": "C",
     "role": "独立迁移",
-    "page": 17,
+    "page": 16,
     "starter": "starter/06_judges.cpp",
     "solution": "solutions/06_judges.cpp",
     "scope": "n 至少为 3，每个分数为整数",

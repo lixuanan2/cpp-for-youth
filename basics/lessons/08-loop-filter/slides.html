@@ -50,42 +50,40 @@
 </section>
 
 <!-- quiz: checks vs kept -->
-<section class="slide lay-ask" aria-label="小测：留下 3 6 9">
-  <h2 class="t r">小测：输入 10，想输出 3 6 9，if 里写什么？</h2>
-  <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！3 的倍数除以 3 没有余数。"><i>1</i>i % 3 == 0</button>
-    <button type="button" data-fb="i / 3 == 0 只有 1 和 2 成立，那是不到 3 的数。"><i>2</i>i / 3 == 0</button>
-    <button type="button" data-fb="余 1 的是 1 4 7 10。"><i>3</i>i % 3 == 1</button>
-    <button type="button" data-fb="这样只留下 3 一个数。"><i>4</i>i == 3</button>
+<section class="slide lay-ask" aria-label="小测：回顾第 6 课">
+  <h2 class="t r">回顾第 6 课：不用 if，哪个 for 输出一样？</h2>
+  <div class="editor r d2" style="width:760px"><div class="tab">输入 9，右边的 for 里只有 cout</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 3 == 0) {&#10;            cout &lt;&lt; i &lt;&lt; endl;&#10;        }&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int n = 0;
+cin &gt;&gt; n;
+for (int i = 1; i &lt;= n; i++) {
+    if (i % 3 == 0) {
+        cout &lt;&lt; i &lt;&lt; endl;
+    }
+}</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="从 1 开始每次加 3，是 1 4 7。"><i>1</i>int i = 1; i &lt;= n; i += 3</button>
+    <button type="button" data-fb="答对了！3 的倍数正好每次差 3，能跳着数。逢七拍手的数差得不一样，才要 if 筛。"><i>2</i>int i = 3; i &lt;= n; i += 3</button>
+    <button type="button" data-fb="从 0 开始，会多输出一个 0。"><i>3</i>int i = 0; i &lt;= n; i += 3</button>
+    <button type="button" data-fb="i 是 9 时 9 &lt; 9 不成立，少了 9。"><i>4</i>int i = 3; i &lt; n; i += 3</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
 </section>
 
 <!-- threes -->
-<section class="slide lay-try" aria-label="筛出 3 的倍数" data-chapter="动手">
+<section class="slide lay-try" aria-label="换两次筛子" data-chapter="动手">
   <div class="band r"><b>动手<br>改一改</b><span>for 不用动，只换筛子。</span></div>
   <div class="turn">
-    <h2 class="r d1">筛出 3 的倍数</h2>
-    <p class="say r d1">输入整数 n。输出 1 到 n 里 3 的倍数，每个数占一行。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 10</small><pre>3
+    <h2 class="r d1">换两次筛子</h2>
+    <p class="say r d1">输入整数 n，输出的每个数占一行。<br>第 1 步：输出 1 到 n 里 3 的倍数。<br>第 2 步：改成输出 1 到 n 里个位是 7 的数。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"><div><small>第 1 步，输入 10</small><pre>3
 6
-9</pre></div><div><small>输入 2</small><pre class="muted" style="font-weight:400;font-size:40px;line-height:78px">什么也没有</pre></div></div>
+9</pre></div><div><small>第 1 步，输入 2</small><pre class="muted" style="font-weight:400;font-size:40px;line-height:78px">什么也没有</pre></div><div><small>第 2 步，输入 30</small><pre>7
+17
+27</pre></div><div><small>第 2 步，输入 6</small><pre class="muted" style="font-weight:400;font-size:40px;line-height:78px">什么也没有</pre></div></div>
+    <p class="say tip r d3">27 % 10 是 7。一个数除以 10 的余数，就是它的个位。</p>
   </div>
   <a class="ide r d3" data-code-file="starter/02_threes.cpp">▶ 在 IDE 开始改</a>
-</section>
-
-<!-- sevens -->
-<section class="slide lay-try" aria-label="个位是 7">
-  <div class="band r"><b>动手<br>改一改</b><span>27 % 10 是 7。一个数除以 10 的余数，就是它的个位。</span></div>
-  <div class="turn">
-    <h2 class="r d1">个位是 7</h2>
-    <p class="say r d1">输入整数 n。输出 1 到 n 里个位是 7 的数，每个数占一行。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 30</small><pre>7
-17
-27</pre></div><div><small>输入 6</small><pre class="muted" style="font-weight:400;font-size:40px;line-height:78px">什么也没有</pre></div></div>
-  </div>
-  <a class="ide r d3" data-code-file="starter/03_sevens.cpp">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- the game -->
@@ -116,7 +114,7 @@ Clap!
 }</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="7 就同时满足：是 7 的倍数，个位也是 7。"><i>1</i>0 个</button>
-    <button type="button" data-fb="答对了！只有 7 两个条件都满足。&amp;&amp; 要两个都成立；逢七拍手是满足一个就拍，要用 ||。"><i>2</i>1 个</button>
+    <button type="button" data-fb="答对了！只有 7 两个都满足。逢七拍手满足一个就拍，要用 ||。"><i>2</i>1 个</button>
     <button type="button" data-fb="17 和 27 个位是 7，可不是 7 的倍数。"><i>3</i>2 个</button>
     <button type="button" data-fb="6 个是 || 的结果：7 14 17 21 27 28。"><i>4</i>6 个</button>
   </div>
@@ -168,7 +166,7 @@ for (int i = 1; i &lt;= n; i++) {
   <div class="quiz r d1" data-right="2">
     <button type="button" data-fb="i 只是 1、2、3、4，每次都小于 100，条件一直成立。"><i>1</i>什么也没有</button>
     <button type="button" data-fb="这是筛 x 的结果。现在筛的是 i，不是价格。"><i>2</i>35 99</button>
-    <button type="button" data-fb="答对了！i 只是 1 到 4，每次都小于 100，筛子没起作用，读进来的每个价格都输出了。"><i>3</i>120 35 99 100</button>
+    <button type="button" data-fb="答对了！i 只是 1 到 4，都小于 100，筛子没起作用，全输出了。"><i>3</i>120 35 99 100</button>
     <button type="button" data-fb="条件里用的是 i，可是输出的还是 x。"><i>4</i>1 2 3 4</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>

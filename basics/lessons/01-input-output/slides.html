@@ -172,7 +172,7 @@ I can code</pre></div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int age = 12;&#10;    cout &lt;&lt; &quot;age&quot; &lt;&lt; age &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int age = 12;
 cout &lt;&lt; "age" &lt;&lt; age &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！有引号的 &quot;age&quot; 原样显示，没引号的 age 显示盒子里的 12，两段紧挨着。"><i>1</i>age12</button>
+    <button type="button" data-fb="答对了！有引号的原样显示，没引号的显示 12，紧挨着。"><i>1</i>age12</button>
     <button type="button" data-fb="第一个 age 在引号里，是文字，原样显示 age。"><i>2</i>1212</button>
     <button type="button" data-fb="第二个 age 没有引号，是盒子的名字，显示盒子里的 12。"><i>3</i>ageage</button>
     <button type="button" data-fb="cout 从左往右输出，先输出的是引号里的 age。"><i>4</i>12age</button>
@@ -231,7 +231,7 @@ cout &lt;&lt; age &lt;&lt; endl;
 cin &gt;&gt; age;
 cout &lt;&lt; age &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！程序从上往下一行行运行。第一次输出时还没读入，盒子里是 0；读入以后才变成 12。"><i>1</i>两行：0 和 12</button>
+    <button type="button" data-fb="答对了！先输出时还没读入，是 0；读入以后才是 12。"><i>1</i>两行：0 和 12</button>
     <button type="button" data-fb="第一句 cout 在 cin 前面，那时盒子里还是 0。"><i>2</i>两行：12 和 12</button>
     <button type="button" data-fb="两句 cout 都会运行，屏幕上有两行。"><i>3</i>一行：12</button>
     <button type="button" data-fb="cin 读入以后，盒子里的 0 换成了 12，第二句输出的是 12。"><i>4</i>两行：0 和 0</button>

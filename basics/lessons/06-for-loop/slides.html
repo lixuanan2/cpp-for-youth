@@ -91,7 +91,7 @@ for (int i = 0; i &lt; n; i++) {
 }</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="i 是 0 时也会运行一次，别漏了 0。"><i>1</i>4 颗</button>
-    <button type="button" data-fb="答对了！i 依次是 0、1、2、3、4，一共 5 个数；i 变成 5 时 5 &lt; 5 不成立。从 0 开始、用 &lt;，正好运行 n 次。"><i>2</i>5 颗</button>
+    <button type="button" data-fb="答对了！i 是 0 到 4，5 个。从 0 开始、用 &lt;，正好 n 次。"><i>2</i>5 颗</button>
     <button type="button" data-fb="i 变成 5 时，5 &lt; 5 不成立，这一轮不运行。"><i>3</i>6 颗</button>
     <button type="button" data-fb="起点 0 &lt; 5 成立，可以进大括号。"><i>4</i>0 颗</button>
   </div>
@@ -226,13 +226,13 @@ Go!</pre></div><div><small>输入 0</small><pre>Go!</pre></div></div>
 </section>
 
 <!-- quiz: step three -->
-<section class="slide lay-ask" aria-label="小测：输出 5 的倍数">
-  <h2 class="t r">小测：想输出 5 10 15 20，圆括号里写什么？</h2>
-  <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！从 5 开始，每轮加 5，20 &lt;= 20 也成立，25 才停。"><i>1</i>int i = 5; i &lt;= 20; i += 5</button>
-    <button type="button" data-fb="从 0 开始，会多输出一个 0。"><i>2</i>int i = 0; i &lt;= 20; i += 5</button>
-    <button type="button" data-fb="i 是 20 时，20 &lt; 20 不成立，少了 20。"><i>3</i>int i = 5; i &lt; 20; i += 5</button>
-    <button type="button" data-fb="从 1 开始每轮加 5，是 1 6 11 16。"><i>4</i>int i = 1; i &lt;= 20; i += 5</button>
+<section class="slide lay-ask" aria-label="小测：每次减 3">
+  <h2 class="t r">小测：想输出 20 17 14 11，圆括号里写什么？</h2>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="i 是 11 时，11 &gt; 11 不成立，少了 11。"><i>1</i>int i = 20;<br>i &gt; 11; i -= 3</button>
+    <button type="button" data-fb="答对了！从大到小，每轮减 3，11 &gt;= 11 也成立；8 才停。"><i>2</i>int i = 20;<br>i &gt;= 11; i -= 3</button>
+    <button type="button" data-fb="20 &lt;= 11 一开始就不成立，一次也不运行。"><i>3</i>int i = 20;<br>i &lt;= 11; i -= 3</button>
+    <button type="button" data-fb="数都对，可是从小到大，顺序反了。"><i>4</i>int i = 11;<br>i &lt;= 20; i += 3</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

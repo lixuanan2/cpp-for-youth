@@ -78,7 +78,7 @@
   {
     "id": "D",
     "role": "独立迁移",
-    "page": 22,
+    "page": 21,
     "starter": "starter/07_frame.cpp",
     "solution": "solutions/07_frame.cpp",
     "scope": "n 为整数",

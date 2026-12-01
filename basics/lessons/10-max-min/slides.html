@@ -50,21 +50,6 @@
   <div class="foot"></div>
 </section>
 
-<!-- slot: swap or not -->
-<section class="slide lay-walk" aria-label="换不换">
-  <h2 class="t">换不换？改个数试试</h2>
-  <div class="editor"><div class="tab">swap.cpp</div>
-<pre class="code"><span class="ln"><span class="k">#include</span> &lt;iostream&gt;</span><span class="ln"><span class="k">using namespace</span> std;</span><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln">    <span class="k">int</span> best = <input class="slot" data-var="best" value="80" inputmode="numeric" autocomplete="off" aria-label="台上的数">;</span><span class="ln">    <span class="k">int</span> x = <input class="slot" data-var="x" value="95" inputmode="numeric" autocomplete="off" aria-label="新来的数">;</span><span class="ln">    cout &lt;&lt; (x &gt; best) &lt;&lt; endl;</span><span class="ln">    <span class="k">return</span> <span class="m">0</span>;</span><span class="ln">}</span></pre></div>
-  <div class="right">
-    <div class="live-out">
-      <div><i>第 6 行：x 比台上的大吗</i><b data-eval="x &gt; best">1</b></div>
-    </div>
-    <p class="say" style="font-size:38px">1 就换 x 上台，0 就不换。<br>先猜再改：两个数一样大，换不换？</p>
-    <a class="ide">▶ 带这两个数进 IDE</a>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- quiz: changes -->
 <section class="slide lay-ask" aria-label="小测：一次也不换">
   <h2 class="t r">小测：输入哪一串数，best 上台后一次也不换？</h2>
@@ -124,7 +109,7 @@ for (int i = 1; i &lt;= n; i++) {
 cout &lt;&lt; best &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="想得到 3，要让第一个数先上台。现在台上是 0。"><i>1</i>3</button>
-    <button type="button" data-fb="答对了！3、5、4 都不比 0 小，0 一直站在台上。这回是全是正数时出错。"><i>2</i>0</button>
+    <button type="button" data-fb="答对了！3、5、4 都不比 0 小，0 一直在台上。这回全是正数出错。"><i>2</i>0</button>
     <button type="button" data-fb="4 是最后一个数。best 不是最后读到的数。"><i>3</i>4</button>
     <button type="button" data-fb="5 是最大的数。这里比的是 x &lt; best。"><i>4</i>5</button>
   </div>
@@ -141,6 +126,20 @@ cout &lt;&lt; best &lt;&lt; endl;</pre></div>
     <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 3，再输入 -4 -2 -8</small><pre>6</pre></div><div><small>输入 1，再输入 5</small><pre>0</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/03_gap.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- review lesson 9 -->
+<section class="slide lay-columns" aria-label="小测：回顾第 9 课">
+  <h2 class="t r">回顾第 9 课：哪个输出 2.5？</h2>
+  <p class="r d1 out" style="font:700 56px var(--code)">int total = 5, n = 2;</p>
+  <div class="quiz r d1" data-right="2">
+    <button type="button" data-fb="两个 int 相除，小数被去掉，得 2。"><i>1</i>total / n</button>
+    <button type="button" data-fb="先除，小数已经没了，2 * 1.0 还是 2。"><i>2</i>total / n * 1.0</button>
+    <button type="button" data-fb="答对了！先乘 1.0 变成带小数的数，再除，.5 就留住了。"><i>3</i>total * 1.0 / n</button>
+    <button type="button" data-fb="括号里先算，5 / 2 得 2，再乘 1.0 也补不回来。"><i>4</i>1.0 * (total / n)</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
 </section>
 
 <!-- position -->
@@ -161,9 +160,9 @@ cout &lt;&lt; best &lt;&lt; endl;</pre></div>
 </section>
 
 <!-- quiz: ties -->
-<section class="slide lay-ask" aria-label="小测：写成大于等于">
-  <h2 class="t r">小测：&gt; 改成 &gt;=，第二行输出几？</h2>
-  <div class="editor r d2" style="--fs:31px"><div class="tab">输入 4，再输入 3 9 5 9</div>
+<section class="slide lay-ask" aria-label="小测：一样大时谁在台上">
+  <h2 class="t r">小测：&gt; 改成 &gt;=，哪一串数的位置会变？</h2>
+  <div class="editor r d2" style="--fs:31px"><div class="tab">输入 4，再输入四个数</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int best = 0;&#10;    cin &gt;&gt; best;&#10;    int pos = 1;&#10;    for (int i = 2; i &lt;= n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &gt;= best) {&#10;            best = x;&#10;            pos = i;&#10;        }&#10;    }&#10;    cout &lt;&lt; best &lt;&lt; endl;&#10;    cout &lt;&lt; pos &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 6" data-mod="7:原来是 x &gt; best">int best = 0;
 cin &gt;&gt; best;
 int pos = 1;
@@ -177,11 +176,11 @@ for (int i = 2; i &lt;= n; i++) {
 }
 cout &lt;&lt; best &lt;&lt; endl;
 cout &lt;&lt; pos &lt;&lt; endl;</pre></div>
-  <div class="quiz r d1" data-right="2">
-    <button type="button" data-fb="这是第一个 9 的位置。&gt;= 碰到一样大的也会换。"><i>1</i>2</button>
-    <button type="button" data-fb="第 3 个数是 5，5 &gt;= 9 不成立，不会换。"><i>2</i>3</button>
-    <button type="button" data-fb="答对了！第 4 个数 9 &gt;= 9 成立，也换了。一样大时，&gt; 留第一个，&gt;= 留最后一个。"><i>3</i>4</button>
-    <button type="button" data-fb="最大值还是 9，第二行输出的是位置。"><i>4</i>9</button>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="越来越大，没有一样的，位置都是 4。"><i>1</i>1 2 3 4</button>
+    <button type="button" data-fb="答对了！&gt; 留第一个 9，是 2；&gt;= 碰到一样大的也换，是 4。"><i>2</i>3 9 5 9</button>
+    <button type="button" data-fb="两个 3 一样大，可后面的 9 更大，位置都是 3。"><i>3</i>3 3 9 5</button>
+    <button type="button" data-fb="9 一直是最大的，后面没有和它一样大的，位置都是 1。"><i>4</i>9 1 2 5</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -206,28 +205,8 @@ cout &lt;&lt; pos &lt;&lt; endl;</pre></div>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:600px;--mid:600px">
     <div class="r d1" style="padding:26px 0 28px"><code style="font-size:44px">int best = 0;</code><b style="font-size:44px">int best = 0;<br>cin &gt;&gt; best;</b><span>先放 0，全是负数时 0 会抢走答案</span></div>
-    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 1; …)</code><b style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 2; …)</b><span>第一个已经读了，从 1 开始会多等一个数</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 1; …)</code><b style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 2; …)</b><span>从 1 开始，程序会停下来等第 n + 1 个数</span></div>
     <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">if (x &gt;= best)</code><b style="font-size:44px">if (x &gt; best)</b><span>想要最早的位置，一样大时不能换</span></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
-<!-- predict extra read -->
-<section class="slide dark lay-predict" aria-label="预测：i 从 1 开始" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：i 写成从 1 开始</h2>
-  <div class="editor"><div class="tab">max.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int best = 0;&#10;    cin &gt;&gt; best;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &gt; best) {&#10;            best = x;&#10;        }&#10;    }&#10;    cout &lt;&lt; best &lt;&lt; endl;&#10;    return 0;&#10;}" data-stdin="3&#10;-4 -2 -8&#10;" style="counter-reset:ln 7" data-light="2:2">    cin &gt;&gt; best;
-    for (int i = 1; i &lt;= n; i++) {
-        int x = 0;
-        cin &gt;&gt; x;</pre></div>
-  <div class="turns">
-    <p class="say only1">输入 3，再输入 -4 -2 -8，按下回车。接下来会怎样？</p>
-    <p class="say only2">循环前读了 1 个，循环里还要读 3 个，一共要 4 个数。</p>
-    <p class="say step s3">没有报错，也没有答案。程序停在第 11 行，等第 4 个数。<br>运行后没反应时，先想想：<b>它是不是在等我输入？</b></p>
-  </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="height:220px;width:450px"><small>屏幕上</small><pre style="font-weight:400">光标一直闪</pre></div>
   </div>
   <div class="foot"></div>
 </section>
@@ -236,7 +215,7 @@ cout &lt;&lt; pos &lt;&lt; endl;</pre></div>
 <section class="slide dark lay-ask" aria-label="找错：换反了">
   <h2 class="t r">找错：哪一行有问题？</h2>
   <div class="editor r d1"><div class="tab">max.cpp（只阅读）</div>
-<pre class="code pick" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int best = 0;&#10;    cin &gt;&gt; best;&#10;    for (int i = 2; i &lt;= n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &gt; best) {&#10;            best = x;&#10;        }&#10;    }&#10;    cout &lt;&lt; best &lt;&lt; endl;&#10;    return 0;&#10;}" data-bug="4" data-yes="找到了！等号是把右边放进左边的盒子，x = best 改的是 x。要写成 best = x;。" data-no="这一行没有问题。想一想：best 真的被换掉了吗？"><span class="ln">    cin &gt;&gt; best;</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">2</span>; i &lt;= n; i++) {</span><span class="ln">        <span class="k">if</span> (x &gt; best) {</span><span class="ln">            x = best;</span><span class="ln">        }</span></pre></div>
+<pre class="code pick" data-bug="4" data-yes="找到了！等号是把右边放进左边的盒子，x = best 改的是 x。要写成 best = x;。" data-no="这一行没有问题。想一想：best 真的被换掉了吗？"><span class="ln">    cin &gt;&gt; best;</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">2</span>; i &lt;= n; i++) {</span><span class="ln">        <span class="k">if</span> (x &gt; best) {</span><span class="ln">            x = best;</span><span class="ln">        }</span></pre></div>
   <p class="say r d2">x 在循环里读入，这里省略了。<br>输入 3，再输入 1 5 2，屏幕上是 1，不是 5。<br>点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
   <div class="foot"></div>
