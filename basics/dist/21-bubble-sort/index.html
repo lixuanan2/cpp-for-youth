@@ -1032,25 +1032,8 @@ dialog p{color:var(--muted);font-size:15px}
   <a class="ide r d3" data-code="// 【正中间的数】&#10;// 先输入 n，是 1 到 19 的奇数，再输入 n 个整数。排好以后，&#10;//   只输出正中间的那个数。&#10;// 例如输入（每个一行）：5、4 1 8 3 9&#10;// 应该输出：4&#10;// 提示：排好以后，正中间的下标是几？&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 1; pass++) {&#10;        for (int j = 0; j &lt; n - 1 - pass; j++) {&#10;            if (a[j] &gt; a[j + 1]) {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
-<!-- predict out of range -->
-<section id="page-13" class="slide dark lay-predict" aria-label="预测：多比了一次" data-chapter="常见错误" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：内层写成 j &lt; n - pass</h2>
-  <div class="editor" style="--fs:38px"><div class="tab">sort.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 1; pass++) {&#10;        for (int j = 0; j &lt; n - pass; j++) {&#10;            if (a[j] &gt; a[j + 1]) {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 11"><span class="ln l2">        <span class="k">for</span> (<span class="k">int</span> j = <span class="m">0</span>; j &lt; n - pass; j++) {</span></pre></div>
-  <div class="turns">
-    <p class="say only1">数组开的是 int a[20] = {};<br>输入 3，再输入 3 1 2，屏幕上是什么？</p>
-    <p class="say only2">第一轮 j 走到 2，要比 a[2] 和 a[3]。可是只读了 3 个数，a[3] 里是 = {} 放的 0。</p>
-    <p class="say step s3">3 被换到了读入的数据后面，原本不属于输入的 0 被换了进来。数据丢了一个，还多了一个不该有的数。<br>写 a[j + 1] 时要算清楚：j 最大只能到 n - 2，再减去已经排好的。</p>
-  </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>1 0 2</pre></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- read an error -->
-<section id="page-14" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 1; pass++) {&#10;        for (int j = 0; j &lt; n - 1 - pass; j++) {&#10;            if (a[j] &gt; a[j + 1] {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+<section id="page-13" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 1; pass++) {&#10;        for (int j = 0; j &lt; n - 1 - pass; j++) {&#10;            if (a[j] &gt; a[j + 1] {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
   <h2 class="t r">易错点</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:600px;--mid:600px">
@@ -1062,7 +1045,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-15" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 2; pass++) {&#10;        for (int j = 0; j &lt; n - 1 - pass; j++) {&#10;            if (a[j] &gt; a[j + 1]) {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：哪一串排不好">
+<section id="page-14" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[20] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    for (int pass = 0; pass &lt; n - 2; pass++) {&#10;        for (int j = 0; j &lt; n - 1 - pass; j++) {&#10;            if (a[j] &gt; a[j + 1]) {&#10;                int temp = a[j];&#10;                a[j] = a[j + 1];&#10;                a[j + 1] = temp;&#10;            }&#10;        }&#10;    }&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：哪一串排不好">
   <h2 class="t r">找错：哪一串排不好？再点出那一行</h2>
   <div class="editor r d1" style="--fs:33px"><div class="tab">想从小到大排（只阅读）</div>
 <pre class="code pick" data-bug="1" data-yes="找到了！少比一轮，1 还差一格没到位。要写 pass &lt; n - 1。" data-no="这一行没有问题。想一想：4 个数要比几轮？这里比了几轮？"><span class="ln"><span class="k">for</span> (<span class="k">int</span> pass = <span class="m">0</span>; pass &lt; n - <span class="m">2</span>; pass++) {</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> j = <span class="m">0</span>; j &lt; n - <span class="m">1</span> - pass; j++) {</span><span class="ln">        <span class="k">if</span> (a[j] &gt; a[j + <span class="m">1</span>]) {</span><span class="ln">            <span class="k">int</span> temp = a[j];</span><span class="ln">            a[j] = a[j + <span class="m">1</span>];</span><span class="ln">            a[j + <span class="m">1</span>] = temp;</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">}</span></pre></div>
@@ -1077,7 +1060,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-16" class="slide clay lay-notes challenge" aria-label="成绩排名" data-chapter="挑战">
+<section id="page-15" class="slide clay lay-notes challenge" aria-label="成绩排名" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">成绩<br>排名</h2>
   <p class="say r d2">先输入 n（1 到 20），再输入 n 行，每行一个编号和分数。按分数从高到低输出编号，每行一个；<b>分数一样时，先输入的排前面</b>。</p>
@@ -1094,7 +1077,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-17" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-16" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>编号和分数要一起换，用第 19 课的 Record 卡片，一整张一起交换。</span></p>
@@ -1104,7 +1087,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-18" class="slide dark" aria-label="参考答案：成绩排名" data-answer="C" data-steps="2" data-at="2">
+<section id="page-17" class="slide dark" aria-label="参考答案：成绩排名" data-answer="C" data-steps="2" data-at="2">
   <h2 class="t">参考答案：成绩排名</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:35px"><div class="tab">rank.cpp</div>
@@ -1115,7 +1098,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-19" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-18" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>为什么一轮比完，最大的一定到了最后？<em class="step s2" style="display:block">它每次比较都赢，一路被换到后面，没有谁拦得住。</em></span></p>
@@ -1127,7 +1110,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-20" class="slide lay-columns" aria-label="速查卡">
+<section id="page-19" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <p class="r d1" style="font:700 56px var(--code)">int temp = a[j]; a[j] = a[j + 1]; a[j + 1] = temp;</p>
   <div class="sheet3">
@@ -1141,7 +1124,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-21" class="slide lay-columns" aria-label="后面再学">
+<section id="page-20" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>sort()</code><span>下一课：C++ 自带的排序，一行排好</span></div>
@@ -1153,7 +1136,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-22" class="slide dark thanks" aria-label="谢谢">
+<section id="page-21" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>

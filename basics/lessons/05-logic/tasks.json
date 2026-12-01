@@ -13,26 +13,26 @@
   {
     "id": "A2",
     "role": "学生小改写",
-    "page": 8,
-    "starter": "starter/02_interval_teen.cpp",
+    "page": 7,
+    "starter": "starter/01_interval.cpp",
     "solution": "solutions/02_interval_teen.cpp",
     "scope": "区间改为 13 到 15",
     "sample_input": "13\n",
     "sample_output": "Yes\n",
-    "description": "改成 13 到 15 岁，分界线两边都要对。",
+    "description": "一页两步：先写 6 到 12 岁，再改成 13 到 15 岁。",
     "brief": {
-      "title": "改成 13 到 15 岁",
+      "title": "自己写出年龄区间",
       "goal": [
-        "把区间改成 13 到 15：在里面输出 Yes，不在里面输出 No。",
-        "先想好每个数的结果，再运行，看和你想的一样不一样。"
-      ],
-      "hint": "注意 15 也要算在里面。"
+        "年龄是整数。先想好每个数的结果，再运行。",
+        "第 1 步：6 到 12 岁输出 Yes，其余输出 No。",
+        "第 2 步：改成 13 到 15 岁，15 也要算在里面。"
+      ]
     }
   },
   {
     "id": "B",
     "role": "基础例题",
-    "page": 10,
+    "page": 9,
     "starter": "starter/03_either90.cpp",
     "solution": "solutions/03_either90.cpp",
     "scope": "a、b 为整数，用空格隔开",
@@ -43,7 +43,7 @@
   {
     "id": "B2",
     "role": "学生小改写",
-    "page": 14,
+    "page": 12,
     "starter": "starter/04_both90.cpp",
     "solution": "solutions/04_both90.cpp",
     "scope": "a、b 为整数，用空格隔开",
@@ -61,7 +61,7 @@
   {
     "id": "C",
     "role": "学生小改写",
-    "page": 15,
+    "page": 13,
     "starter": "starter/05_both_multiples.cpp",
     "solution": "solutions/05_both_multiples.cpp",
     "scope": "n 为整数",
@@ -79,7 +79,7 @@
   {
     "id": "D",
     "role": "独立迁移",
-    "page": 20,
+    "page": 18,
     "starter": "starter/06_ride.cpp",
     "solution": "solutions/06_ride.cpp",
     "scope": "身高、年龄为整数，陪同为 1 或 0，用空格隔开",

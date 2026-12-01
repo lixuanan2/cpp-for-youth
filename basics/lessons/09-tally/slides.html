@@ -218,36 +218,25 @@ cout &lt;&lt; count &lt;&lt; endl;</pre></div>
 </section>
 
 <!-- predict average -->
-<section class="slide dark lay-predict" aria-label="预测：平均分" data-chapter="平均分" data-steps="3" data-at="3">
+<section class="slide dark lay-predict" aria-label="预测：平均分" data-chapter="平均分" data-steps="4" data-at="4">
   <h2 class="t">猜一猜：平均分是多少？</h2>
   <div class="editor"><div class="tab">average.cpp</div>
-<pre class="code" data-file="solutions/demo_avg.cpp" data-lines="13-13" style="counter-reset:ln 12" data-light="1:2"></pre></div>
-  <div class="turns">
-    <p class="say only1">3 个成绩 80 85 86，total 是 251，n 是 3。<br>屏幕上是几？</p>
-    <p class="say only2">251 除以 3 约等于 83.67。<br>可是 total 和 n 都是 int。</p>
-    <p class="say step s3">这是第 2 课的整数除法：两个 int 相除，小数被去掉了。<br>总分是整数没问题，问题出在除的时候。</p>
+<pre class="code was" data-file="solutions/demo_avg.cpp" data-lines="13-13" style="counter-reset:ln 12" data-light="1:2"></pre>
+<pre class="code" data-change="3" data-file="solutions/09_average.cpp" data-lines="13-13" style="counter-reset:ln 12"></pre></div>
+  <div class="says">
+    <div class="turns">
+      <p class="say only1">3 个成绩 80 85 86，total 是 251，n 是 3。<br>屏幕上是几？</p>
+      <p class="say only2">251 除以 3 约等于 83.67。可是 total 和 n 都是 int：<br>这是第 2 课的整数除法，小数被去掉了，只剩 83。</p>
+      <p class="say step s3">total / n 是两个 int 相除，只剩 83。<br>先乘 1.0 得到一个带小数的数，再除就不会丢掉小数。<br>第 2 课的 7.0 / 2 也是这个道理。</p>
+    </div>
+    <p class="say step s4"><b>n 要从 1 开始。</b>总共 0 个人时不能算平均分：<br>整数除以 0 没有正确答案，程序可能退出，也可能给错数。</p>
   </div>
   <div class="answer turns">
     <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>83</pre></div>
+    <div class="slip tilt only2 short" style="width:450px"><small>屏幕上</small><pre>83</pre></div>
+    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>83.6667</pre></div>
   </div>
-  <a class="ide step s3">▶ 在 IDE 验证</a>
-  <div class="foot"></div>
-</section>
-
-<!-- average -->
-<section class="slide dark lay-predict" aria-label="乘 1.0 得到小数" data-steps="2" data-at="2">
-  <h2 class="t r">先乘 1.0，再除</h2>
-  <div class="editor r d1"><div class="tab">average.cpp</div>
-<pre class="code" data-file="solutions/09_average.cpp" data-lines="13-13" style="counter-reset:ln 12"></pre></div>
-  <div class="turns">
-    <p class="say only1">total * 1.0 得到一个带小数的数，再除就不会丢掉小数。<br>第 2 课的 7.0 / 2 也是这个道理。</p>
-    <p class="say step s2"><b>n 要从 1 开始。</b>总共 0 个人时不能算平均分：<br>整数除以 0 没有正确答案，程序可能直接退出，也可能给出错的数。</p>
-  </div>
-  <div class="answer">
-    <div class="slip tilt r d3 short" style="width:450px"><small>屏幕上</small><pre>83.6667</pre></div>
-    <a class="ide r d3">▶ 在 IDE 打开</a>
-  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
   <div class="foot"></div>
 </section>
 

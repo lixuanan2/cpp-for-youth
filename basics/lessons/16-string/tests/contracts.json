@@ -15,21 +15,6 @@
     "expected": "tests/01_word-03.out"
   },
   {
-    "source": "solutions/02_ends.cpp",
-    "input": "tests/02_ends-01.in",
-    "expected": "tests/02_ends-01.out"
-  },
-  {
-    "source": "solutions/02_ends.cpp",
-    "input": "tests/02_ends-02.in",
-    "expected": "tests/02_ends-02.out"
-  },
-  {
-    "source": "solutions/02_ends.cpp",
-    "input": "tests/02_ends-03.in",
-    "expected": "tests/02_ends-03.out"
-  },
-  {
     "source": "solutions/03_letters.cpp",
     "input": "tests/03_letters-01.in",
     "expected": "tests/03_letters-01.out"

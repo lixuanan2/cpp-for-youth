@@ -303,25 +303,6 @@ for (int row = 1; row &lt;= n; row++) {
   <div class="foot"></div>
 </section>
 
-<!-- predict wrong update -->
-<section class="slide dark lay-predict" aria-label="预测：内层写成 row++" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：内层写成了 row++</h2>
-  <div class="editor"><div class="tab">stuck.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int rows = 0, cols = 0;&#10;    cin &gt;&gt; rows &gt;&gt; cols;&#10;    for (int row = 1; row &lt;= rows; row++) {&#10;        for (int col = 1; col &lt;= cols; row++) {&#10;            cout &lt;&lt; &quot;*&quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" data-stdin="2 3&#10;" style="counter-reset:ln 7" data-light="1:2">        for (int col = 1; col &lt;= cols; row++) {
-            cout &lt;&lt; "*";
-        }</pre></div>
-  <div class="turns">
-    <p class="say only1" style="font-size:36px">输入 2 3，会怎样？</p>
-    <p class="say only2">内层的条件看 col，更新改的却是 row。col 一直是 1。</p>
-    <p class="say step s3">内层停不下来，星一直接着往后输出。在线 IDE 里点 Stop。<br>写内层时，三段都要写 col，一个字母也别抄错。</p>
-  </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上一直刷</small><pre>******…</pre></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- bug hunt -->
 <section class="slide dark lay-ask" aria-label="找错：只画了一行">
   <h2 class="t r">找错：哪一行有问题？</h2>

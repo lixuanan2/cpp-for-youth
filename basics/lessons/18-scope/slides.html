@@ -105,35 +105,23 @@
   <div class="foot"></div>
 </section>
 
-<!-- same name -->
-<section class="slide dark lay-predict" aria-label="同名的两个盒子" data-chapter="作用域" data-steps="2" data-at="2" style="--predict-code:1000px">
-  <h2 class="t r">名字一样，也是两个盒子</h2>
-  <div class="editor r d1" style="width:1000px"><div class="tab">same.cpp</div>
-<pre class="code" data-file="solutions/04_same_name.cpp" data-lines="4-12" style="counter-reset:ln 3" data-light="2,7:1"></pre></div>
-  <div class="answer">
-  <div class="turns">
-      <p class="say only1 small">在大括号里准备的变量，只在这对大括号里能用，这叫它的<b>作用域</b>。</p>
-      <p class="say step s2 small">f 里的 x 和 main 里的 x 各有各的地盘，互不打扰。</p>
-    </div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- predict same name -->
-<section class="slide dark lay-predict" aria-label="预测：输出哪个 x" data-steps="3" data-at="3" style="--predict-code:1000px">
-  <h2 class="t">猜一猜：same.cpp 输出几？</h2>
+<section class="slide dark lay-predict" aria-label="预测：输出哪个 x" data-chapter="作用域" data-steps="4" data-at="4" style="--predict-code:1000px">
+  <h2 class="t">猜一猜：两个 x，输出几？</h2>
   <div class="editor" style="width:1000px"><div class="tab">same.cpp</div>
-<pre class="code" data-file="solutions/04_same_name.cpp" data-lines="9-12" style="counter-reset:ln 8" data-light="3:2"></pre></div>
-  <div class="turns">
-    <p class="say only1">屏幕上是 1 还是 100？</p>
-    <p class="say only2">f 运行时，在自己的地盘里准备了一个 x，放进 100，交回 100，没人接。</p>
-    <p class="say step s3">main 里的 x 一直是 1。名字一样，不代表是同一个盒子。</p>
+<pre class="code" data-file="solutions/04_same_name.cpp" data-lines="4-12" style="counter-reset:ln 3" data-light="2:2 9:3"></pre></div>
+  <div class="answer">
+    <div class="says">
+      <div class="turns">
+        <p class="say only1 small">屏幕上是 1 还是 100？</p>
+        <p class="say only2 small">f 运行时，在自己的地盘里准备了一个 x，放进 100，交回 100，没人接。</p>
+        <p class="say step s3 small">main 里的 x 一直是 1。名字一样，也是两个盒子。</p>
+      </div>
+      <p class="say step s4 small">在大括号里准备的变量，只在这对大括号里能用，这叫它的<b>作用域</b>。f 里的 x 和 main 里的 x 各有各的地盘，互不打扰。</p>
+    </div>
+    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>1</pre></div>
+    <a class="ide step s3">▶ 在 IDE 验证</a>
   </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short"><small>屏幕上</small><pre>1</pre></div>
-  </div>
-  <a class="ide step s3">▶ 在 IDE 验证</a>
   <div class="foot"></div>
 </section>
 

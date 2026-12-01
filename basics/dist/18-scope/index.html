@@ -977,40 +977,28 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<!-- same name -->
-<section id="page-9" class="slide dark lay-predict" aria-label="同名的两个盒子" data-chapter="作用域" data-steps="2" data-at="2" style="--predict-code:1000px">
-  <h2 class="t r">名字一样，也是两个盒子</h2>
-  <div class="editor r d1" style="width:1000px;--fs:43px"><div class="tab">same.cpp</div>
-<pre class="code" data-file="solutions/04_same_name.cpp" data-lines="4-12" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int f() {&#10;    int x = 100;&#10;    return x;&#10;}&#10;&#10;int main() {&#10;    int x = 1;&#10;    f();&#10;    cout &lt;&lt; x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 3"><span class="ln"><span class="k">int</span> <span class="f">f</span>() {</span><span class="ln l1">    <span class="k">int</span> x = <span class="m">100</span>;</span><span class="ln">    <span class="k">return</span> x;</span><span class="ln">}</span><span class="ln"></span><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln l1">    <span class="k">int</span> x = <span class="m">1</span>;</span><span class="ln">    <span class="f">f</span>();</span><span class="ln">    cout &lt;&lt; x &lt;&lt; endl;</span></pre></div>
-  <div class="answer">
-  <div class="turns">
-      <p class="say only1 small">在大括号里准备的变量，只在这对大括号里能用，这叫它的<b>作用域</b>。</p>
-      <p class="say step s2 small">f 里的 x 和 main 里的 x 各有各的地盘，互不打扰。</p>
-    </div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- predict same name -->
-<section id="page-10" class="slide dark lay-predict" aria-label="预测：输出哪个 x" data-steps="3" data-at="3" style="--predict-code:1000px">
-  <h2 class="t">猜一猜：same.cpp 输出几？</h2>
-  <div class="editor" style="width:1000px;--fs:58px"><div class="tab">same.cpp</div>
-<pre class="code" data-file="solutions/04_same_name.cpp" data-lines="9-12" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int f() {&#10;    int x = 100;&#10;    return x;&#10;}&#10;&#10;int main() {&#10;    int x = 1;&#10;    f();&#10;    cout &lt;&lt; x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 8"><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln">    <span class="k">int</span> x = <span class="m">1</span>;</span><span class="ln l2">    <span class="f">f</span>();</span><span class="ln">    cout &lt;&lt; x &lt;&lt; endl;</span></pre></div>
-  <div class="turns">
-    <p class="say only1">屏幕上是 1 还是 100？</p>
-    <p class="say only2">f 运行时，在自己的地盘里准备了一个 x，放进 100，交回 100，没人接。</p>
-    <p class="say step s3">main 里的 x 一直是 1。名字一样，不代表是同一个盒子。</p>
+<section id="page-9" class="slide dark lay-predict" aria-label="预测：输出哪个 x" data-chapter="作用域" data-steps="4" data-at="4" style="--predict-code:1000px">
+  <h2 class="t">猜一猜：两个 x，输出几？</h2>
+  <div class="editor" style="width:1000px;--fs:43px"><div class="tab">same.cpp</div>
+<pre class="code" data-file="solutions/04_same_name.cpp" data-lines="4-12" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int f() {&#10;    int x = 100;&#10;    return x;&#10;}&#10;&#10;int main() {&#10;    int x = 1;&#10;    f();&#10;    cout &lt;&lt; x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 3"><span class="ln"><span class="k">int</span> <span class="f">f</span>() {</span><span class="ln l2">    <span class="k">int</span> x = <span class="m">100</span>;</span><span class="ln">    <span class="k">return</span> x;</span><span class="ln">}</span><span class="ln"></span><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln">    <span class="k">int</span> x = <span class="m">1</span>;</span><span class="ln">    <span class="f">f</span>();</span><span class="ln l3">    cout &lt;&lt; x &lt;&lt; endl;</span></pre></div>
+  <div class="answer">
+    <div class="says">
+      <div class="turns">
+        <p class="say only1 small">屏幕上是 1 还是 100？</p>
+        <p class="say only2 small">f 运行时，在自己的地盘里准备了一个 x，放进 100，交回 100，没人接。</p>
+        <p class="say step s3 small">main 里的 x 一直是 1。名字一样，也是两个盒子。</p>
+      </div>
+      <p class="say step s4 small">在大括号里准备的变量，只在这对大括号里能用，这叫它的<b>作用域</b>。f 里的 x 和 main 里的 x 各有各的地盘，互不打扰。</p>
+    </div>
+    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>1</pre></div>
+    <a class="ide step s3">▶ 在 IDE 验证</a>
   </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short"><small>屏幕上</small><pre>1</pre></div>
-  </div>
-  <a class="ide step s3">▶ 在 IDE 验证</a>
   <div class="foot"></div>
 </section>
 
 <!-- quiz: scope -->
-<section id="page-11" class="slide lay-columns" aria-label="小测：参数也叫 n">
+<section id="page-10" class="slide lay-columns" aria-label="小测：参数也叫 n">
   <h2 class="t r">小测：参数也叫 n，main 里 n 是 4，输出几？</h2>
   <p class="r d1 out" style="font:700 52px/1.5 var(--code)">int change(int n) { n++; return n; }<br>change(n); cout &lt;&lt; n;</p>
   <div class="quiz r d1" data-right="0">
@@ -1024,7 +1012,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- max3 -->
-<section id="page-12" class="slide lay-try" aria-label="三个数里最大的" data-chapter="函数用函数">
+<section id="page-11" class="slide lay-try" aria-label="三个数里最大的" data-chapter="函数用函数">
   <div class="band r"><b>动手<br>写一写</b><span>bigger 已经写好了。先比两个，再拿结果和第三个比。</span></div>
   <div class="turn">
     <h2 class="r d1">三个数里最大的</h2>
@@ -1035,7 +1023,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- read an error -->
-<section id="page-13" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int f() {&#10;    int x = 100;&#10;    return x;&#10;}&#10;&#10;int main() {&#10;    f();&#10;    cout &lt;&lt; x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+<section id="page-12" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int f() {&#10;    int x = 100;&#10;    return x;&#10;}&#10;&#10;int main() {&#10;    f();&#10;    cout &lt;&lt; x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
   <h2 class="t r">易错点</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:600px">
@@ -1047,7 +1035,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-14" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int bigger(int a, int b) {&#10;    if (a &gt; b) {&#10;        return a;&#10;    }&#10;    return b;&#10;}&#10;&#10;int main() {&#10;    int a = 0, b = 0, c = 0;&#10;    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;&#10;    int larger = bigger(a, b);&#10;    cout &lt;&lt; bigger(a, c) &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：最大的怎么是 5">
+<section id="page-13" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int bigger(int a, int b) {&#10;    if (a &gt; b) {&#10;        return a;&#10;    }&#10;    return b;&#10;}&#10;&#10;int main() {&#10;    int a = 0, b = 0, c = 0;&#10;    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;&#10;    int larger = bigger(a, b);&#10;    cout &lt;&lt; bigger(a, c) &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：最大的怎么是 5">
   <h2 class="t r">找错：1 9 5 最大的怎么是 5？</h2>
   <div class="editor r d1" style="--fs:50px"><div class="tab">max3.cpp（只阅读）</div>
 <pre class="code pick" data-bug="4" data-yes="找到了！前面算好的 larger 没用上，又拿 a 去比了。要写 bigger(larger, c)。" data-no="这一行没有问题。想一想：9 在哪个盒子里，后来有没有用到它？"><span class="ln"><span class="k">int</span> a = <span class="m">0</span>, b = <span class="m">0</span>, c = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;</span><span class="ln"><span class="k">int</span> larger = <span class="f">bigger</span>(a, b);</span><span class="ln">cout &lt;&lt; <span class="f">bigger</span>(a, c) &lt;&lt; endl;</span></pre></div>
@@ -1057,7 +1045,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-15" class="slide clay lay-notes challenge" aria-label="小树长高" data-chapter="挑战">
+<section id="page-14" class="slide clay lay-notes challenge" aria-label="小树长高" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">小树<br>长高</h2>
   <p class="say r d2">一行输入树高 h 和天数 d，都是整数。小树每天长高自己的一半，<b>按整数除法算</b>：h + h / 2。写函数 grow 算出长一天以后的高度，用它算出 d 天后的高度。</p>
@@ -1067,7 +1055,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-16" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-15" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>grow 只管一天：交进去今天的高度，交回明天的高度。</span></p>
@@ -1077,7 +1065,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-17" class="slide dark" aria-label="参考答案：小树长高" data-answer="C" data-steps="2" data-at="2">
+<section id="page-16" class="slide dark" aria-label="参考答案：小树长高" data-answer="C" data-steps="2" data-at="2">
   <h2 class="t">参考答案：小树长高</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:38px"><div class="tab">grow.cpp</div>
@@ -1088,7 +1076,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-18" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-17" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>为什么 change(n) 能用到 n 的数，却改不了 n？<em class="step s2" style="display:block">交进去的是一份副本：数抄过去了，改的是函数自己的盒子。</em></span></p>
@@ -1100,7 +1088,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-19" class="slide lay-columns" aria-label="速查卡">
+<section id="page-18" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <p class="r d1" style="font:700 56px var(--code)">n = addOne(n);</p>
   <div class="sheet3">
@@ -1114,7 +1102,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-20" class="slide lay-columns" aria-label="后面再学">
+<section id="page-19" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>引用 &amp;</code><span>不交副本，直接把原来的盒子交进去</span></div>
@@ -1126,7 +1114,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-21" class="slide dark thanks" aria-label="谢谢">
+<section id="page-20" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>

@@ -50,21 +50,6 @@
   <div class="foot"></div>
 </section>
 
-<!-- slot: swap or not -->
-<section class="slide lay-walk" aria-label="换不换">
-  <h2 class="t">换不换？改个数试试</h2>
-  <div class="editor"><div class="tab">swap.cpp</div>
-<pre class="code"><span class="ln"><span class="k">#include</span> &lt;iostream&gt;</span><span class="ln"><span class="k">using namespace</span> std;</span><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln">    <span class="k">int</span> best = <input class="slot" data-var="best" value="80" inputmode="numeric" autocomplete="off" aria-label="台上的数">;</span><span class="ln">    <span class="k">int</span> x = <input class="slot" data-var="x" value="95" inputmode="numeric" autocomplete="off" aria-label="新来的数">;</span><span class="ln">    cout &lt;&lt; (x &gt; best) &lt;&lt; endl;</span><span class="ln">    <span class="k">return</span> <span class="m">0</span>;</span><span class="ln">}</span></pre></div>
-  <div class="right">
-    <div class="live-out">
-      <div><i>第 6 行：x 比台上的大吗</i><b data-eval="x &gt; best">1</b></div>
-    </div>
-    <p class="say" style="font-size:38px">1 就换 x 上台，0 就不换。<br>先猜再改：两个数一样大，换不换？</p>
-    <a class="ide">▶ 带这两个数进 IDE</a>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- quiz: changes -->
 <section class="slide lay-ask" aria-label="小测：一次也不换">
   <h2 class="t r">小测：输入哪一串数，best 上台后一次也不换？</h2>
@@ -220,28 +205,8 @@ cout &lt;&lt; pos &lt;&lt; endl;</pre></div>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:600px;--mid:600px">
     <div class="r d1" style="padding:26px 0 28px"><code style="font-size:44px">int best = 0;</code><b style="font-size:44px">int best = 0;<br>cin &gt;&gt; best;</b><span>先放 0，全是负数时 0 会抢走答案</span></div>
-    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 1; …)</code><b style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 2; …)</b><span>第一个已经读了，从 1 开始会多等一个数</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 1; …)</code><b style="font-size:44px">cin &gt;&gt; best;<br>for (int i = 2; …)</b><span>从 1 开始，程序会停下来等第 n + 1 个数</span></div>
     <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">if (x &gt;= best)</code><b style="font-size:44px">if (x &gt; best)</b><span>想要最早的位置，一样大时不能换</span></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
-<!-- predict extra read -->
-<section class="slide dark lay-predict" aria-label="预测：i 从 1 开始" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：i 写成从 1 开始</h2>
-  <div class="editor"><div class="tab">max.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int best = 0;&#10;    cin &gt;&gt; best;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &gt; best) {&#10;            best = x;&#10;        }&#10;    }&#10;    cout &lt;&lt; best &lt;&lt; endl;&#10;    return 0;&#10;}" data-stdin="3&#10;-4 -2 -8&#10;" style="counter-reset:ln 7" data-light="2:2">    cin &gt;&gt; best;
-    for (int i = 1; i &lt;= n; i++) {
-        int x = 0;
-        cin &gt;&gt; x;</pre></div>
-  <div class="turns">
-    <p class="say only1">输入 3，再输入 -4 -2 -8，按下回车。接下来会怎样？</p>
-    <p class="say only2">循环前读了 1 个，循环里还要读 3 个，一共要 4 个数。</p>
-    <p class="say step s3">没有报错，也没有答案。程序停在第 11 行，等第 4 个数。<br>运行后没反应时，先想想：<b>它是不是在等我输入？</b></p>
-  </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="height:220px;width:450px"><small>屏幕上</small><pre style="font-weight:400">光标一直闪</pre></div>
   </div>
   <div class="foot"></div>
 </section>

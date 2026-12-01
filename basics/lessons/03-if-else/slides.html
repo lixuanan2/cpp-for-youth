@@ -7,17 +7,6 @@
   <div class="foot"></div>
 </section>
 
-<!-- recap -->
-<section class="slide lay-columns" aria-label="前两课用得上的三句">
-  <h2 class="t r">前两课有三句马上要用</h2>
-  <div class="sheet3">
-    <div class="r d1"><code>int score = 0;</code><span>准备一个放整数的盒子</span></div>
-    <div class="r d2"><code>cin &gt;&gt; score;</code><span>等你打字，把数放进盒子</span></div>
-    <div class="r d3"><code>7 % 2</code><span>求余数，后面判断奇偶要用</span></div>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- the problem -->
 <section class="slide lay-columns" aria-label="输入成绩，判断及格">
   <h2 class="t r">输入成绩，怎样判断及格？</h2>
@@ -183,21 +172,10 @@ if (score &lt; 60) {
   <div class="band r"><b>动手<br>写一写</b><span>先自己写，写不出来再翻回去看一眼。</span></div>
   <div class="turn">
     <h2 class="r d1">写出及格判断</h2>
-    <p class="say r d1">分数是 0 到 100 的整数。写完运行三次，每次输入一个分数。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"><div><small>输入 59</small><pre>Retry</pre></div><div><small>输入 60</small><pre>Pass</pre></div><div><small>输入 100</small><pre>Pass</pre></div></div>
+    <p class="say r d1">分数是 0 到 100 的整数。<br>第 1 步：60 分及以上输出 Pass，否则输出 Retry。<br>第 2 步：把分数线改成 90，先猜 89 和 90 各输出什么。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"><div><small>第 1 步，输入 59</small><pre>Retry</pre></div><div><small>第 1 步，输入 60</small><pre>Pass</pre></div><div><small>第 2 步，输入 89</small><pre>Retry</pre></div><div><small>第 2 步，输入 90</small><pre>Pass</pre></div></div>
   </div>
   <a class="ide r d3" data-code-file="starter/01_pass.cpp">▶ 在 IDE 开始写</a>
-</section>
-
-<!-- change threshold -->
-<section class="slide lay-try" aria-label="把分数线改成 90">
-  <div class="band r"><b>动手<br>改一改</b><span>只改一个数字。</span></div>
-  <div class="turn">
-    <h2 class="r d1">把分数线改成 90</h2>
-    <p class="say r d1">先猜 89 和 90 各输出什么，再运行验证。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 89</small><pre>Retry</pre></div><div><small>输入 90</small><pre>Pass</pre></div></div>
-  </div>
-  <a class="ide r d3" data-code-file="starter/02_pass90.cpp">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- even odd -->

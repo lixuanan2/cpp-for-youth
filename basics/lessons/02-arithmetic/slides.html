@@ -54,20 +54,6 @@
   </div>
 </section>
 
-<!-- quotes -->
-<section class="slide lay-columns" aria-label="有引号和没引号" data-steps="2" data-at="2">
-  <h2 class="t r">猜一猜：引号有什么用？</h2>
-  <div class="vs">
-    <div><h3>有引号</h3><pre style="font-size:56px">cout &lt;&lt; <span class="ok">"1 + 1"</span>;</pre><p class="res step s2">1 + 1</p></div>
-    <div><h3>没引号</h3><pre style="font-size:56px">cout &lt;&lt; 1 + 1;</pre><p class="res step s2">2</p></div>
-  </div>
-  <div class="turns">
-    <p class="say step s2">引号里的是<b>文字</b>，原样显示。<br>没有引号的是<b>算式</b>，程序先算出结果再显示。</p>
-    <p class="say only1">先想一想两边各输出什么，然后再翻到下一步。</p>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <section class="slide lay-ask" aria-label="小测：回顾第 1 课">
   <h2 class="t r">回顾第 1 课：输入 3 4，这段输出什么？</h2>
   <div class="editor r d2"><div class="tab">输入 3 4</div>
@@ -224,25 +210,15 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</pre></div>
 </section>
 
 <!-- area -->
-<section class="slide lay-try" aria-label="长方形面积" data-chapter="动手">
-  <div class="band r"><b>动手<br>写一写</b><span>这次用乘法。</span></div>
+<section class="slide lay-try" aria-label="面积和周长" data-chapter="动手">
+  <div class="band r"><b>动手<br>写一写</b><span>一页做两步，改的是同一个程序。</span></div>
   <div class="turn">
-    <h2 class="r d1">长方形面积</h2>
-    <p class="say r d1">输入长和宽，都是整数，用空格隔开。输出面积。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 5 3</small><pre>15</pre></div><div><small>输入 1 1</small><pre>1</pre></div></div>
+    <h2 class="r d1">长方形的面积和周长</h2>
+    <p class="say r d1">输入长和宽，都是整数，用空格隔开。<br>第 1 步：输出面积。<br>第 2 步：改成输出周长。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"><div><small>第 1 步，5 3</small><pre>15</pre></div><div><small>第 1 步，1 1</small><pre>1</pre></div><div><small>第 2 步，5 3</small><pre>16</pre></div><div><small>第 2 步，1 1</small><pre>4</pre></div></div>
+    <p class="say tip r d3">第 2 步想一想要不要加括号。</p>
   </div>
   <a class="ide r d3" data-code-file="starter/06_area.cpp">▶ 在 IDE 开始写</a>
-</section>
-
-<!-- perimeter -->
-<section class="slide lay-try" aria-label="改成周长">
-  <div class="band r"><b>动手<br>改一改</b><span>想一想要不要加括号。</span></div>
-  <div class="turn">
-    <h2 class="r d1">改成算周长</h2>
-    <p class="say r d1">还是输入长和宽，这次输出长方形的周长。</p>
-    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 5 3</small><pre>16</pre></div><div><small>输入 1 1</small><pre>4</pre></div></div>
-  </div>
-  <a class="ide r d3" data-code-file="starter/07_perimeter.cpp">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- mistakes -->

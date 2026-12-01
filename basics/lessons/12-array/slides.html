@@ -249,7 +249,7 @@
   <div class="ledger" style="--key:600px;--mid:600px">
     <div class="r d1" style="padding:26px 0 28px"><code style="font-size:44px">int a[3] = {1,2,3,4};</code><b style="font-size:44px">int a[4] = {1,2,3,4};</b><span>大括号里的数不能比盒子多</span></div>
     <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a[n];</code><b style="font-size:44px">cout &lt;&lt; a[n - 1];</b><span>第 n 个的下标是 n - 1</span></div>
-    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a;</code><b style="font-size:44px">cout &lt;&lt; a[i];</b><span>整排输出得到的是位置，要用循环一个个输出</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; a;</code><b style="font-size:44px">cout &lt;&lt; a[i];</b><span>能运行，得到的却是位置，要用循环一个个输出</span></div>
   </div>
   <div class="foot"></div>
 </section>
@@ -266,19 +266,6 @@
       <p class="say r d2">编号只到 2，这里却用了 a[3]，写到了数组外面。</p>
       <p class="say r d3">cpp.sh 只给一个 warning（警告），程序照样能运行。<br>结果说不准：有时看着没事，有时输出怪数，有时程序直接退出。<br><b>写下标时自己算清楚：最小是 0，最大是 n - 1。</b></p>
     </div>
-  </div>
-  <div class="foot"></div>
-</section>
-
-<!-- cout whole array -->
-<section class="slide lay-predict" aria-label="数组不能一次输出" style="--predict-code:1000px">
-  <h2 class="t r">一次输出整排？不行</h2>
-  <div class="editor r d1" style="width:1000px"><div class="tab">whole.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a[3] = {4, 7, 2};&#10;    for (int i = 0; i &lt; 3; i++) {&#10;        cout &lt;&lt; a[i] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4" data-light="2:1">    int a[3] = {4, 7, 2};
-    cout &lt;&lt; a &lt;&lt; endl;</pre></div>
-  <p class="say r d3">能运行，也没有 error，可是不会输出 4、7、2。这一串是盒子在内存里的位置。<br>想看里面的数，就用循环一个一个输出。</p>
-  <div class="answer">
-    <div class="slip tilt r d2 short" style="margin-right:16px"><small>屏幕上，每台电脑都可能不同</small><pre>0x16b98e578</pre></div>
   </div>
   <div class="foot"></div>
 </section>

@@ -85,7 +85,7 @@
   {
     "id": "D",
     "role": "独立迁移",
-    "page": 23,
+    "page": 22,
     "starter": "starter/11_digits.cpp",
     "solution": "solutions/11_digits.cpp",
     "scope": "n 为正整数",

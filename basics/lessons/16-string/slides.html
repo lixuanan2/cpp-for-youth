@@ -59,21 +59,6 @@ c</pre></div>
   <div class="foot"></div>
 </section>
 
-<!-- ends -->
-<section class="slide dark lay-predict" aria-label="长度、第一个和最后一个">
-  <h2 class="t r">第一个和最后一个字母</h2>
-  <div class="editor r d1"><div class="tab">ends.cpp</div>
-<pre class="code" data-file="solutions/02_ends.cpp" data-lines="8-11" style="counter-reset:ln 7" data-light="4:1"></pre></div>
-  <p class="say r d2">先把长度放进 n，后面写起来短一些。<br>单词有多长都行，最后一个总是 word[n - 1]。</p>
-  <div class="answer">
-    <div class="slip tilt r d3 short" style="width:450px"><small>输入 cat，屏幕上</small><pre>3
-c
-t</pre></div>
-    <a class="ide r d3">▶ 在 IDE 打开</a>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- predict two words -->
 <section class="slide dark lay-predict" aria-label="预测：输入两个单词" data-steps="3" data-at="3">
   <h2 class="t">猜一猜：输入 red blue 会怎样？</h2>
@@ -98,7 +83,7 @@ r</pre></div>
   <h2 class="t r">一个字母一个字母地看</h2>
   <div class="editor r d1"><div class="tab">letters.cpp</div>
 <pre class="code" data-file="solutions/03_letters.cpp" data-lines="8-11" style="counter-reset:ln 7"></pre></div>
-  <p class="say r d2">和遍历数组一样：i 从 0 走到 n - 1。<br>这次不用先读 n，单词自己知道有多长。</p>
+  <p class="say r d2">和遍历数组一样：i 从 0 走到 n - 1。<br>这次不用先读 n，单词自己知道有多长：先把长度放进 n。</p>
   <div class="answer">
     <div class="slip tilt r d3 short" style="width:450px"><small>输入 cat，屏幕上</small><pre>c
 a

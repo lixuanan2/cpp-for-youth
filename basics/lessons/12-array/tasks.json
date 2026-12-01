@@ -78,7 +78,7 @@
   {
     "id": "C",
     "role": "独立迁移",
-    "page": 21,
+    "page": 20,
     "starter": "starter/07_above.cpp",
     "solution": "solutions/07_above.cpp",
     "scope": "n 为 1 到 100（数组开 100 格），每个成绩为整数",

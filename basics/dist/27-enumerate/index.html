@@ -891,29 +891,13 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<!-- slot: try one i -->
-<section id="page-3" class="slide lay-walk wide" aria-label="你来当计算机">
-  <h2 class="t">你来当计算机，试一试</h2>
-  <div class="editor" style="--fs:44px"><div class="tab">try.cpp</div>
-<pre class="code"><span class="ln"><span class="k">#include</span> &lt;iostream&gt;</span><span class="ln"><span class="k">using namespace</span> std;</span><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln">    <span class="k">int</span> i = <input class="slot" data-var="i" value="5" inputmode="numeric" autocomplete="off" aria-label="试的数">;</span><span class="ln">    cout &lt;&lt; <span class="m">12</span> % i &lt;&lt; endl;</span><span class="ln">    cout &lt;&lt; (<span class="m">12</span> % i == <span class="m">0</span>) &lt;&lt; endl;</span><span class="ln">    <span class="k">return</span> <span class="m">0</span>;</span><span class="ln">}</span></pre></div>
-  <div class="right">
-    <div class="live-out">
-      <div><i>第 5 行：12 除以 i 余几</i><b data-eval="12 % i">2</b></div>
-      <div><i>第 6 行：能整除吗</i><b data-eval="12 % i == 0">0</b></div>
-    </div>
-    <p class="say" style="font-size:38px">从 1 改到 12，哪几个得 1？<br>你一个个试，就是在做枚举。程序替你试，快得多。</p>
-    <a class="ide">▶ 带这个数进 IDE</a>
-  </div>
-  <div class="foot"></div>
-</section>
-
 <!-- divisors -->
-<section id="page-4" class="slide dark lay-predict" aria-label="从 1 试到 n" data-chapter="枚举" data-steps="3" data-at="3">
+<section id="page-3" class="slide dark lay-predict" aria-label="从 1 试到 n" data-chapter="枚举" data-steps="3" data-at="3">
   <h2 class="t r">从 1 试到 n，能整除就输出</h2>
   <div class="editor r d1" style="--fs:46px"><div class="tab">divisors.cpp</div>
 <pre class="code" data-file="solutions/01_divisors.cpp" data-lines="7-12" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (n % i == 0) {&#10;            cout &lt;&lt; i &lt;&lt; &quot; &quot;;&#10;        }&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6"><span class="ln l1">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= n; i++) {</span><span class="ln l1">        <span class="k">if</span> (n % i == <span class="m">0</span>) {</span><span class="ln">            cout &lt;&lt; i &lt;&lt; <span class="s">" "</span>;</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; endl;</span></pre></div>
   <div class="turns">
-    <p class="say only1">从哪试到哪：for 写的是 1 到 n。</p>
+    <p class="say only1">程序替你一个个试，快得多。<br>从哪试到哪：for 写的是 1 到 n。</p>
     <p class="say only2">满足什么条件：if 写的是 n % i == 0，余数是 0 就是整除。</p>
     <p class="say step s3 small">前面先读入一个正整数 n。</p>
   </div>
@@ -925,7 +909,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- picture -->
-<section id="page-5" class="slide lay-columns" aria-label="试了 12 次">
+<section id="page-4" class="slide lay-columns" aria-label="试了 12 次">
   <h2 class="t r">n 是 12：试了 12 次，6 次成功</h2>
   <div class="r d1" style="display:flex;gap:12px"><div class="text-num" style="width:130px;height:130px;border:5px solid var(--ink);background:var(--clay-soft);display:grid;place-items:center">1</div><div class="text-num" style="width:130px;height:130px;border:5px solid var(--ink);background:var(--clay-soft);display:grid;place-items:center">2</div><div class="text-num" style="width:130px;height:130px;border:5px solid var(--ink);background:var(--clay-soft);display:grid;place-items:center">3</div><div class="text-num" style="width:130px;height:130px;border:5px solid var(--ink);background:var(--clay-soft);display:grid;place-items:center">4</div><div class="muted text-num" style="width:130px;height:130px;border:5px dashed var(--muted);display:grid;place-items:center">5</div><div class="text-num" style="width:130px;height:130px;border:5px solid var(--ink);background:var(--clay-soft);display:grid;place-items:center">6</div><div class="muted text-num" style="width:130px;height:130px;border:5px dashed var(--muted);display:grid;place-items:center">7</div><div class="muted text-num" style="width:130px;height:130px;border:5px dashed var(--muted);display:grid;place-items:center">8</div><div class="muted text-num" style="width:130px;height:130px;border:5px dashed var(--muted);display:grid;place-items:center">9</div><div class="muted text-num" style="width:130px;height:130px;border:5px dashed var(--muted);display:grid;place-items:center">10</div><div class="muted text-num" style="width:130px;height:130px;border:5px dashed var(--muted);display:grid;place-items:center">11</div><div class="text-num" style="width:130px;height:130px;border:5px solid var(--ink);background:var(--clay-soft);display:grid;place-items:center">12</div></div>
   <div class="says">
@@ -936,7 +920,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz -->
-<section id="page-6" class="slide lay-ask" aria-label="小测：只数双数的因数">
+<section id="page-5" class="slide lay-ask" aria-label="小测：只数双数的因数">
   <h2 class="t r">小测：输入 12，条件多了前半句，count 是？</h2>
   <div class="editor r d2" style="--fs:34px"><div class="tab">输入 12</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int count = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 2 == 0 &amp;&amp; n % i == 0) {&#10;            count++;&#10;        }&#10;    }&#10;    cout &lt;&lt; count &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> n = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n;</span><span class="ln"><span class="k">int</span> count = <span class="m">0</span>;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= n; i++) {</span><span class="ln mod">    <span class="k">if</span> (i % <span class="m">2</span> == <span class="m">0</span> &amp;&amp; n % i == <span class="m">0</span>) {<span class="orig">新加的</span></span><span class="ln">        count++;</span><span class="ln">    }</span><span class="ln">}</span><span class="ln">cout &lt;&lt; count &lt;&lt; endl;</span></pre></div>
@@ -951,7 +935,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- predict: off by one -->
-<section id="page-7" class="slide dark lay-predict" aria-label="预测：少试了一个" data-steps="2" data-at="2">
+<section id="page-6" class="slide dark lay-predict" aria-label="预测：少试了一个" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：&lt;= 写成了 &lt;</h2>
   <div class="editor" style="--fs:50px"><div class="tab">divisors.cpp（只阅读）</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int i = 1; i &lt; n; i++) {&#10;        if (n % i == 0) {&#10;            cout &lt;&lt; i &lt;&lt; &quot; &quot;;&#10;        }&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 6"><span class="ln l2">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt; n; i++) {</span></pre></div>
@@ -967,7 +951,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- prime -->
-<section id="page-8" class="slide lay-try" aria-label="是不是质数" data-chapter="动手">
+<section id="page-7" class="slide lay-try" aria-label="是不是质数" data-chapter="动手">
   <div class="band r"><b>动手<br>改一改</b><span>从 divisors 开始。不用输出因数，数一数有几个。</span></div>
   <div class="turn">
     <h2 class="r d1">是不是质数？</h2>
@@ -978,7 +962,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- chicken and rabbit -->
-<section id="page-9" class="slide dark free" aria-label="鸡兔同笼" data-chapter="试一个，算一个">
+<section id="page-8" class="slide dark free" aria-label="鸡兔同笼" data-chapter="试一个，算一个">
   <h2 class="t" style="top:40px">鸡兔同笼：试鸡有几只</h2>
   <div class="editor" style="left:96px;top:175px;width:1000px;--fs:34px"><div class="tab">chicken.cpp</div>
 <pre class="code" data-file="solutions/03_chicken.cpp" data-lines="8-14" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int heads = 0, legs = 0;&#10;    cin &gt;&gt; heads &gt;&gt; legs;&#10;    bool found = false;&#10;    for (int c = 0; c &lt;= heads; c++) {&#10;        int r = heads - c;&#10;        if (2 * c + 4 * r == legs) {&#10;            cout &lt;&lt; c &lt;&lt; &quot; &quot; &lt;&lt; r &lt;&lt; endl;&#10;            found = true;&#10;        }&#10;    }&#10;    if (!found) {&#10;        cout &lt;&lt; &quot;No answer&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 7"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> c = <span class="m">0</span>; c &lt;= heads; c++) {</span><span class="ln">        <span class="k">int</span> r = heads - c;</span><span class="ln">        <span class="k">if</span> (<span class="m">2</span> * c + <span class="m">4</span> * r == legs) {</span><span class="ln">            cout &lt;&lt; c &lt;&lt; <span class="s">" "</span> &lt;&lt; r &lt;&lt; endl;</span><span class="ln">            found = <span class="k">true</span>;</span><span class="ln">        }</span><span class="ln">    }</span></pre></div>
@@ -990,7 +974,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- predict: no answer -->
-<section id="page-10" class="slide dark lay-predict" aria-label="预测：找不到" data-steps="2" data-at="2">
+<section id="page-9" class="slide dark lay-predict" aria-label="预测：找不到" data-steps="2" data-at="2">
   <h2 class="t">猜一猜：3 个头，7 只脚</h2>
   <div class="editor" style="--fs:46px"><div class="tab">chicken.cpp</div>
 <pre class="code" data-file="solutions/03_chicken.cpp" data-lines="15-17" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int heads = 0, legs = 0;&#10;    cin &gt;&gt; heads &gt;&gt; legs;&#10;    bool found = false;&#10;    for (int c = 0; c &lt;= heads; c++) {&#10;        int r = heads - c;&#10;        if (2 * c + 4 * r == legs) {&#10;            cout &lt;&lt; c &lt;&lt; &quot; &quot; &lt;&lt; r &lt;&lt; endl;&#10;            found = true;&#10;        }&#10;    }&#10;    if (!found) {&#10;        cout &lt;&lt; &quot;No answer&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 14"><span class="ln l2">    <span class="k">if</span> (!found) {</span><span class="ln">        cout &lt;&lt; <span class="s">"No answer"</span> &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
@@ -1006,7 +990,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- coins -->
-<section id="page-11" class="slide lay-try" aria-label="凑钱有几种">
+<section id="page-10" class="slide lay-try" aria-label="凑钱有几种">
   <div class="band r"><b>动手<br>改一改</b><span>从 chicken 开始。这回试 5 元有几张，剩下的给 2 元。</span></div>
   <div class="turn">
     <h2 class="r d1">凑钱有几种？</h2>
@@ -1016,7 +1000,7 @@ dialog p{color:var(--muted);font-size:15px}
   <a class="ide r d3" data-code="// 【凑钱有几种？】&#10;// 只有 2 元和 5 元两种钱，张数不限，可以不用某一种。输入 n，&#10;//   输出正好凑出 n 元有几种凑法。&#10;// 例如输入：10&#10;// 应该输出：2&#10;// 提示：这回试 5 元有几张，剩下的给 2 元。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int heads = 0, legs = 0;&#10;    cin &gt;&gt; heads &gt;&gt; legs;&#10;    bool found = false;&#10;    for (int c = 0; c &lt;= heads; c++) {&#10;        int r = heads - c;&#10;        if (2 * c + 4 * r == legs) {&#10;            cout &lt;&lt; c &lt;&lt; &quot; &quot; &lt;&lt; r &lt;&lt; endl;&#10;            found = true;&#10;        }&#10;    }&#10;    if (!found) {&#10;        cout &lt;&lt; &quot;No answer&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
-<section id="page-12" class="slide lay-ask" aria-label="小测：回顾第 26 课">
+<section id="page-11" class="slide lay-ask" aria-label="小测：回顾第 26 课">
   <h2 class="t r">回顾第 26 课：a 和 b 各是几？</h2>
   <div class="editor r d2" style="--fs:46px"><div class="tab">move.cpp</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 1, b = 2;&#10;    int *p = &amp;a;&#10;    *p = b;&#10;    p = &amp;b;&#10;    *p = 5;&#10;    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> a = <span class="m">1</span>, b = <span class="m">2</span>;</span><span class="ln"><span class="k">int</span> *p = &amp;a;</span><span class="ln">*p = b;</span><span class="ln">p = &amp;b;</span><span class="ln">*p = <span class="m">5</span>;</span><span class="ln">cout &lt;&lt; a &lt;&lt; <span class="s">" "</span> &lt;&lt; b &lt;&lt; endl;</span></pre></div>
@@ -1030,7 +1014,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-13" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+<section id="page-12" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
   <h2 class="t r">易错点</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:620px;--mid:480px">
@@ -1042,7 +1026,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-14" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int heads = 0, legs = 0;&#10;    cin &gt;&gt; heads &gt;&gt; legs;&#10;    for (int c = 0; c &lt;= heads; c++) {&#10;        int r = heads - c;&#10;        if (2 * c + 4 * r == legs) {&#10;            cout &lt;&lt; c &lt;&lt; &quot; &quot; &lt;&lt; r &lt;&lt; endl;&#10;        }&#10;        cout &lt;&lt; &quot;No answer&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：一串 No answer">
+<section id="page-13" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int heads = 0, legs = 0;&#10;    cin &gt;&gt; heads &gt;&gt; legs;&#10;    for (int c = 0; c &lt;= heads; c++) {&#10;        int r = heads - c;&#10;        if (2 * c + 4 * r == legs) {&#10;            cout &lt;&lt; c &lt;&lt; &quot; &quot; &lt;&lt; r &lt;&lt; endl;&#10;        }&#10;        cout &lt;&lt; &quot;No answer&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：一串 No answer">
   <h2 class="t r">找错：怎么冒出一串 No answer？</h2>
   <div class="editor r d1" style="--fs:35px"><div class="tab">chicken.cpp（只阅读）</div>
 <pre class="code pick" data-bug="6" data-yes="找到了！这句写在循环里，每试一个就输出一次。要等全部试完、一个都没对上，才能说没有：放到循环外面，用 found 判断。" data-no="这一行没有问题。想一想：No answer 为什么出现了好多次？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> c = <span class="m">0</span>; c &lt;= heads; c++) {</span><span class="ln">        <span class="k">int</span> r = heads - c;</span><span class="ln">        <span class="k">if</span> (<span class="m">2</span> * c + <span class="m">4</span> * r == legs) {</span><span class="ln">            cout &lt;&lt; c &lt;&lt; <span class="s">" "</span> &lt;&lt; r &lt;&lt; endl;</span><span class="ln">        }</span><span class="ln">        cout &lt;&lt; <span class="s">"No answer"</span> &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
@@ -1052,7 +1036,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-15" class="slide clay lay-notes challenge" aria-label="数字加起来是 k" data-chapter="挑战">
+<section id="page-14" class="slide clay lay-notes challenge" aria-label="数字加起来是 k" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">各位加起<br>来是 k</h2>
   <p class="say r d2">一行输入两个正整数 n 和 k。1 到 n 里，有几个数的各位数字加起来正好是 k？一个也没有就输出 0。比如 21 的各位加起来是 2 + 1 = 3。</p>
@@ -1062,7 +1046,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-16" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-15" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>从哪试到哪：i 从 1 到 n。满足什么条件：i 的各位加起来是 k。</span></p>
@@ -1072,7 +1056,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-17" class="slide dark" aria-label="参考答案：各位加起来是 k" data-answer="C" data-steps="2" data-at="2">
+<section id="page-16" class="slide dark" aria-label="参考答案：各位加起来是 k" data-answer="C" data-steps="2" data-at="2">
   <h2 class="t">参考答案：各位加起来是 k</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:34px"><div class="tab">digit_sum.cpp</div>
@@ -1083,7 +1067,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-18" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-17" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>找因数时 i 改成从 2 试到 n - 1，输入 7，count 是几？<em class="step s2" style="display:block">0。1 和 7 自己都没试，7 没有别的因数。</em></span></p>
@@ -1095,7 +1079,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-19" class="slide lay-columns" aria-label="速查卡">
+<section id="page-18" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3">
     <div class="r d1"><code>i &lt;= n</code><span>从哪试到哪，两头都要试到</span></div>
@@ -1107,7 +1091,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-20" class="slide lay-columns" aria-label="后面再学">
+<section id="page-19" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>递推</code><span>下一个由前一个算出来，不用每次从头试</span></div>
@@ -1118,7 +1102,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-21" class="slide dark thanks" aria-label="谢谢">
+<section id="page-20" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>
