@@ -197,7 +197,7 @@ cout &lt;&lt; endl;</pre></div>
 <section class="slide lay-ask" aria-label="小测：输出 col">
   <h2 class="t r">小测：把 "*" 换成 col，输出什么？</h2>
   <div class="editor r d2" style="--fs:33px"><div class="tab">输入 3</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int row = 1; row &lt;= n; row++) {&#10;        for (int col = 1; col &lt;= row; col++) {&#10;            cout &lt;&lt; col;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4" data-mod="5:原来是 "*"">int n = 0;
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int row = 1; row &lt;= n; row++) {&#10;        for (int col = 1; col &lt;= row; col++) {&#10;            cout &lt;&lt; col;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" style="counter-reset:ln 4" data-mod="5:原来是 &quot;*&quot;">int n = 0;
 cin &gt;&gt; n;
 for (int row = 1; row &lt;= n; row++) {
     for (int col = 1; col &lt;= row; col++) {
@@ -326,7 +326,7 @@ for (int row = 1; row &lt;= n; row++) {
 <section class="slide dark lay-ask" aria-label="找错：只画了一行">
   <h2 class="t r">找错：哪一行有问题？</h2>
   <div class="editor r d1"><div class="tab">rect.cpp（只阅读）</div>
-<pre class="code pick" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int rows = 0, cols = 0;&#10;    cin &gt;&gt; rows &gt;&gt; cols;&#10;    for (int row = 1; row &lt;= rows; row++) {&#10;        for (int col = 1; col &lt;= cols; col++) {&#10;            cout &lt;&lt; &quot;*&quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}" data-bug="2" data-yes="找到了！内层用的还是外层的 i，走完 i 变成 4，外层以为全画完了。内层换一个名字，比如 col。" data-no="这一行没有问题。想一想：i 走完内层后变成了几？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= rows; i++) {</span><span class="ln">        <span class="k">for</span> (i = <span class="m">1</span>; i &lt;= cols; i++) {</span><span class="ln">            cout &lt;&lt; <span class="s">"*"</span>;</span><span class="ln">        }</span><span class="ln">        cout &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
+<pre class="code pick" data-bug="2" data-yes="找到了！内层用的还是外层的 i，走完 i 变成 4，外层以为全画完了。内层换一个名字，比如 col。" data-no="这一行没有问题。想一想：i 走完内层后变成了几？"><span class="ln">    <span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= rows; i++) {</span><span class="ln">        <span class="k">for</span> (i = <span class="m">1</span>; i &lt;= cols; i++) {</span><span class="ln">            cout &lt;&lt; <span class="s">"*"</span>;</span><span class="ln">        }</span><span class="ln">        cout &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
   <p class="say r d2">这段想画长方形。<br>它没有报 error，可是输入 3 3，屏幕上只有一行 ***。<br>点你认为有问题的那一行。</p>
   <p class="fb" data-empty="点代码里的一行"></p>
   <div class="foot"></div>
@@ -365,7 +365,7 @@ for (int row = 1; row &lt;= n; row++) {
   <div class="hints qa">
     <p><i>Q1</i><span>为什么输出星的那一行运行了 rows × cols 次？<em class="step s2" style="display:block">外层每转一轮，内层都要从头走完一遍。</em></span></p>
     <p><i>Q2</i><span>内层写 col &lt;= row 和 col &lt;= rows，画出来有什么不同？<em class="step s3" style="display:block">写 row 每行越来越多，是三角形；写 rows 每行一样多，是正方形。</em></span></p>
-    <p><i>Q3</i><span>画 n 行数字，第几行就全是几（第 2 行是 22），怎么写？<em class="step s4" style="display:block">三角形的写法不变，内层输出 row，不输出 col。</em></span></p>
+    <p><i>Q3</i><span>画 n 行星，第几行就画它的两倍（第 2 行 4 颗），怎么写？<em class="step s4" style="display:block">三角形的写法不变，内层的条件改成 col &lt;= row * 2。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>
