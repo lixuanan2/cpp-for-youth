@@ -235,27 +235,24 @@ if (t &gt;= 30) {
 <section class="slide dark lay-predict" aria-label="预测：if 里面的 if" data-chapter="套一层" data-steps="3" data-at="3">
   <h2 class="t">猜一猜：if 里面再放一个 if</h2>
   <div class="editor"><div class="tab">输入 1 3</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int card = 0, books = 0;&#10;    cin &gt;&gt; card &gt;&gt; books;&#10;    if (card == 1) {&#10;        if (books &lt; 3) {&#10;            cout &lt;&lt; &quot;OK&quot; &lt;&lt; endl;&#10;        } else {&#10;            cout &lt;&lt; &quot;Too many&quot; &lt;&lt; endl;&#10;        }&#10;    } else {&#10;        cout &lt;&lt; &quot;No card&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4" data-stdin="1 3&#10;" data-light="3-4:2 7:3">int card = 0, books = 0;
-cin &gt;&gt; card &gt;&gt; books;
-if (card == 1) {
-    if (books &lt; 3) {
-        cout &lt;&lt; "OK" &lt;&lt; endl;
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int card = 0, books = 0;&#10;    cin &gt;&gt; card &gt;&gt; books;&#10;    if (card == 1) {&#10;        if (books &lt; 3) {&#10;            cout &lt;&lt; &quot;OK&quot; &lt;&lt; endl;&#10;        } else {&#10;            cout &lt;&lt; &quot;Too many&quot; &lt;&lt; endl;&#10;        }&#10;    } else {&#10;        cout &lt;&lt; &quot;No card&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4" data-stdin="1 3&#10;" data-light="3-4:2 7:3">    int card = 0, books = 0;
+    cin &gt;&gt; card &gt;&gt; books;
+    if (card == 1) {
+        if (books &lt; 3) {
+            cout &lt;&lt; "OK" &lt;&lt; endl;
+        } else {
+            cout &lt;&lt; "Too many" &lt;&lt; endl;
+        }
     } else {
-        cout &lt;&lt; "Too many" &lt;&lt; endl;
-    }
-} else {
-    cout &lt;&lt; "No card" &lt;&lt; endl;
-}</pre></div>
+        cout &lt;&lt; "No card" &lt;&lt; endl;
+    }</pre></div>
   <div class="answer">
     <div class="turns">
       <p class="say only1 small">借书：有借书证写 1，没有写 0；再输入手里已经借了几本，最多借 3 本。输入 1 3，输出哪一句？</p>
-      <p class="say only2 small">有证，走进去再问里面的：3 &lt; 3 不成立，走里面的 else。</p>
+      <p class="say only2 small">有证，走进去再问里面的。借了 3 本，books &lt; 3 不成立，走里面的 else。</p>
       <p class="say step s3 small">else 紧跟着哪对大括号，就归哪个 if。写成 &amp;&amp; 只能说“不能借”；一层套一层，能说清是没有证，还是借满了。</p>
     </div>
-    <div class="turns">
-      <p class="qmark only1">?</p>
-      <div class="slip tilt step s2" style="width:450px;align-self:start"><small>屏幕上</small><pre>Too many</pre></div>
-    </div>
+    <div class="slip tilt step s2" style="width:450px"><small>屏幕上</small><pre>Too many</pre></div>
     <a class="ide step s3">▶ 在 IDE 验证</a>
   </div>
   <div class="foot"></div>
