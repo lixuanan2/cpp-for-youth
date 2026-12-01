@@ -39,14 +39,27 @@
   },
   {
     "page": 17,
-    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r = 0, c = 0;\n    cin >> r >> c;\n    int a[5][5] = {};\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            cin >> a[i][j];\n        }\n    }\n    for (int j = 0; j < c; j++) {\n        int total = 0;\n        for (int i = 0; i < c; i++) {\n            total += a[i][j];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}\n",
+    "ide": true,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r = 0, c = 0;\n    cin >> r >> c;\n    int a[5][5] = {};\n    // 读入 r 行 c 列\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            cin >> a[i][j];\n        }\n    }\n    for (int j = 0; j < c; j++) {\n        int total = 0;\n        for (int i = 0; i < c; i++) {\n            total += a[i][j];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "3 2\n1 2\n3 4\n5 6\n",
+    "stdout": "4\n6\n"
+  },
+  {
+    "page": 17,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r = 0, c = 0;\n    cin >> r >> c;\n    int a[5][5] = {};\n    // 读入 r 行 c 列\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            cin >> a[i][j];\n        }\n    }\n    for (int j = 0; j < c; j++) {\n        int total = 0;\n        for (int i = 0; i < c; i++) {\n            total += a[i][j];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}\n",
     "stdin": "2 2\n1 2\n3 4\n",
     "stdout": "4\n6\n"
   },
   {
     "page": 17,
-    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r = 0, c = 0;\n    cin >> r >> c;\n    int a[5][5] = {};\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            cin >> a[i][j];\n        }\n    }\n    for (int j = 0; j < c; j++) {\n        int total = 0;\n        for (int i = 0; i < c; i++) {\n            total += a[i][j];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}\n",
-    "stdin": "3 2\n1 2\n3 4\n5 6\n",
-    "stdout": "4\n6\n"
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r = 0, c = 0;\n    cin >> r >> c;\n    int a[5][5] = {};\n    // 读入 r 行 c 列\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            cin >> a[i][j];\n        }\n    }\n    for (int j = 0; j < c; j++) {\n        int total = 0;\n        for (int i = 0; i < c; i++) {\n            total += a[i][j];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "2 3\n1 2 3\n4 5 6\n",
+    "stdout": "5\n7\n9\n"
+  },
+  {
+    "page": 17,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r = 0, c = 0;\n    cin >> r >> c;\n    int a[5][5] = {};\n    // 读入 r 行 c 列\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            cin >> a[i][j];\n        }\n    }\n    for (int j = 0; j < c; j++) {\n        int total = 0;\n        for (int i = 0; i < c; i++) {\n            total += a[i][j];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+    "stdout": "12\n15\n18\n"
   }
 ]
