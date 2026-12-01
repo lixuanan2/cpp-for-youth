@@ -39,10 +39,10 @@
 | 课 | 主题 | 页数 |
 | --- | --- | --- |
 | [01](dist/01-input-output/index.html) | 输入输出 | 29 |
-| [02](dist/02-arithmetic/index.html) | 变量与计算 | 24 |
+| [02](dist/02-arithmetic/index.html) | 变量与计算 | 25 |
 | [03](dist/03-if-else/index.html) | 比较与 if/else | 28 |
 | [04](dist/04-branches/index.html) | 多分支判断 | 25 |
-| [05](dist/05-logic/index.html) | 逻辑运算与复合条件 | 24 |
+| [05](dist/05-logic/index.html) | 逻辑运算与复合条件 | 25 |
 | [06](dist/06-for-loop/index.html) | for 循环 | 29 |
 | [07](dist/07-while-loop/index.html) | while 循环 | 28 |
 | [08](dist/08-loop-filter/index.html) | 循环条件筛选 | 22 |

@@ -1001,8 +1001,29 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
+<!-- predict: a box for decimals -->
+<section id="page-10" class="slide dark lay-predict" aria-label="预测：放小数的盒子" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：盒子换成 double，输入 7 呢？</h2>
+  <div class="editor" style="--fs:58px"><div class="tab">half.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double x = 0;&#10;    cin &gt;&gt; x;&#10;    cout &lt;&lt; x / 2 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4" data-stdin="7&#10;"><span class="ln l2"><span class="k">double</span> x = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; x;</span><span class="ln l2">cout &lt;&lt; x / <span class="m">2</span> &lt;&lt; endl;</span></pre></div>
+  <div class="turns">
+    <p class="say only1">int 是放整数的盒子，<b>double</b> 是放小数的盒子，cin 照常用。<br>输入 7，屏幕上是几？</p>
+    <p class="say only2">x 是 double，里面的 7 当小数用，除以 2 就有小数：3.5。</p>
+    <p class="say step s3"><b>double</b> 是放小数的盒子，输入 2.5 这样的小数也能读进来。<br>x 是 double，所以 x / 2 会留住小数。</p>
+  </div>
+  <div class="answer">
+    <div class="turns">
+      <p class="qmark only1">?</p>
+      <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>输入 7</small><pre>3.5</pre></div>
+    </div>
+    <div class="slip tilt2 step s3 short" style="width:450px"><small>输入 2.5</small><pre>1.25</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
 <!-- quiz -->
-<section id="page-10" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; 10 / 4 &lt;&lt; &quot; &quot; &lt;&lt; 10 % 4 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-ask" aria-label="小测：坐几辆车">
+<section id="page-11" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; 10 / 4 &lt;&lt; &quot; &quot; &lt;&lt; 10 % 4 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-ask" aria-label="小测：坐几辆车">
   <h2 class="t r">小测：10 人坐车，每车 4 人，这句输出什么？</h2>
   <div class="editor r d2" style="--fs:35px"><div class="tab">car.cpp</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; 10 / 4 &lt;&lt; &quot; &quot; &lt;&lt; 10 % 4 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln">cout &lt;&lt; <span class="m">10</span> / <span class="m">4</span> &lt;&lt; <span class="s">" "</span> &lt;&lt; <span class="m">10</span> % <span class="m">4</span> &lt;&lt; endl;</span></pre></div>
@@ -1017,7 +1038,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- live: divide and remainder -->
-<section id="page-11" class="slide lay-walk narrow" aria-label="改一改：除法和余数">
+<section id="page-12" class="slide lay-walk narrow" aria-label="改一改：除法和余数">
   <h2 class="t">改一改：/ 和 %</h2>
   <div class="editor" style="--fs:43px"><div class="tab">divide.cpp</div>
 <pre class="code"><span class="ln"><span class="k">#include</span> &lt;iostream&gt;</span><span class="ln"><span class="k">using namespace</span> std;</span><span class="ln"><span class="k">int</span> <span class="f">main</span>() {</span><span class="ln">    <span class="k">int</span> a = <input class="slot" data-var="a" value="7" inputmode="numeric" autocomplete="off" aria-label="被除数">;</span><span class="ln">    <span class="k">int</span> b = <input class="slot" data-var="b" value="2" inputmode="numeric" autocomplete="off" aria-label="除数">;</span><span class="ln">    cout &lt;&lt; a / b &lt;&lt; endl;</span><span class="ln">    cout &lt;&lt; a % b &lt;&lt; endl;</span><span class="ln">    <span class="k">return</span> <span class="m">0</span>;</span><span class="ln">}</span></pre></div>
@@ -1034,7 +1055,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- trace age -->
-<section id="page-12" class="slide lay-walk wide" aria-label="追踪：age = age + 1" data-chapter="变量更新" data-steps="3" data-at="3">
+<section id="page-13" class="slide lay-walk wide" aria-label="追踪：age = age + 1" data-chapter="变量更新" data-steps="3" data-at="3">
   <h2 class="t">猜一猜：最后输出几？</h2>
   <div class="editor" style="--fs:52px"><div class="tab">age.cpp</div>
 <pre class="code" data-file="solutions/02_age.cpp" data-lines="5-7" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int age = 12;&#10;    age = age + 1;&#10;    cout &lt;&lt; age &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln l1">    <span class="k">int</span> age = <span class="m">12</span>;</span><span class="ln l2">    age = age + <span class="m">1</span>;</span><span class="ln l3">    cout &lt;&lt; age &lt;&lt; endl;</span></pre></div>
@@ -1050,7 +1071,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz -->
-<section id="page-13" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5;&#10;    a = b;&#10;    b = a;&#10;    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-ask" aria-label="小测：想交换两个数">
+<section id="page-14" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5;&#10;    a = b;&#10;    b = a;&#10;    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-ask" aria-label="小测：想交换两个数">
   <h2 class="t r">小测：想交换两个数，最后输出什么？</h2>
   <div class="editor r d2" style="--fs:46px"><div class="tab">swap.cpp</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5;&#10;    a = b;&#10;    b = a;&#10;    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> a = <span class="m">3</span>, b = <span class="m">5</span>;</span><span class="ln">a = b;</span><span class="ln">b = a;</span><span class="ln">cout &lt;&lt; a &lt;&lt; <span class="s">" "</span> &lt;&lt; b &lt;&lt; endl;</span></pre></div>
@@ -1065,7 +1086,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- change -->
-<section id="page-14" class="slide lay-try" aria-label="三年以后">
+<section id="page-15" class="slide lay-try" aria-label="三年以后">
   <div class="band r"><b>动手<br>改一改</b><span>只改一个数字。</span></div>
   <div class="turn">
     <h2 class="r d1">三年以后几岁？</h2>
@@ -1076,7 +1097,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- area -->
-<section id="page-15" class="slide lay-try" aria-label="面积和周长" data-chapter="动手">
+<section id="page-16" class="slide lay-try" aria-label="面积和周长" data-chapter="动手">
   <div class="band r"><b>动手<br>写一写</b><span>一页做两步，改的是同一个程序。</span></div>
   <div class="turn">
     <h2 class="r d1">长方形的面积和周长</h2>
@@ -1088,7 +1109,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- mistakes -->
-<section id="page-16" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5, c = 0;&#10;    a + b = c;&#10;    cout &lt;&lt; c &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+<section id="page-17" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5, c = 0;&#10;    a + b = c;&#10;    cout &lt;&lt; c &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
   <h2 class="t r">易错点</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:600px">
@@ -1100,7 +1121,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-17" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0;&#10;    cin &gt;&gt; a &gt;&gt; b;&#10;    cout &lt;&lt; (a + b) / 2 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：平均分少了半分">
+<section id="page-18" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0;&#10;    cin &gt;&gt; a &gt;&gt; b;&#10;    cout &lt;&lt; (a + b) / 2 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：平均分少了半分">
   <h2 class="t r">找错：平均分少了半分？</h2>
   <div class="editor r d1" style="--fs:46px"><div class="tab">bug.cpp（只阅读）</div>
 <pre class="code pick" data-bug="3" data-yes="找到了！a + b 和 2 都是整数，整数相除把 .5 去掉了。写成 (a + b) / 2.0 才是 87.5。" data-no="这一行没有问题。想一想 87.5 的 .5 是在哪一步丢掉的。"><span class="ln">    <span class="k">int</span> a = <span class="m">0</span>, b = <span class="m">0</span>;</span><span class="ln">    cin &gt;&gt; a &gt;&gt; b;</span><span class="ln">    cout &lt;&lt; (a + b) / <span class="m">2</span> &lt;&lt; endl;</span></pre></div>
@@ -1110,7 +1131,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-18" class="slide clay lay-notes challenge" aria-label="几小时几分钟" data-chapter="挑战">
+<section id="page-19" class="slide clay lay-notes challenge" aria-label="几小时几分钟" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">几小时<br>几分钟？</h2>
   <p class="say r d2">输入一个整数，表示有多少分钟。输出两行：第一行是几小时，第二行是剩下几分钟。</p>
@@ -1121,7 +1142,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-19" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-20" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>1 小时是 60 分钟。把分钟每 60 分一份，这是今天学过的哪种分法？</span></p>
@@ -1131,7 +1152,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-20" class="slide dark" aria-label="参考答案：几小时几分钟？" data-answer="D" data-steps="2" data-at="2">
+<section id="page-21" class="slide dark" aria-label="参考答案：几小时几分钟？" data-answer="D" data-steps="2" data-at="2">
   <h2 class="t">参考答案：几小时几分钟？</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1180px;--fs:44px"><div class="tab">minutes.cpp</div>
@@ -1142,7 +1163,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-21" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-22" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>数学里 a = a + 1 不成立，为什么程序里可以这样写？<em class="step s2" style="display:block">程序里的 = 是把右边算好的数放进左边的盒子，不是说两边相等。</em></span></p>
@@ -1154,12 +1175,12 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-22" class="slide lay-columns" aria-label="速查卡">
+<section id="page-23" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3">
         <div class="r d1"><code>+  -  *  /  %</code><span>加、减、乘、除、求余数</span></div>
     <div class="r d2"><code>age = age + 1;</code><span>先算右边，再放回盒子</span></div>
-    <div class="r d2"><code>cout &lt;&lt; a + b;</code><span>先算出结果，再送到屏幕</span></div>
+    <div class="r d2"><code>double x = 0;</code><span>放小数的盒子，x / 2 会留住小数</span></div>
     <div class="r d3"><code>7 / 2  7 % 2</code><span>整数相除得 3，余数是 1</span></div>
     <div class="r d3"><code>(a + b) * 2</code><span>圆括号里的先算</span></div>
   </div>
@@ -1167,10 +1188,10 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-23" class="slide lay-columns" aria-label="后面再学">
+<section id="page-24" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
-    <div class="r d1"><code>double</code><span>放小数的盒子，比如 2.5</span></div>
+    <div class="r d1"><code>long long</code><span>放特别大的整数的盒子</span></div>
     <div class="r d2"><code>char 和 bool</code><span>放一个字符、放真或假的盒子</span></div>
     <div class="r d3"><code>if 和 else</code><span>下一课：让程序看情况做决定</span></div>
   </div>
@@ -1179,7 +1200,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-24" class="slide dark thanks" aria-label="谢谢">
+<section id="page-25" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>
