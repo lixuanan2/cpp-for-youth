@@ -72,10 +72,10 @@ int main() {
     addOneRef(b);
     cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！addOne 交回了 6，可是没人接住，a 还是 5；addOneRef 有 &amp;，改的就是 b。"><i>1</i>5 6</button>
-    <button type="button" data-fb="addOne 交回的 6 没有放回 a。要写 a = addOne(a); 才接得住。"><i>2</i>6 6</button>
+    <button type="button" data-fb="答对了！addOne 交回的 6 没人接；有 &amp; 的改到了 b。"><i>1</i>5 6</button>
+    <button type="button" data-fb="交回的 6 没有放回 a。要写 a = addOne(a); 才接得住。"><i>2</i>6 6</button>
     <button type="button" data-fb="addOneRef 有 &amp;，b 已经被改成 6 了。"><i>3</i>5 5</button>
-    <button type="button" data-fb="正好反了：没有 &amp; 的 addOne 改不到 a，有 &amp; 的 addOneRef 改到了 b。"><i>4</i>6 5</button>
+    <button type="button" data-fb="反了：没有 &amp; 的 addOne 改不到 a，有 &amp; 的改到了 b。"><i>4</i>6 5</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -184,8 +184,8 @@ int main() {
     }
 }</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！k 没有 &amp;，调用那一刻复制了 v[0] 的 1。v[0] 后来变成 2，k 还是 1。"><i>1</i>2 3 4</button>
-    <button type="button" data-fb="这是把 k 当成了 v[0] 本身。k 是 int k，没有 &amp;，是调用那一刻的一份副本。"><i>2</i>2 4 5</button>
+    <button type="button" data-fb="答对了！k 没有 &amp;，复制了那一刻的 1。v[0] 变成 2，k 还是 1。"><i>1</i>2 3 4</button>
+    <button type="button" data-fb="k 没有 &amp;，是调用那一刻的一份副本，不是 v[0] 本身。"><i>2</i>2 4 5</button>
     <button type="button" data-fb="v 有 &amp;，函数改的就是外面的 v。"><i>3</i>1 2 3</button>
     <button type="button" data-fb="每个数加的都是同一个 k，不是各加自己。"><i>4</i>2 4 6</button>
   </div>

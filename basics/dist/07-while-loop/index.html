@@ -949,7 +949,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d2" style="--fs:48px"><div class="tab">输入 8</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0;&#10;    cin &gt;&gt; a;&#10;    while (a &gt; 1) {&#10;        cout &lt;&lt; a &lt;&lt; endl;&#10;        a = a / 2;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> a = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; a;</span><span class="ln"><span class="k">while</span> (a &gt; <span class="m">1</span>) {</span><span class="ln mod">    cout &lt;&lt; a &lt;&lt; endl;<span class="orig">原来在下一行</span></span><span class="ln">    a = a / <span class="m">2</span>;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！每轮先输出再减半。a 变成 1 时 1 &gt; 1 不成立，1 没机会输出。"><i>1</i>8 4 2</button>
+    <button type="button" data-fb="答对了！先输出再减半。1 &gt; 1 不成立，1 没机会输出。"><i>1</i>8 4 2</button>
     <button type="button" data-fb="这是原来的顺序：先减半再输出。现在第一个输出的是 8。"><i>2</i>4 2 1</button>
     <button type="button" data-fb="a 变成 1 以后，条件 1 &gt; 1 不成立，不会再进大括号输出 1。"><i>3</i>8 4 2 1</button>
     <button type="button" data-fb="第一轮还没减半就输出了，所以有 8。"><i>4</i>4 2</button>
@@ -1045,8 +1045,8 @@ Open!</pre></div>
   <div class="editor r d2" style="--fs:43px"><div class="tab">door.cpp</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int guess = 7;&#10;    while (guess != 7) {&#10;        cout &lt;&lt; &quot;Password?&quot; &lt;&lt; endl;&#10;        cin &gt;&gt; guess;&#10;    }&#10;    cout &lt;&lt; &quot;Open!&quot; &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 4"><span class="ln mod"><span class="k">int</span> guess = <span class="m">7</span>;<span class="orig">原来是 0</span></span><span class="ln"><span class="k">while</span> (guess != <span class="m">7</span>) {</span><span class="ln">    cout &lt;&lt; <span class="s">"Password?"</span> &lt;&lt; endl;</span><span class="ln">    cin &gt;&gt; guess;</span><span class="ln">}</span><span class="ln">cout &lt;&lt; <span class="s">"Open!"</span> &lt;&lt; endl;</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！7 != 7 一开始就不成立，大括号一次也不运行。原来先放 0，就是为了能进循环。"><i>1</i>直接输出 Open!</button>
-    <button type="button" data-fb="想问一次，要先进大括号。可是进大括号之前就要查条件，7 != 7 不成立。"><i>2</i>问一次，再输出 Open!</button>
+    <button type="button" data-fb="答对了！7 != 7 不成立，进不去。先放 0 就是为了进循环。"><i>1</i>直接输出 Open!</button>
+    <button type="button" data-fb="想问一次，要先进大括号。可 7 != 7 不成立，进不去。"><i>2</i>问一次，再输出 Open!</button>
     <button type="button" data-fb="条件一开始就不成立，大括号一次也不运行，所以不会一直问。"><i>3</i>一直输出 Password?</button>
     <button type="button" data-fb="循环没有运行，但循环后面的第 10 行还是要运行的。"><i>4</i>什么也不输出</button>
   </div>
@@ -1088,7 +1088,7 @@ Open!</pre></div>
 <!-- review lesson 6 -->
 <section id="page-16" class="slide lay-ask" aria-label="小测：回顾第 6 课">
   <h2 class="t r">回顾第 6 课：哪个 for 和它输出一样？</h2>
-  <div class="editor r d2" style="width:700px;--fs:43px"><div class="tab">while</div>
+  <div class="editor r d2" style="width:700px;--fs:43px"><div class="tab">右边的 for 里只有 cout</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int i = 9;&#10;    while (i &gt; 1) {&#10;        i -= 4;&#10;        cout &lt;&lt; i &lt;&lt; &quot; &quot;;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> i = <span class="m">9</span>;</span><span class="ln"><span class="k">while</span> (i &gt; <span class="m">1</span>) {</span><span class="ln">    i -= <span class="m">4</span>;</span><span class="ln">    cout &lt;&lt; i &lt;&lt; <span class="s">" "</span>;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="这个 for 先输出再减，输出 9 5。这段 while 是先减再输出。"><i>1</i>int i = 9; i &gt; 1; i -= 4</button>
@@ -1125,7 +1125,7 @@ Open!</pre></div>
   <div class="quiz r d1" data-right="2">
     <button type="button" data-fb="5 减 2 两次是 1，1 != 0 还成立，还要接着转。"><i>1</i>转 2 轮后输出 Done</button>
     <button type="button" data-fb="第 3 轮后 n 是 -1，-1 != 0 也成立。"><i>2</i>转 3 轮后输出 Done</button>
-    <button type="button" data-fb="答对了！n 是 5、3、1、-1……正好跳过了 0，n != 0 一直成立。写成 n &gt; 0 才停得下来。"><i>3</i>停不下来</button>
+    <button type="button" data-fb="答对了！5、3、1、-1……跳过了 0。写 n &gt; 0 才停得下来。"><i>3</i>停不下来</button>
     <button type="button" data-fb="5 != 0 成立，可以进大括号。"><i>4</i>一次也不转</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>

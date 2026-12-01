@@ -61,7 +61,7 @@
 cin &gt;&gt; a &gt;&gt; b;
 cout &lt;&lt; a &lt;&lt; b &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！&lt;&lt; 只是把两个数依次送到屏幕，不会相加，也不会加空格。要算和得写 a + b。"><i>1</i>34</button>
+    <button type="button" data-fb="答对了！&lt;&lt; 只是依次送到屏幕，不会相加，也不加空格。"><i>1</i>34</button>
     <button type="button" data-fb="这里没有加号，&lt;&lt; 只是一个接一个地输出。"><i>2</i>7</button>
     <button type="button" data-fb="程序不会自己加空格，要空格得写 &quot; &quot;。"><i>3</i>3 4</button>
     <button type="button" data-fb="先写的是 a，先输出 3。"><i>4</i>43</button>
@@ -102,7 +102,7 @@ cout &lt;&lt; a &lt;&lt; b &lt;&lt; endl;</pre></div>
 cout &lt;&lt; a + b / 2 &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="85 是 (80 + 90) / 2，可这里没有括号。"><i>1</i>85</button>
-    <button type="button" data-fb="答对了！先算 b / 2 得 45，再加 80。想先加起来，要写 (a + b) / 2。"><i>2</i>125</button>
+    <button type="button" data-fb="答对了！先算 b / 2 得 45，再加 80。想先加就写括号。"><i>2</i>125</button>
     <button type="button" data-fb="170 是 a + b，后面还有 / 2。"><i>3</i>170</button>
     <button type="button" data-fb="45 只是 b / 2，前面还要加上 a。"><i>4</i>45</button>
   </div>
@@ -138,7 +138,7 @@ cout &lt;&lt; a + b / 2 &lt;&lt; endl;</pre></div>
   <div class="editor r d2"><div class="tab">car.cpp</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; 10 / 4 &lt;&lt; &quot; &quot; &lt;&lt; 10 % 4 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">cout &lt;&lt; 10 / 4 &lt;&lt; " " &lt;&lt; 10 % 4 &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！10 / 4 是坐满的 2 辆，10 % 4 是还没上车的 2 人。所以其实要 3 辆车。"><i>1</i>2 2</button>
+    <button type="button" data-fb="答对了！坐满 2 辆，还剩 2 人没上车。所以其实要 3 辆车。"><i>1</i>2 2</button>
     <button type="button" data-fb="两个整数相除，小数部分被去掉。"><i>2</i>2.5 0</button>
     <button type="button" data-fb="/ 不会进位，坐满的只有 2 辆。"><i>3</i>3 2</button>
     <button type="button" data-fb="% 是分完以后剩下的数：坐满 2 辆用掉 8 人，还剩 2 人。"><i>4</i>2 4</button>
@@ -190,7 +190,7 @@ b = a;
 cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="第 6 行运行时，a 里已经是 5 了，原来的 3 被换掉了。"><i>1</i>5 3</button>
-    <button type="button" data-fb="答对了！a = b 把 a 里的 3 换成了 5，3 就没了。b = a 放回去的还是 5。"><i>2</i>5 5</button>
+    <button type="button" data-fb="答对了！a = b 把 a 的 3 换成 5，3 没了。放回去的还是 5。"><i>2</i>5 5</button>
     <button type="button" data-fb="第 6、7 行都在往盒子里放新数，a 已经变了。"><i>3</i>3 5</button>
     <button type="button" data-fb="a = b 是把 b 的数放进 a，a 变成 5。"><i>4</i>3 3</button>
   </div>

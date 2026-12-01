@@ -39,32 +39,32 @@
 | 课 | 主题 | 页数 |
 | --- | --- | --- |
 | [01](dist/01-input-output/index.html) | 输入输出 | 29 |
-| [02](dist/02-arithmetic/index.html) | 变量与计算 | 26 |
-| [03](dist/03-if-else/index.html) | 比较与 if/else | 30 |
+| [02](dist/02-arithmetic/index.html) | 变量与计算 | 24 |
+| [03](dist/03-if-else/index.html) | 比较与 if/else | 28 |
 | [04](dist/04-branches/index.html) | 多分支判断 | 25 |
-| [05](dist/05-logic/index.html) | 逻辑运算与复合条件 | 25 |
+| [05](dist/05-logic/index.html) | 逻辑运算与复合条件 | 24 |
 | [06](dist/06-for-loop/index.html) | for 循环 | 29 |
-| [07](dist/07-while-loop/index.html) | while 循环 | 27 |
-| [08](dist/08-loop-filter/index.html) | 循环条件筛选 | 23 |
-| [09](dist/09-tally/index.html) | 累加和计数 | 29 |
-| [10](dist/10-max-min/index.html) | 最大值与最小值 | 23 |
-| [11](dist/11-nested-loop/index.html) | 嵌套循环与图形 | 28 |
-| [12](dist/12-array/index.html) | 一维数组入门 | 27 |
+| [07](dist/07-while-loop/index.html) | while 循环 | 28 |
+| [08](dist/08-loop-filter/index.html) | 循环条件筛选 | 22 |
+| [09](dist/09-tally/index.html) | 累加和计数 | 28 |
+| [10](dist/10-max-min/index.html) | 最大值与最小值 | 22 |
+| [11](dist/11-nested-loop/index.html) | 嵌套循环与图形 | 27 |
+| [12](dist/12-array/index.html) | 一维数组入门 | 26 |
 | [13](dist/13-array-search/index.html) | 数组遍历与简单查找 | 21 |
-| [14](dist/14-2d-array/index.html) | 二维数组入门 | 24 |
+| [14](dist/14-2d-array/index.html) | 二维数组入门 | 23 |
 | [15](dist/15-char/index.html) | 字符与 ASCII 入门 | 23 |
-| [16](dist/16-string/index.html) | string 字符串入门 | 24 |
+| [16](dist/16-string/index.html) | string 字符串入门 | 23 |
 | [17](dist/17-function/index.html) | 函数定义与调用 | 25 |
-| [18](dist/18-scope/index.html) | 函数参数与作用域 | 21 |
+| [18](dist/18-scope/index.html) | 函数参数与作用域 | 20 |
 | [19](dist/19-struct/index.html) | 结构体入门 | 23 |
 | [20](dist/20-recursion/index.html) | 递归入门 | 23 |
-| [21](dist/21-bubble-sort/index.html) | 冒泡排序入门 | 22 |
+| [21](dist/21-bubble-sort/index.html) | 冒泡排序入门 | 21 |
 | [22](dist/22-sort/index.html) | sort 排序 | 21 |
 | [23](dist/23-vector/index.html) | vector 入门 | 21 |
 | [24](dist/24-string-plus/index.html) | string 进阶 | 21 |
 | [25](dist/25-reference/index.html) | 引用 | 21 |
 | [26](dist/26-pointer/index.html) | 指针入门 | 22 |
-| [27](dist/27-enumerate/index.html) | 枚举 | 21 |
+| [27](dist/27-enumerate/index.html) | 枚举 | 20 |
 | [28](dist/28-recurrence/index.html) | 递推 | 19 |
 | [29](dist/29-prefix-sum/index.html) | 前缀和 | 19 |
 | [30](dist/30-binary-search/index.html) | 二分查找 | 21 |

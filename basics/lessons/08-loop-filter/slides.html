@@ -52,7 +52,7 @@
 <!-- quiz: checks vs kept -->
 <section class="slide lay-ask" aria-label="小测：回顾第 6 课">
   <h2 class="t r">回顾第 6 课：不用 if，哪个 for 输出一样？</h2>
-  <div class="editor r d2" style="width:760px"><div class="tab">输入 9</div>
+  <div class="editor r d2" style="width:760px"><div class="tab">输入 9，右边的 for 里只有 cout</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 3 == 0) {&#10;            cout &lt;&lt; i &lt;&lt; endl;&#10;        }&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int n = 0;
 cin &gt;&gt; n;
 for (int i = 1; i &lt;= n; i++) {
@@ -114,7 +114,7 @@ Clap!
 }</pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="7 就同时满足：是 7 的倍数，个位也是 7。"><i>1</i>0 个</button>
-    <button type="button" data-fb="答对了！只有 7 两个条件都满足。&amp;&amp; 要两个都成立；逢七拍手是满足一个就拍，要用 ||。"><i>2</i>1 个</button>
+    <button type="button" data-fb="答对了！只有 7 两个都满足。逢七拍手满足一个就拍，要用 ||。"><i>2</i>1 个</button>
     <button type="button" data-fb="17 和 27 个位是 7，可不是 7 的倍数。"><i>3</i>2 个</button>
     <button type="button" data-fb="6 个是 || 的结果：7 14 17 21 27 28。"><i>4</i>6 个</button>
   </div>
@@ -166,7 +166,7 @@ for (int i = 1; i &lt;= n; i++) {
   <div class="quiz r d1" data-right="2">
     <button type="button" data-fb="i 只是 1、2、3、4，每次都小于 100，条件一直成立。"><i>1</i>什么也没有</button>
     <button type="button" data-fb="这是筛 x 的结果。现在筛的是 i，不是价格。"><i>2</i>35 99</button>
-    <button type="button" data-fb="答对了！i 只是 1 到 4，每次都小于 100，筛子没起作用，读进来的每个价格都输出了。"><i>3</i>120 35 99 100</button>
+    <button type="button" data-fb="答对了！i 只是 1 到 4，都小于 100，筛子没起作用，全输出了。"><i>3</i>120 35 99 100</button>
     <button type="button" data-fb="条件里用的是 i，可是输出的还是 x。"><i>4</i>1 2 3 4</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>

@@ -1024,7 +1024,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d2" style="--fs:40px"><div class="tab">反过来写</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int score = 0;&#10;    cin &gt;&gt; score;&#10;    if (score &lt; 60) {&#10;        cout &lt;&lt; &quot;Retry&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Pass&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> score = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; score;</span><span class="ln"><span class="k">if</span> (score &lt; <span class="m">60</span>) {</span><span class="ln">    cout &lt;&lt; <span class="s">"Retry"</span> &lt;&lt; endl;</span><span class="ln">} <span class="k">else</span> {</span><span class="ln">    cout &lt;&lt; <span class="s">"Pass"</span> &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！score &lt; 60 成立时 Retry，不成立（也就是 60 及以上）时 Pass，和原来一模一样。"><i>1</i>每个分数都一样</button>
+    <button type="button" data-fb="答对了！小于 60 是 Retry，60 及以上是 Pass，和原来一样。"><i>1</i>每个分数都一样</button>
     <button type="button" data-fb="60 &lt; 60 不成立，走 else，输出 Pass，和原来一样。"><i>2</i>60 分不一样</button>
     <button type="button" data-fb="59 &lt; 60 成立，输出 Retry，和原来一样。"><i>3</i>59 分不一样</button>
     <button type="button" data-fb="100 &lt; 60 不成立，走 else，输出 Pass，和原来一样。"><i>4</i>100 分不一样</button>
@@ -1095,7 +1095,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor r d2" style="--fs:33px"><div class="tab">digits.cpp</div>
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; 47 % 10 &lt;&lt; &quot; &quot; &lt;&lt; 47 / 10 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln">cout &lt;&lt; <span class="m">47</span> % <span class="m">10</span> &lt;&lt; <span class="s">" "</span> &lt;&lt; <span class="m">47</span> / <span class="m">10</span> &lt;&lt; endl;</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！47 % 10 是除以 10 的余数 7，就是个位；47 / 10 是 4，就是十位。"><i>1</i>7 4</button>
+    <button type="button" data-fb="答对了！% 10 是余数 7，就是个位；/ 10 是 4，就是十位。"><i>1</i>7 4</button>
     <button type="button" data-fb="先输出的是 47 % 10，余数是 7。"><i>2</i>4 7</button>
     <button type="button" data-fb="两个整数相除，小数部分被去掉，47 / 10 是 4。"><i>3</i>7 4.7</button>
     <button type="button" data-fb="% 算的是余数，不是除法的结果。"><i>4</i>4.7 7</button>
@@ -1111,7 +1111,7 @@ dialog p{color:var(--muted);font-size:15px}
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    if (n % 2 != 0) {&#10;        cout &lt;&lt; &quot;Even&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Odd&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> n = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n;</span><span class="ln mod"><span class="k">if</span> (n % <span class="m">2</span> != <span class="m">0</span>) {<span class="orig">原来是 n % 2 == 0</span></span><span class="ln">    cout &lt;&lt; <span class="s">"Even"</span> &lt;&lt; endl;</span><span class="ln">} <span class="k">else</span> {</span><span class="ln">    cout &lt;&lt; <span class="s">"Odd"</span> &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="输入 7，7 % 2 != 0 成立，输出的是 Even，错了。"><i>1</i>不用改，结果一样</button>
-    <button type="button" data-fb="答对了！!= 0 成立说明有余数，是奇数，这里该输出 Odd。条件反过来，两条路的内容也要跟着换。"><i>2</i>把 Even 和 Odd 对调</button>
+    <button type="button" data-fb="答对了！!= 0 是奇数，该输出 Odd。条件反了，内容也要换。"><i>2</i>把 Even 和 Odd 对调</button>
     <button type="button" data-fb="任何整数 % 1 都是 0，条件永远不成立。"><i>3</i>把 2 改成 1</button>
     <button type="button" data-fb="去掉 else，偶数就什么都不输出了。"><i>4</i>把 else 去掉</button>
   </div>

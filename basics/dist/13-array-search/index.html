@@ -1010,7 +1010,7 @@ dialog p{color:var(--muted);font-size:15px}
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int x = 0;&#10;    cin &gt;&gt; x;&#10;    int pos = 0;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        if (a[i] == x &amp;&amp; pos == -1) {&#10;            pos = i;&#10;        }&#10;    }&#10;    cout &lt;&lt; pos &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 10"><span class="ln"><span class="k">int</span> x = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; x;</span><span class="ln mod"><span class="k">int</span> pos = <span class="m">0</span>;<span class="orig">原来是 -1</span></span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">    <span class="k">if</span> (a[i] == x &amp;&amp; pos == -<span class="m">1</span>) {</span><span class="ln">        pos = i;</span><span class="ln">    }</span><span class="ln">}</span><span class="ln">cout &lt;&lt; pos &lt;&lt; endl;</span></pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="8 确实在 a[1]，可是 pos 一次也没被改过。"><i>1</i>1</button>
-    <button type="button" data-fb="答对了！pos 一开始就不是 -1，条件 pos == -1 永远不成立，pos 一直是 0。0 又是真的下标，分不清找没找到。"><i>2</i>0</button>
+    <button type="button" data-fb="答对了！pos 不是 -1，条件不成立，一直是 0，分不清找没找到。"><i>2</i>0</button>
     <button type="button" data-fb="pos 一开始放的是 0，不是 -1。"><i>3</i>-1</button>
     <button type="button" data-fb="2 是 8 的“第几个”，这里输出的是 pos。"><i>4</i>2</button>
   </div>

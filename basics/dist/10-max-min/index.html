@@ -971,7 +971,7 @@ dialog p{color:var(--muted);font-size:15px}
 <pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int best = 0;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &lt; best) {&#10;            best = x;&#10;        }&#10;    }&#10;    cout &lt;&lt; best &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> n = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n;</span><span class="ln"><span class="k">int</span> best = <span class="m">0</span>;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= n; i++) {</span><span class="ln">    <span class="k">int</span> x = <span class="m">0</span>;</span><span class="ln">    cin &gt;&gt; x;</span><span class="ln mod">    <span class="k">if</span> (x &lt; best) {<span class="orig">原来是 x &gt; best</span></span><span class="ln">        best = x;</span><span class="ln">    }</span><span class="ln">}</span><span class="ln">cout &lt;&lt; best &lt;&lt; endl;</span></pre></div>
   <div class="quiz r d1" data-right="1">
     <button type="button" data-fb="想得到 3，要让第一个数先上台。现在台上是 0。"><i>1</i>3</button>
-    <button type="button" data-fb="答对了！3、5、4 都不比 0 小，0 一直站在台上。这回是全是正数时出错。"><i>2</i>0</button>
+    <button type="button" data-fb="答对了！3、5、4 都不比 0 小，0 一直在台上。这回全是正数出错。"><i>2</i>0</button>
     <button type="button" data-fb="4 是最后一个数。best 不是最后读到的数。"><i>3</i>4</button>
     <button type="button" data-fb="5 是最大的数。这里比的是 x &lt; best。"><i>4</i>5</button>
   </div>
