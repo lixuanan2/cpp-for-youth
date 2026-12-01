@@ -32,7 +32,7 @@
   {
     "id": "B",
     "role": "基础例题",
-    "page": 9,
+    "page": 10,
     "starter": "starter/03_either90.cpp",
     "solution": "solutions/03_either90.cpp",
     "scope": "a、b 为整数，用空格隔开",
@@ -43,7 +43,7 @@
   {
     "id": "B2",
     "role": "学生小改写",
-    "page": 13,
+    "page": 14,
     "starter": "starter/04_both90.cpp",
     "solution": "solutions/04_both90.cpp",
     "scope": "a、b 为整数，用空格隔开",
@@ -61,7 +61,7 @@
   {
     "id": "C",
     "role": "学生小改写",
-    "page": 14,
+    "page": 15,
     "starter": "starter/05_both_multiples.cpp",
     "solution": "solutions/05_both_multiples.cpp",
     "scope": "n 为整数",
@@ -79,7 +79,7 @@
   {
     "id": "D",
     "role": "独立迁移",
-    "page": 19,
+    "page": 20,
     "starter": "starter/06_ride.cpp",
     "solution": "solutions/06_ride.cpp",
     "scope": "身高、年龄为整数，陪同为 1 或 0，用空格隔开",

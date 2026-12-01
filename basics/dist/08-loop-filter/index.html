@@ -922,13 +922,15 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz: checks vs kept -->
-<section id="page-5" class="slide lay-ask" aria-label="小测：留下 3 6 9">
-  <h2 class="t r">小测：输入 10，想输出 3 6 9，if 里写什么？</h2>
-  <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！3 的倍数除以 3 没有余数。"><i>1</i>i % 3 == 0</button>
-    <button type="button" data-fb="i / 3 == 0 只有 1 和 2 成立，那是不到 3 的数。"><i>2</i>i / 3 == 0</button>
-    <button type="button" data-fb="余 1 的是 1 4 7 10。"><i>3</i>i % 3 == 1</button>
-    <button type="button" data-fb="这样只留下 3 一个数。"><i>4</i>i == 3</button>
+<section id="page-5" class="slide lay-ask" aria-label="小测：回顾第 6 课">
+  <h2 class="t r">回顾第 6 课：不用 if，哪个 for 输出一样？</h2>
+  <div class="editor r d2" style="width:760px;--fs:33px"><div class="tab">输入 9</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    for (int i = 1; i &lt;= n; i++) {&#10;        if (i % 3 == 0) {&#10;            cout &lt;&lt; i &lt;&lt; endl;&#10;        }&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> n = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= n; i++) {</span><span class="ln">    <span class="k">if</span> (i % <span class="m">3</span> == <span class="m">0</span>) {</span><span class="ln">        cout &lt;&lt; i &lt;&lt; endl;</span><span class="ln">    }</span><span class="ln">}</span></pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="从 1 开始每次加 3，是 1 4 7。"><i>1</i>int i = 1; i &lt;= n; i += 3</button>
+    <button type="button" data-fb="答对了！3 的倍数正好每次差 3，能跳着数。逢七拍手的数差得不一样，才要 if 筛。"><i>2</i>int i = 3; i &lt;= n; i += 3</button>
+    <button type="button" data-fb="从 0 开始，会多输出一个 0。"><i>3</i>int i = 0; i &lt;= n; i += 3</button>
+    <button type="button" data-fb="i 是 9 时 9 &lt; 9 不成立，少了 9。"><i>4</i>int i = 3; i &lt; n; i += 3</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

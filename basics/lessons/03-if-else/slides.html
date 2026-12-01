@@ -293,22 +293,17 @@ if (n % 2 != 0) {
 </section>
 
 <!-- negative trap -->
-<section class="slide dark lay-predict" aria-label="预测：负奇数" data-steps="3" data-at="3">
-  <h2 class="t">猜一猜：换成判断余数是 1</h2>
-  <div class="editor"><div class="tab">odd.cpp（只阅读，这样写有问题）</div>
-<pre class="code" data-file="solutions/demo_odd.cpp" data-lines="7-11" style="counter-reset:ln 6" data-light="1:2 4:3"></pre></div>
-  <div class="says">
-    <div class="turns">
-      <p class="say only1">输入 -3，这个程序输出什么？</p>
-      <p class="say only2">在 C++ 里，-3 % 2 的结果是 -1，不是 1。</p>
-      <p class="say step s3">-3 明明是奇数，却走错了路。</p>
-    </div>
-    <p class="say step s3">判断 <b>n % 2 == 0</b> 就没有这个问题，负数也能判断对。</p>
+<section class="slide lay-ask" aria-label="小测：负奇数">
+  <h2 class="t r">小测：这样判断奇数，输入哪个会答错？</h2>
+  <div class="editor r d2"><div class="tab">odd.cpp（只阅读，这样写有问题）</div>
+<pre class="code" data-file="solutions/demo_odd.cpp" data-lines="7-11" style="counter-reset:ln 6"></pre></div>
+  <div class="quiz r d1" data-right="3">
+    <button type="button" data-fb="7 % 2 是 1，输出 Odd，是对的。"><i>1</i>7</button>
+    <button type="button" data-fb="0 % 2 是 0，走 else，输出 Even，是对的。"><i>2</i>0</button>
+    <button type="button" data-fb="-4 % 2 是 0，输出 Even，是对的。负数不一定会错。"><i>3</i>-4</button>
+    <button type="button" data-fb="答对了！C++ 里 -3 % 2 是 -1，不是 1，走了 else。写 n % 2 == 0 就没有这个问题。"><i>4</i>-3</button>
   </div>
-  <div class="answer turns">
-    <p class="qmark only1">?</p>
-    <div class="slip tilt step s3 short" style="width:450px"><small>屏幕上</small><pre>Even</pre></div>
-  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
 </section>
 
@@ -320,7 +315,7 @@ if (n % 2 != 0) {
     <div class="r d1" style="padding:26px 0 28px"><code style="font-size:44px">if score &gt;= 60 {</code><b style="font-size:44px">if (score &gt;= 60) {</b><span>条件要用一对圆括号包起来</span></div>
     <div class="r d2" style="padding:26px 0 28px"><code style="font-size:44px">else (score &lt; 60)</code><b style="font-size:44px">else</b><span>else 后面不写条件，前面不成立就走它</span></div>
     <div class="r d3" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; "Pass";<br>else {</code><b style="font-size:44px">cout &lt;&lt; "Pass";<br>} else {</b><span>大括号要成对，else 前面先关上 if 的 }</span></div>
-    <div class="r d4" style="padding:26px 0 28px"><code style="font-size:44px">if (n % 2 == 1)</code><b style="font-size:44px">if (n % 2 != 0)</b><span>负奇数的余数是 -1，写 == 1 会漏掉</span></div>
+    <div class="r d4" style="padding:26px 0 28px"><code style="font-size:44px">cout &lt;&lt; 5 &gt; 3;</code><b style="font-size:44px">cout &lt;&lt; (5 &gt; 3);</b><span>输出比较的结果，外面要加一对括号</span></div>
   </div>
   <div class="foot"></div>
 </section>

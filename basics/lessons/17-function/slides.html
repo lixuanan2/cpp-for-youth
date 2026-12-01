@@ -80,20 +80,6 @@
   <div class="foot"></div>
 </section>
 
-<!-- quiz: defined not called -->
-<section class="slide lay-columns" aria-label="小测：调用两次再相加">
-  <h2 class="t r">小测：这句输出几？</h2>
-  <p class="r d1 out" style="font:700 56px var(--code)">cout &lt;&lt; square(2) + square(3);</p>
-  <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！两次调用各算各的：4 和 9，交回来再相加。"><i>1</i>13</button>
-    <button type="button" data-fb="25 是 square(5)。这里是先各自平方，再相加。"><i>2</i>25</button>
-    <button type="button" data-fb="square 是自己乘自己，不是乘 2。"><i>3</i>10</button>
-    <button type="button" data-fb="5 是 2 + 3，还没有平方。"><i>4</i>5</button>
-  </div>
-  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
-  <div class="foot"></div>
-</section>
-
 <!-- quiz: nested call -->
 <section class="slide lay-ask" aria-label="小测：交回来的数再交进去">
   <h2 class="t r">小测：cout &lt;&lt; square(square(2)); 输出几？</h2>
@@ -190,6 +176,30 @@
     <p class="qmark only1">?</p>
     <div class="slip tilt step s3 short" style="width:400px;height:200px"><small>屏幕上</small></div>
   </div>
+  <div class="foot"></div>
+</section>
+
+<!-- show or give back -->
+<section class="slide lay-ask" aria-label="小测：显示和交回">
+  <h2 class="t r">小测：show 和 square，这段输出什么？</h2>
+  <div class="editor r d2" style="width:900px"><div class="tab">show.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int show(int x) {&#10;    cout &lt;&lt; x * x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;int square(int x) {&#10;    return x * x;&#10;}&#10;int main() {&#10;    cout &lt;&lt; square(3) + 1 &lt;&lt; endl;&#10;    cout &lt;&lt; show(3) + 1 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 3">int show(int x) {
+    cout &lt;&lt; x * x &lt;&lt; endl;
+    return 0;
+}
+int square(int x) {
+    return x * x;
+}
+int main() {
+    cout &lt;&lt; square(3) + 1 &lt;&lt; endl;
+    cout &lt;&lt; show(3) + 1 &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="show 只是把 9 写在屏幕上，交回的是 0，加 1 不是 10。"><i>1</i>10 和 10</button>
+    <button type="button" data-fb="答对了！show 自己写一行 9，交回的是 0，加 1 得 1。能接着算的，是交回来的数。"><i>2</i>10、9 和 1</button>
+    <button type="button" data-fb="9 是 show 自己写的。它交回 0，0 + 1 是 1。"><i>3</i>10、9 和 10</button>
+    <button type="button" data-fb="show 运行的时候，自己先写了一行 9。"><i>4</i>10 和 1</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
 </section>
 

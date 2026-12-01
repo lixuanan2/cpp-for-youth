@@ -223,6 +223,25 @@ cout &lt;&lt; "Open!" &lt;&lt; endl;</pre></div>
   <div class="foot"></div>
 </section>
 
+<!-- review lesson 6 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 6 课">
+  <h2 class="t r">回顾第 6 课：哪个 for 和它输出一样？</h2>
+  <div class="editor r d2" style="width:700px"><div class="tab">while</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int i = 9;&#10;    while (i &gt; 1) {&#10;        i -= 4;&#10;        cout &lt;&lt; i &lt;&lt; &quot; &quot;;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int i = 9;
+while (i &gt; 1) {
+    i -= 4;
+    cout &lt;&lt; i &lt;&lt; " ";
+}</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="这个 for 先输出再减，输出 9 5。这段 while 是先减再输出。"><i>1</i>int i = 9; i &gt; 1; i -= 4</button>
+    <button type="button" data-fb="答对了！while 先减再输出，是 5 1；i 是 1 时 1 &gt; 1 不成立，停下。for 从 5 开始，1 也要输出。"><i>2</i>int i = 5; i &gt;= 1; i -= 4</button>
+    <button type="button" data-fb="1 &gt; 1 不成立，少了 1，只输出 5。"><i>3</i>int i = 5; i &gt; 1; i -= 4</button>
+    <button type="button" data-fb="多了开头的 9，输出 9 5 1。"><i>4</i>int i = 9; i &gt;= 1; i -= 4</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
 <!-- skip -->
 <section class="slide lay-try" aria-label="隔一个倒着数">
   <div class="band r"><b>动手<br>改一改</b><span>起点、条件、更新都要动。i -= 2 是每轮减 2。</span></div>

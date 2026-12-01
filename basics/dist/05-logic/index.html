@@ -987,8 +987,23 @@ dialog p{color:var(--muted);font-size:15px}
   <a class="ide r d3" data-code="// 【改成 13 到 15 岁】&#10;// 把区间改成 13 到 15：在里面输出 Yes，不在里面输出 No。&#10;// 先想好每个数的结果，再运行，看和你想的一样不一样。&#10;// 例如输入：13&#10;// 应该输出：Yes&#10;// 提示：注意 15 也要算在里面。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int age = 0;&#10;    cin &gt;&gt; age;&#10;    if (age &gt;= 6 &amp;&amp; age &lt;= 12) {&#10;        cout &lt;&lt; &quot;Yes&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;No&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
+<!-- review lesson 4 -->
+<section id="page-9" class="slide lay-ask" aria-label="小测：回顾第 4 课">
+  <h2 class="t r">回顾第 4 课：去掉 &amp;&amp; t &lt; 30，哪个会变？</h2>
+  <div class="editor r d2" style="--fs:45px"><div class="tab">分三档</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int t = 0;&#10;    cin &gt;&gt; t;&#10;    if (t &gt;= 30) {&#10;        cout &lt;&lt; &quot;Hot&quot; &lt;&lt; endl;&#10;    } else if (t &gt;= 15 &amp;&amp; t &lt; 30) {&#10;        cout &lt;&lt; &quot;Warm&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Cold&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> t = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; t;</span><span class="ln"><span class="k">if</span> (t &gt;= <span class="m">30</span>) {</span><span class="ln">    cout &lt;&lt; <span class="s">"Hot"</span> &lt;&lt; endl;</span><span class="ln">} <span class="k">else</span> <span class="k">if</span> (t &gt;= <span class="m">15</span> &amp;&amp; t &lt; <span class="m">30</span>) {</span><span class="ln">    cout &lt;&lt; <span class="s">"Warm"</span> &lt;&lt; endl;</span><span class="ln">} <span class="k">else</span> {</span><span class="ln">    cout &lt;&lt; <span class="s">"Cold"</span> &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
+  <div class="quiz r d1" data-right="3">
+    <button type="button" data-fb="35 &gt;= 30 先成立，运行第一段，后面不看，还是 Hot。"><i>1</i>35</button>
+    <button type="button" data-fb="30 &gt;= 30 也成立，运行第一段，走不到 else if。"><i>2</i>30</button>
+    <button type="button" data-fb="15 不到 30，有没有这半句都成立，还是 Warm。"><i>3</i>15</button>
+    <button type="button" data-fb="答对了！走到 else if，t 一定小于 30，不用再问。"><i>4</i>都不变</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
 <!-- or -->
-<section id="page-9" class="slide dark lay-predict" aria-label="用 || 表示至少一个" data-chapter="或者" style="--predict-code:1000px">
+<section id="page-10" class="slide dark lay-predict" aria-label="用 || 表示至少一个" data-chapter="或者" style="--predict-code:1000px">
   <h2 class="t r">||：至少一件成立</h2>
   <div class="editor r d1" style="width:1000px;--fs:46px"><div class="tab">either.cpp</div>
 <pre class="code" data-file="solutions/03_either90.cpp" data-lines="6-11" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0;&#10;    cin &gt;&gt; a &gt;&gt; b;&#10;    if (a &gt;= 90 || b &gt;= 90) {&#10;        cout &lt;&lt; &quot;Yes&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;No&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 5"><span class="ln">    cin &gt;&gt; a &gt;&gt; b;</span><span class="ln">    <span class="k">if</span> (a &gt;= <span class="m">90</span> || b &gt;= <span class="m">90</span>) {</span><span class="ln">        cout &lt;&lt; <span class="s">"Yes"</span> &lt;&lt; endl;</span><span class="ln">    } <span class="k">else</span> {</span><span class="ln">        cout &lt;&lt; <span class="s">"No"</span> &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
@@ -1002,7 +1017,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- predict both -->
-<section id="page-10" class="slide dark lay-predict" aria-label="预测：两门都优秀" data-steps="3" data-at="3">
+<section id="page-11" class="slide dark lay-predict" aria-label="预测：两门都优秀" data-steps="3" data-at="3">
   <h2 class="t">猜一猜：两门都优秀算不算？</h2>
   <div class="editor" style="--fs:55px"><div class="tab">either.cpp</div>
 <pre class="code" data-file="solutions/03_either90.cpp" data-lines="7-11" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0;&#10;    cin &gt;&gt; a &gt;&gt; b;&#10;    if (a &gt;= 90 || b &gt;= 90) {&#10;        cout &lt;&lt; &quot;Yes&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;No&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6"><span class="ln l2">    <span class="k">if</span> (a &gt;= <span class="m">90</span> || b &gt;= <span class="m">90</span>) {</span><span class="ln l3">        cout &lt;&lt; <span class="s">"Yes"</span> &lt;&lt; endl;</span><span class="ln">    } <span class="k">else</span> {</span><span class="ln">        cout &lt;&lt; <span class="s">"No"</span> &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
@@ -1020,7 +1035,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- four cases -->
-<section id="page-11" class="slide lay-columns" aria-label="四种情况" data-steps="4" data-at="4">
+<section id="page-12" class="slide lay-columns" aria-label="四种情况" data-steps="4" data-at="4">
   <h2 class="t">|| 的四种情况</h2>
   <div class="ledger">
     <div class="step" style="padding:26px 0 28px"><code class="plain">输入 90 80</code><b>左边成立</b><span>Yes</span></div>
@@ -1033,7 +1048,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz: translate -->
-<section id="page-12" class="slide lay-ask" aria-label="小测：两门都没到">
+<section id="page-13" class="slide lay-ask" aria-label="小测：两门都没到">
   <h2 class="t r">小测：“两门都没到 90”怎么写？</h2>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！“都没到”是两件事同时成立：a 没到，并且 b 也没到。"><i>1</i>a &lt; 90 &amp;&amp; b &lt; 90</button>
@@ -1046,7 +1061,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- swap the operator -->
-<section id="page-13" class="slide lay-try" aria-label="两门都要到 90">
+<section id="page-14" class="slide lay-try" aria-label="两门都要到 90">
   <div class="band r"><b>动手<br>改一改</b><span>只要换一个符号。</span></div>
   <div class="turn">
     <h2 class="r d1">两门都要到 90</h2>
@@ -1057,7 +1072,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- multiples -->
-<section id="page-14" class="slide lay-try" aria-label="同时是 2 和 3 的倍数">
+<section id="page-15" class="slide lay-try" aria-label="同时是 2 和 3 的倍数">
   <div class="band r"><b>动手<br>写一写</b><span>% 是求余数，余数是 0 就是能整除。</span></div>
   <div class="turn">
     <h2 class="r d1">同时是 2 和 3 的倍数</h2>
@@ -1068,7 +1083,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- not -->
-<section id="page-15" class="slide dark lay-predict" aria-label="! 把真变假" data-chapter="取反" data-steps="2" data-at="2">
+<section id="page-16" class="slide dark lay-predict" aria-label="! 把真变假" data-chapter="取反" data-steps="2" data-at="2">
   <h2 class="t r">!：把真假反过来</h2>
   <div class="editor r d1" style="--fs:52px"><div class="tab">not.cpp</div>
 <pre class="code" data-file="solutions/demo_not.cpp" data-lines="7-11" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int score = 0;&#10;    cin &gt;&gt; score;&#10;    if (!(score &gt;= 60)) {&#10;        cout &lt;&lt; &quot;Retry&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Pass&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6"><span class="ln">    <span class="k">if</span> (!(score &gt;= <span class="m">60</span>)) {</span><span class="ln">        cout &lt;&lt; <span class="s">"Retry"</span> &lt;&lt; endl;</span><span class="ln">    } <span class="k">else</span> {</span><span class="ln">        cout &lt;&lt; <span class="s">"Pass"</span> &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
@@ -1084,7 +1099,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- quiz: not -->
-<section id="page-16" class="slide lay-ask" aria-label="小测：哪个写法一样">
+<section id="page-17" class="slide lay-ask" aria-label="小测：哪个写法一样">
   <h2 class="t r">小测：哪个和 !(score &gt;= 60) 一样？</h2>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！不是“大于等于 60”，就是“小于 60”。"><i>1</i>score &lt; 60</button>
@@ -1097,7 +1112,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- mistakes -->
-<section id="page-17" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+<section id="page-18" class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
   <h2 class="t r">易错点</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:560px;--mid:600px">
@@ -1110,7 +1125,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- bug hunt -->
-<section id="page-18" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int day = 0;&#10;    cin &gt;&gt; day;&#10;    if (day == 6 || 7) {&#10;        cout &lt;&lt; &quot;Weekend&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;School&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：周三怎么也是周末">
+<section id="page-19" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int day = 0;&#10;    cin &gt;&gt; day;&#10;    if (day == 6 || 7) {&#10;        cout &lt;&lt; &quot;Weekend&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;School&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" class="slide dark lay-ask" aria-label="找错：周三怎么也是周末">
   <h2 class="t r">找错：周三怎么也是周末？</h2>
   <div class="editor r d1" style="--fs:43px"><div class="tab">week.cpp（只阅读）</div>
 <pre class="code pick" data-bug="1" data-yes="找到了！|| 右边只有一个 7，不是比较。不是 0 的数都算成立，所以每天都是 Weekend。要写成 day == 6 || day == 7。" data-no="这一行没有问题。想一想输入 3 时，哪个条件成立了。"><span class="ln">    <span class="k">if</span> (day == <span class="m">6</span> || <span class="m">7</span>) {</span><span class="ln">        cout &lt;&lt; <span class="s">"Weekend"</span> &lt;&lt; endl;</span><span class="ln">    } <span class="k">else</span> {</span><span class="ln">        cout &lt;&lt; <span class="s">"School"</span> &lt;&lt; endl;</span><span class="ln">    }</span></pre></div>
@@ -1120,7 +1135,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- challenge -->
-<section id="page-19" class="slide clay lay-notes challenge" aria-label="过山车能不能玩" data-chapter="挑战">
+<section id="page-20" class="slide clay lay-notes challenge" aria-label="过山车能不能玩" data-chapter="挑战">
   <p class="kicker r"># 自己挑战</p>
   <h2 class="big r d1">过山车<br>能玩吗？</h2>
   <p class="say r d2">一行输入身高、年龄和有没有大人陪同（有写 1，没有写 0），都是整数，用空格隔开。</p>
@@ -1130,7 +1145,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- hints -->
-<section id="page-20" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+<section id="page-21" class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
   <h2 class="t">卡住了？一次看一条提示</h2>
   <div class="hints">
     <p class="step"><i>提示 1</i><span>哪一条无论如何都要满足？先把它写出来。</span></p>
@@ -1140,7 +1155,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="foot"></div>
 </section>
 
-<section id="page-21" class="slide dark" aria-label="参考答案：过山车能玩吗？" data-answer="D" data-steps="2" data-at="2">
+<section id="page-22" class="slide dark" aria-label="参考答案：过山车能玩吗？" data-answer="D" data-steps="2" data-at="2">
   <h2 class="t">参考答案：过山车能玩吗？</h2>
   <div class="abs only1" style="left:96px;top:330px;width:1728px;text-align:center"><p class="say" style="font-size:64px;font-weight:800">先自己做完，再翻开对一对</p><p class="say" style="color:var(--ghost);margin-top:24px">讲的时候按 → 翻开</p></div>
   <div class="editor step s2" style="left:96px;top:200px;width:1728px;--fs:44px"><div class="tab">ride.cpp</div>
@@ -1151,7 +1166,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- review -->
-<section id="page-22" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+<section id="page-23" class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
   <h2 class="big">说得清吗？</h2>
   <div class="hints qa">
     <p><i>Q1</i><span>&amp;&amp; 左边已经不成立了，为什么不用再看右边？<em class="step s2" style="display:block">只要有一边不成立，整个 &amp;&amp; 就不成立，右边是什么都改变不了结果。</em></span></p>
@@ -1163,7 +1178,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- cheat sheet -->
-<section id="page-23" class="slide lay-columns" aria-label="速查卡">
+<section id="page-24" class="slide lay-columns" aria-label="速查卡">
   <h2 class="t r">速查卡</h2>
   <div class="sheet3">
     <div class="r d1"><code>条件1 &amp;&amp; 条件2</code><span>并且：两边都成立才算成立</span></div>
@@ -1176,7 +1191,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- later -->
-<section id="page-24" class="slide lay-columns" aria-label="后面再学">
+<section id="page-25" class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
     <div class="r d1"><code>bool</code><span>把真和假存进一个变量</span></div>
@@ -1188,7 +1203,7 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- generated for every lesson by tools/build.py -->
-<section id="page-25" class="slide dark thanks" aria-label="谢谢">
+<section id="page-26" class="slide dark thanks" aria-label="谢谢">
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>

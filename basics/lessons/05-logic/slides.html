@@ -125,6 +125,29 @@ if (age &gt; 6 &amp;&amp; age &lt; 12) {
   <a class="ide r d3" data-code-file="starter/02_interval_teen.cpp">▶ 在 IDE 开始改</a>
 </section>
 
+<!-- review lesson 4 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 4 课">
+  <h2 class="t r">回顾第 4 课：去掉 &amp;&amp; t &lt; 30，哪个会变？</h2>
+  <div class="editor r d2"><div class="tab">分三档</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int t = 0;&#10;    cin &gt;&gt; t;&#10;    if (t &gt;= 30) {&#10;        cout &lt;&lt; &quot;Hot&quot; &lt;&lt; endl;&#10;    } else if (t &gt;= 15 &amp;&amp; t &lt; 30) {&#10;        cout &lt;&lt; &quot;Warm&quot; &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Cold&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int t = 0;
+cin &gt;&gt; t;
+if (t &gt;= 30) {
+    cout &lt;&lt; "Hot" &lt;&lt; endl;
+} else if (t &gt;= 15 &amp;&amp; t &lt; 30) {
+    cout &lt;&lt; "Warm" &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "Cold" &lt;&lt; endl;
+}</pre></div>
+  <div class="quiz r d1" data-right="3">
+    <button type="button" data-fb="35 &gt;= 30 先成立，运行第一段，后面不看，还是 Hot。"><i>1</i>35</button>
+    <button type="button" data-fb="30 &gt;= 30 也成立，运行第一段，走不到 else if。"><i>2</i>30</button>
+    <button type="button" data-fb="15 不到 30，有没有这半句都成立，还是 Warm。"><i>3</i>15</button>
+    <button type="button" data-fb="答对了！走到 else if，t 一定小于 30，不用再问。"><i>4</i>都不变</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
 <!-- or -->
 <section class="slide dark lay-predict" aria-label="用 || 表示至少一个" data-chapter="或者" style="--predict-code:1000px">
   <h2 class="t r">||：至少一件成立</h2>

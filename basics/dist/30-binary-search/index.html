@@ -990,19 +990,17 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- predict -->
-<section id="page-10" class="slide dark lay-predict" aria-label="预测：&lt;= 写成 &lt;" data-steps="2" data-at="2" data-chapter="边界">
-  <h2 class="t">猜一猜：lo &lt;= hi 写成了 lo &lt; hi</h2>
-  <div class="editor" style="--fs:49px"><div class="tab">find.cpp（只阅读）</div>
-<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[100] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    int x = 0;&#10;    cin &gt;&gt; x;&#10;    int lo = 0, hi = n - 1;&#10;    int ans = -1;&#10;    while (lo &lt; hi &amp;&amp; ans == -1) {&#10;        int mid = (lo + hi) / 2;&#10;        if (a[mid] == x) {&#10;            ans = mid + 1;&#10;        } else if (a[mid] &lt; x) {&#10;            lo = mid + 1;&#10;        } else {&#10;            hi = mid - 1;&#10;        }&#10;    }&#10;    cout &lt;&lt; ans &lt;&lt; endl;&#10;    return 0;&#10;}" style="counter-reset:ln 14"><span class="ln l2">    <span class="k">while</span> (lo &lt; hi &amp;&amp; ans == -<span class="m">1</span>) {</span></pre></div>
-  <div class="says">
-    <p class="say">1 3 5 7 9 里找 9，屏幕上是什么？</p>
-    <p class="say step s2">猜 5、猜 7 以后，lo 和 hi 都是 4，范围里正好剩下 9。<br>可 4 &lt; 4 不成立，循环停了，最后一个没看就说找不到。</p>
-    <p class="say step s2">只剩一个也要看：lo &lt;= hi。二分最容易错的就是边界，写完用最左、最右、找不到各试一次。</p>
+<section id="page-10" class="slide lay-ask" aria-label="预测：只剩一个" data-chapter="边界">
+  <h2 class="t r">猜一猜：写成 lo &lt; hi，找哪个会答错？</h2>
+  <div class="editor r d2" style="width:900px;--fs:36px"><div class="tab">a 是 1 3 5 7 9，原来是 lo &lt;= hi</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[100] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    int x = 0;&#10;    cin &gt;&gt; x;&#10;    int lo = 0, hi = n - 1;&#10;    int ans = -1;&#10;    while (lo &lt; hi &amp;&amp; ans == -1) {&#10;        int mid = (lo + hi) / 2;&#10;        if (a[mid] == x) {&#10;            ans = mid + 1;&#10;        } else if (a[mid] &lt; x) {&#10;            lo = mid + 1;&#10;        } else {&#10;            hi = mid - 1;&#10;        }&#10;    }&#10;    cout &lt;&lt; ans &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 14"><span class="ln">    <span class="k">while</span> (lo &lt; hi &amp;&amp; ans == -<span class="m">1</span>) {</span><span class="ln">        <span class="k">int</span> mid = (lo + hi) / <span class="m">2</span>;</span><span class="ln">        <span class="k">if</span> (a[mid] == x) {</span><span class="ln">            ans = mid + <span class="m">1</span>;</span><span class="ln">        } <span class="k">else</span> <span class="k">if</span> (a[mid] &lt; x) {</span><span class="ln">            lo = mid + <span class="m">1</span>;</span><span class="ln">        } <span class="k">else</span> {</span><span class="ln">            hi = mid - <span class="m">1</span>;</span><span class="ln">        }</span><span class="ln">    }</span></pre></div>
+  <div class="quiz r d1" data-right="2">
+    <button type="button" data-fb="第一次就看中间的 5，找到了，输出 3。"><i>1</i>5</button>
+    <button type="button" data-fb="5 小了，lo 是 3、hi 是 4，3 &lt; 4 成立，看到 7，输出 4。"><i>2</i>7</button>
+    <button type="button" data-fb="答对了！只剩 9 时 lo、hi 都是 4，4 &lt; 4 不成立，没看就停了。写完用最左、最右、找不到各试一次。"><i>3</i>9</button>
+    <button type="button" data-fb="本来就没有 4，输出 -1 是对的。"><i>4</i>4</button>
   </div>
-  <div class="answer">
-    <div class="slip tilt step s2 short" style="margin-right:16px;width:450px"><small>屏幕上</small><pre>-1</pre></div>
-    <a class="ide step s2">▶ 在 IDE 验证</a>
-  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
 </section>
 
