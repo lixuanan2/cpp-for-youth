@@ -80,19 +80,19 @@
     "expected": "tests/04_sorted-04.out"
   },
   {
-    "source": "solutions/05_median.cpp",
-    "input": "tests/05_median-01.in",
-    "expected": "tests/05_median-01.out"
+    "source": "solutions/05_nearest.cpp",
+    "input": "tests/05_nearest-01.in",
+    "expected": "tests/05_nearest-01.out"
   },
   {
-    "source": "solutions/05_median.cpp",
-    "input": "tests/05_median-02.in",
-    "expected": "tests/05_median-02.out"
+    "source": "solutions/05_nearest.cpp",
+    "input": "tests/05_nearest-02.in",
+    "expected": "tests/05_nearest-02.out"
   },
   {
-    "source": "solutions/05_median.cpp",
-    "input": "tests/05_median-03.in",
-    "expected": "tests/05_median-03.out"
+    "source": "solutions/05_nearest.cpp",
+    "input": "tests/05_nearest-03.in",
+    "expected": "tests/05_nearest-03.out"
   },
   {
     "source": "solutions/06_odd_even.cpp",

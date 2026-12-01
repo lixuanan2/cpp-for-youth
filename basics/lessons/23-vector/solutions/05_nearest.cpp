@@ -13,6 +13,12 @@ int main() {
     }
     sort(v.begin(), v.end());
     int n = v.size();
-    cout << v[n / 2] << endl;
+    int best = v[1] - v[0];
+    for (int i = 2; i < n; i++) {
+        if (v[i] - v[i - 1] < best) {
+            best = v[i] - v[i - 1];
+        }
+    }
+    cout << best << endl;
     return 0;
 }
