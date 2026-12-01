@@ -975,18 +975,20 @@ dialog p{color:var(--muted);font-size:15px}
 </section>
 
 <!-- sort vector -->
-<section id="page-9" class="slide dark lay-predict" aria-label="给 vector 排序" data-chapter="排序" data-steps="2" data-at="2">
-  <h2 class="t r">vector 也能 sort</h2>
-  <div class="editor r d1" style="--fs:57px"><div class="tab">sorted.cpp</div>
+<section id="page-9" class="slide dark lay-predict" aria-label="预测：给 vector 排序" data-chapter="排序" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：vector 也能 sort，0 在哪儿？</h2>
+  <div class="editor" style="--fs:57px"><div class="tab">sorted.cpp</div>
 <pre class="code" data-file="solutions/04_sorted.cpp" data-lines="14-14" data-full="#include &lt;iostream&gt;&#10;#include &lt;vector&gt;&#10;#include &lt;algorithm&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    vector&lt;int&gt; v;&#10;    int x = 0;&#10;    cin &gt;&gt; x;&#10;    while (x != 0) {&#10;        v.push_back(x);&#10;        cin &gt;&gt; x;&#10;    }&#10;    sort(v.begin(), v.end());&#10;    int n = v.size();&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; v[i] &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 13"><span class="ln l1">    <span class="f">sort</span>(v.<span class="f">begin</span>(), v.<span class="f">end</span>());</span></pre></div>
   <div class="turns">
-    <p class="say only1">数组写 sort(a, a + n)，vector 写 sort(v.begin(), v.end())。<br>begin() 是开头，end() 是最后一个的后面，意思和 a、a + n 一样。</p>
-    <p class="say step s2">这也是一个固定写法，照着写。开头要同时加 #include &lt;vector&gt; 和 #include &lt;algorithm&gt;。</p>
+    <p class="say only1">数组写 sort(a, a + n)，vector 写 sort(v.begin(), v.end())。<br>begin() 是开头，end() 是最后一个的后面，意思和 a、a + n 一样。<br>输入 3 1 4 2 0，排好以后最前面是 0 吗？</p>
+    <p class="say only2">不是。0 只用来停，没有放进 v，排的只有 3 1 4 2 这四个数。</p>
+    <p class="say step s3">sort(v.begin(), v.end()) 是一个固定写法，照着写。<br>开头要同时加 #include &lt;vector&gt; 和 #include &lt;algorithm&gt;。0 没放进 v，不会排到最前面。</p>
   </div>
-  <div class="answer">
-    <div class="slip tilt r d3 short" style="margin-right:16px;width:450px"><small>输入 3 1 4 2 0</small><pre>1 2 3 4</pre></div>
-    <a class="ide r d3">▶ 在 IDE 打开</a>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="margin-right:16px;width:450px"><small>屏幕上</small><pre>1 2 3 4</pre></div>
   </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
   <div class="foot"></div>
 </section>
 
