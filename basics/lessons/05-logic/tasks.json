@@ -79,7 +79,7 @@
   {
     "id": "D",
     "role": "独立迁移",
-    "page": 18,
+    "page": 19,
     "starter": "starter/06_ride.cpp",
     "solution": "solutions/06_ride.cpp",
     "scope": "身高、年龄为整数，陪同为 1 或 0，用空格隔开",
