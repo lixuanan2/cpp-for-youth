@@ -161,20 +161,22 @@ cout &lt;&lt; a[0][1] &lt;&lt; endl;</pre></div>
 </section>
 
 <!-- column sum -->
-<section class="slide dark lay-predict" aria-label="每一列的和" data-steps="2" data-at="2" style="--predict-code:1000px">
-  <h2 class="t r">按列走：外层换成 j</h2>
-  <div class="editor r d1" style="width:1000px"><div class="tab">column.cpp</div>
-<pre class="code" data-file="solutions/04_col_sum.cpp" data-lines="13-19" style="counter-reset:ln 12" data-light="1,3:1"></pre></div>
+<section class="slide dark lay-predict" aria-label="预测：每一列的和" data-steps="3" data-at="3" style="--predict-code:1000px">
+  <h2 class="t">猜一猜：外层换成 j，输出什么？</h2>
+  <div class="editor" style="width:1000px"><div class="tab">column.cpp</div>
+<pre class="code" data-file="solutions/04_col_sum.cpp" data-lines="13-19" style="counter-reset:ln 12" data-light="1,3:2"></pre></div>
   <div class="turns">
-    <p class="say only1">一列是一门课。想要每门课的总分，就一列一列地加。</p>
-    <p class="say step s2">外层走列，内层走行，a[i][j] 的写法不变。</p>
+    <p class="say only1">还是输入 2 3 和 1 2 3 4 5 6。<br>这次输出几行，每行是几？</p>
+    <p class="say only2">外层走列，内层走行：先走完一列，再换下一列。<br>一列加一次，3 列就输出 3 行。</p>
+    <p class="say step s3">一列是一门课，这就是每门课的总分。<br>外层走列，内层走行，a[i][j] 的写法不变。</p>
   </div>
-  <div class="answer">
-    <div class="slip tilt r d3 short" style="margin-right:16px"><small>同样输入 2 3 和 1 2 3 4 5 6</small><pre>5
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="margin-right:16px"><small>屏幕上</small><pre>5
 7
 9</pre></div>
-    <a class="ide r d3">▶ 在 IDE 打开</a>
   </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
   <div class="foot"></div>
 </section>
 

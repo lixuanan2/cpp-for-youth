@@ -132,6 +132,27 @@ cout &lt;&lt; a + b / 2 &lt;&lt; endl;</pre></div>
   <div class="foot"></div>
 </section>
 
+<!-- predict: a box for decimals -->
+<section class="slide dark lay-predict" aria-label="预测：放小数的盒子" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：盒子换成 double，输入 7 呢？</h2>
+  <div class="editor"><div class="tab">half.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double x = 0;&#10;    cin &gt;&gt; x;&#10;    cout &lt;&lt; x / 2 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4" data-stdin="7&#10;" data-light="1:2 3:2">    double x = 0;
+    cin &gt;&gt; x;
+    cout &lt;&lt; x / 2 &lt;&lt; endl;</pre></div>
+  <div class="turns">
+    <p class="say only1">int 是放整数的盒子，<b>double</b> 是放小数的盒子，cin 照常用。<br>输入 7，屏幕上是几？</p>
+    <p class="say only2">x 是 double，里面的 7 当小数用，除以 2 就有小数：3.5。</p>
+    <p class="say step s3"><b>double</b> 是放小数的盒子，输入 2.5 这样的小数也能读进来。<br>x 是 double，所以 x / 2 会留住小数。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt only2 short" style="width:450px;align-self:start"><small>输入 7</small><pre>3.5</pre></div>
+    <div class="slip tilt step s3 short" style="width:450px;align-self:start"><small>输入 7</small><pre>3.5</pre><small>输入 2.5</small><pre>1.25</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
 <!-- quiz -->
 <section class="slide lay-ask" aria-label="小测：坐几辆车">
   <h2 class="t r">小测：10 人坐车，每车 4 人，这句输出什么？</h2>
@@ -285,7 +306,7 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</pre></div>
   <div class="sheet3">
         <div class="r d1"><code>+  -  *  /  %</code><span>加、减、乘、除、求余数</span></div>
     <div class="r d2"><code>age = age + 1;</code><span>先算右边，再放回盒子</span></div>
-    <div class="r d2"><code>cout &lt;&lt; a + b;</code><span>先算出结果，再送到屏幕</span></div>
+    <div class="r d2"><code>double x = 0;</code><span>放小数的盒子，x / 2 会留住小数</span></div>
     <div class="r d3"><code>7 / 2  7 % 2</code><span>整数相除得 3，余数是 1</span></div>
     <div class="r d3"><code>(a + b) * 2</code><span>圆括号里的先算</span></div>
   </div>
@@ -296,7 +317,7 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</pre></div>
 <section class="slide lay-columns" aria-label="后面再学">
   <h2 class="t r">这些后面再学</h2>
   <div class="later">
-    <div class="r d1"><code>double</code><span>放小数的盒子，比如 2.5</span></div>
+    <div class="r d1"><code>long long</code><span>放特别大的整数的盒子</span></div>
     <div class="r d2"><code>char 和 bool</code><span>放一个字符、放真或假的盒子</span></div>
     <div class="r d3"><code>if 和 else</code><span>下一课：让程序看情况做决定</span></div>
   </div>
