@@ -83,13 +83,20 @@ def compile_cpp(source):
     return BUILT[source]
 
 
-def run(source, stdin):
+def run(source, stdin, folder=None):
+    """Run a program in a folder of its own, gone afterwards, so a file it writes stays out of the lessons and the next
+    program starts with none. Give a folder to run several programs in the same one."""
+    if folder is None:
+        with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
+            return run(source, stdin, own)
     if LANGUAGE == 'python':
-        return subprocess.run([sys.executable, '-I', '-X', 'utf8', '-c', source], input=stdin.encode(), capture_output=True, timeout=5)
-    exe, built = compile_cpp(source)
-    if built.returncode:
-        return built
-    return subprocess.run([str(exe)], input=stdin.encode(), capture_output=True, timeout=5)
+        command = [sys.executable, '-I', '-X', 'utf8', '-c', source]
+    else:
+        exe, built = compile_cpp(source)
+        if built.returncode:
+            return built
+        command = [str(exe)]
+    return subprocess.run(command, input=stdin.encode(), capture_output=True, timeout=5, cwd=folder)
 
 
 def compiles(source):
@@ -387,14 +394,25 @@ def check_claims(folder):
             assert claim.get('ide'), f'Claim without stdout, error or warning: {claim}'
             assert compiles(claim['code']), f'IDE program does not compile: {claim}'
             continue
-        result = run(claim['code'], claim.get('stdin', ''))
-        if 'error' in claim:
-            stderr = plain(result.stderr)
-            assert result.returncode != 0, f'Claim failed, the program did not stop with an error: {claim}'
-            for line in texts(claim['error'], compiler):
-                assert line in stderr, f'Claim failed: {line}\n{claim}\n{stderr}'
-        else:
-            assert result.returncode == 0 and result.stdout.decode().replace('\r\n', '\n') == claim['stdout'], f'Claim failed: {claim}'
+        # "then": more runs in the same folder, one after another, for a program that finds what an earlier run wrote. Each
+        # has stdout or error, may have stdin, and runs the same program unless it brings its own code.
+        later = claim.get('then', [])
+        assert later or 'then' not in claim, f'Claim with an empty "then": {claim}'
+        for step in later:
+            assert set(step) <= {'code', 'stdin', 'stdout', 'error'} and ('stdout' in step) != ('error' in step), \
+                f'A step in "then" has stdout or error, and may have code and stdin: {step}\n{claim}'
+        with tempfile.TemporaryDirectory(prefix='lesson-run-') as own:
+            for number, step in enumerate([claim] + later, 1):
+                at = f'run {number} of {claim}' if later else f'{claim}'
+                result = run(step.get('code', claim['code']), step.get('stdin', ''), own)
+                if 'error' in step:
+                    stderr = plain(result.stderr)
+                    assert result.returncode != 0, f'Claim failed, the program did not stop with an error: {at}'
+                    for line in texts(step['error'], compiler):
+                        assert line in stderr, f'Claim failed: {line}\n{at}\n{stderr}'
+                else:
+                    assert result.returncode == 0 and result.stdout.decode().replace('\r\n', '\n') == step['stdout'], \
+                        f'Claim failed: {at}\nit printed {result.stdout.decode(errors="replace")!r} {plain(result.stderr)}'
     return len(claims)
 
 
@@ -570,6 +588,21 @@ def check_docs():
     return count
 
 
+def check_readme():
+    """The course table in basics/README.md gives each lesson the page count the home page (dist/index.html) gives it.
+    A row is | [课](dist/<lesson>/index.html) | 主题 | 页数 |, for main and extra lessons alike."""
+    home = (builder.DIST / 'index.html').read_text(encoding='utf-8')
+    built = {lesson: int(n) for n, lesson in re.findall(r'，(\d+) 页，[^<]*</p></div>\s*<nav [^>]*><a href="([^"/]+)/index\.html">', home)}
+    rows = re.findall(r'^\|[^|]*\(dist/([^)/]+)/index\.html\)[^|]*\|[^|]*\|\s*(\d+)\s*\|', (ROOT / 'README.md').read_text(encoding='utf-8'), re.M)
+    lessons = [lesson['id'] for lesson in builder.lessons()]
+    assert sorted(built) == sorted(lessons), 'The home page does not give a page count for every lesson'
+    wrong = [f'{lesson}: no row' for lesson in lessons if lesson not in dict(rows)]
+    wrong += [f'{lesson}: {"two rows" if lesson in built else "a row, but no such lesson"}' for lesson, _ in rows
+              if lesson not in built or [l for l, _ in rows].count(lesson) > 1]
+    wrong += [f'{lesson}: says {n}, the home page says {built[lesson]}' for lesson, n in rows if lesson in built and int(n) != built[lesson]]
+    assert not wrong, 'Course table in README.md is out of date:\n' + '\n'.join(f'  {w}' for w in dict.fromkeys(wrong))
+
+
 LAYOUTS = ['cover', 'notes', 'walk', 'predict', 'columns', 'try', 'ask', 'hints']
 
 
@@ -608,6 +641,36 @@ def check_layouts(lesson, folder):
     return moved
 
 
+# Every attribute a page may carry; add a new one here when a component needs it.
+ATTRIBUTES = set("""class style type value href target rel id aria-label inputmode autocomplete spellcheck maxlength
+    data-steps data-at data-chapter data-file data-full data-lines data-light data-point data-stdin data-mod data-change
+    data-code data-code-file data-right data-fb data-empty data-bug data-yes data-no data-op data-var data-kind data-eval
+    data-algo data-list data-size data-lo data-hi data-mid data-target data-speed""".split())
+
+
+class Attributes(HTMLParser):
+    """Every tag that carries an attribute no page uses: (line, tag, name)."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.unknown = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        self.unknown += [(self.getpos()[0], tag, name) for name, _ in attrs if name not in ATTRIBUTES]
+
+
+def check_attributes(folder):
+    """An English quote inside data-fb="..." ends the attribute there; the rest of the sentence turns into attribute names
+    nobody knows, and students see half a sentence. Write such a quote as &quot;."""
+    found = Attributes((folder / 'slides.html').read_text(encoding='utf-8')).unknown
+    lines = {}
+    for line, tag, name in found:
+        lines.setdefault((line, tag), []).append(name)
+    assert not found, f'{folder.name}: unknown attribute; a quote inside an attribute is written &quot; (a new attribute goes into ATTRIBUTES)\n' + \
+        '\n'.join(f'  slides.html line {line}, <{tag}>: {" ".join(names)}' for (line, tag), names in lines.items())
+
+
 def check_course():
     """Extra lessons (附加课程) in course.json: "extra": 1, 2 ... in order, all after the main route, in a stage of their
     own, with an id that does not start with digits (the main lessons' number comes from the digits in front of the id)."""
@@ -636,6 +699,7 @@ def main():
         scripts += s; cases += c
         claims += check_claims(folder)
         moved += check_layouts(lesson, folder)
+        check_attributes(folder)
         p, c, a, b = check_deck(lesson, folder)
         algos += a; boxes += b
         pages += p; changes += c
@@ -647,6 +711,7 @@ def main():
         assert not found, f'Absolute path in {pdf.relative_to(builder.DIST).as_posix()}: {found[0]}'
         check_pdf_links(pdf)
     docs = check_docs()
+    check_readme()
     import promo
     promo.check()  # README.md and home/index.html are what home/content.json makes
     traced = sum(t for _, t, _ in TRACES)
