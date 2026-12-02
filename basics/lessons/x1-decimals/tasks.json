@@ -1,0 +1,60 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 4,
+    "starter": "starter/01_sqrt.cpp",
+    "solution": "solutions/01_sqrt.cpp",
+    "scope": "一个不小于 0 的数",
+    "sample_input": "16\n",
+    "sample_output": "4\n",
+    "description": "用 sqrt 开平方。"
+  },
+  {
+    "id": "B",
+    "role": "基础例题",
+    "page": 8,
+    "starter": "starter/02_cars.cpp",
+    "solution": "solutions/02_cars.cpp",
+    "scope": "两个整数 n 和 k，每车至少坐 1 人",
+    "sample_input": "10 4\n",
+    "sample_output": "3\n",
+    "description": "ceil(n * 1.0 / k) 算要几辆车。"
+  },
+  {
+    "id": "B2",
+    "role": "学生小改写",
+    "page": 10,
+    "starter": "starter/03_boxes.cpp",
+    "solution": "solutions/03_boxes.cpp",
+    "scope": "两个整数 n 和 k，每盒至少装 1 个",
+    "sample_input": "25 6\n",
+    "sample_output": "5\n5\n",
+    "description": "要几个盒子，最后一盒空几格。",
+    "brief": {
+      "title": "装蛋盒",
+      "goal": [
+        "输入鸡蛋数 n 和每盒能装 k 个，都是整数，每盒至少装 1 个。",
+        "第一行输出要几个盒子，第二行输出最后一盒还空几格。"
+      ],
+      "hint": "盒子数有了，空格怎么从盒子数算出来？"
+    }
+  },
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 15,
+    "starter": "starter/04_square.cpp",
+    "solution": "solutions/04_square.cpp",
+    "scope": "一个正整数 n",
+    "sample_input": "20\n",
+    "sample_output": "4\n4\n",
+    "description": "最大的正方形每边几块，剩下几块。",
+    "brief": {
+      "title": "铺最大的正方形",
+      "goal": [
+        "有 n 块正方形地砖，n 是正整数。要铺成一个尽量大的正方形：每边铺几块？剩下几块？输出两行。"
+      ]
+    }
+  }
+]

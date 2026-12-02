@@ -1,0 +1,29 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Record {
+    int id;
+    int score;
+};
+
+bool higher(Record a, Record b) {
+    return a.score > b.score;
+}
+
+int main() {
+    int n = 0;
+    cin >> n;
+    vector<Record> v;
+    for (int i = 0; i < n; i++) {
+        Record r;
+        cin >> r.id >> r.score;
+        v.push_back(r);
+    }
+    sort(v.begin(), v.end(), higher);
+    for (int i = 0; i < n; i++) {
+        cout << v[i].id << " " << v[i].score << endl;
+    }
+    return 0;
+}

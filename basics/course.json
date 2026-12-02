@@ -227,12 +227,18 @@
   {
     "title": "小数和数学函数",
     "stage": "附加课程",
-    "extra": 1
+    "extra": 1,
+    "id": "x1-decimals",
+    "tag": "EXTRA 01",
+    "structured": true
   },
   {
     "title": "卡片排名次",
     "stage": "附加课程",
-    "extra": 2
+    "extra": 2,
+    "id": "x2-cards",
+    "tag": "EXTRA 02",
+    "structured": true
   },
   {
     "id": "x3-pointer",
@@ -243,7 +249,7 @@
     "structured": true
   },
   {
-    "id": "x1-printf-scanf",
+    "id": "x4-printf-scanf",
     "tag": "EXTRA 04",
     "title": "printf 和 scanf",
     "stage": "附加课程",

@@ -1,0 +1,284 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="小数和数学函数" data-chapter="开始">
+  <p class="kicker r"># EXTRA 01</p>
+  <div class="cover-row"><b class="r" style="font-size:200px">开平方</b><div class="wire r d1"><i></i><span>cmath</span></div><b class="r d2" style="font-size:200px">取整数</b></div>
+  <p class="headline r d3">小数和数学函数</p>
+  <p class="say r d3">学完以后，除不尽要进一的题，一行就能算对。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide lay-columns" aria-label="其实要 3 辆车">
+  <h2 class="t r">第 2 课那 3 辆车，程序怎么算？</h2>
+  <div class="says">
+    <p class="say r d1">第 2 课：10 人坐车，每车 4 人。10 / 4 是 2，10 % 4 是 2，我们说“其实要 3 辆车”。这个 3，程序还没算出来。</p>
+    <p class="say r d2">这节课学几个现成的数学工具：开平方、往下取整、往上取整。它们都写在 &lt;cmath&gt; 里。</p>
+    <p class="say small muted r d3">生活里：订车、买蛋盒、铺地砖，常常不够也得多要一个。<br>学完你还能回答：ceil(10 / 4) 为什么还是 2？</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: into a double -->
+<section class="slide dark lay-predict" aria-label="预测：放进 double" data-steps="3" data-at="3" style="--predict-code:1000px">
+  <h2 class="t">猜一猜：放进 double，就有小数了吗？</h2>
+  <div class="editor " style="width:1000px"><div class="tab">half.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double a = 7 / 2;&#10;    double b = 7.0 / 2;&#10;    cout &lt;&lt; a &lt;&lt; endl;&#10;    cout &lt;&lt; b &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">    double a = 7 / 2;
+    double b = 7.0 / 2;
+    cout &lt;&lt; a &lt;&lt; endl;
+    cout &lt;&lt; b &lt;&lt; endl;</pre></div>
+  <div class="turns">
+    <p class="say only1">两行各输出什么？先写下来。</p>
+    <p class="say only2">第一行是 3：7 / 2 是两个整数相除，先算成了 3，再放进 double 也只是 3。</p>
+    <p class="say step s3"><b>先算右边，再放进盒子。</b>要有 7.0 这样的小数参加，除出来才有小数，和第 2 课一样。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>3
+3.5</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- sqrt -->
+<section class="slide lay-walk" aria-label="sqrt 开平方" data-chapter="sqrt" data-steps="3" data-at="3">
+  <h2 class="t">sqrt：开平方</h2>
+  <div class="editor"><div class="tab">sqrt.cpp</div>
+<pre class="code" data-file="solutions/01_sqrt.cpp" data-lines="6-8" style="counter-reset:ln 5" data-stdin="16&#10;" data-light="1-2:1 3:2-3"></pre></div>
+  <div class="turns">
+    <p class="say only1">开头加 #include &lt;cmath&gt;，就能用开平方的 sqrt。</p>
+    <p class="say only2">sqrt 和第 17 课的函数一样：交给它一个数，交回这个数的平方根。输入 16，交回 4。</p>
+    <p class="say step s3">交回的是小数：16 的平方根是 4.0，cout 显示成 4。输入 2，显示 1.41421。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box long"><i>x</i><b>16</b></div>
+    <div class="box long step s2"><i>sqrt(x)</i><b>4</b></div>
+    <div class="box long out step s3"><i>输入 2</i><b>1.41421</b></div>
+  </div>
+</section>
+
+<!-- quiz: into an int -->
+<section class="slide lay-ask" aria-label="小测：放进 int">
+  <h2 class="t r">小测：输入 20，放进 int，输出几？</h2>
+  <div class="editor r d2"><div class="tab">root.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;cmath&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int s = sqrt(n);&#10;    cout &lt;&lt; s &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 5">int n = 0;
+cin &gt;&gt; n;
+int s = sqrt(n);
+cout &lt;&lt; s &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="int 只放整数，小数部分去掉了。"><i>1</i>4.47</button>
+    <button type="button" data-fb="答对了！sqrt(20) 约 4.47，放进 int 去掉小数，是 4。"><i>2</i>4</button>
+    <button type="button" data-fb="放进 int 不是四舍五入，是直接去掉小数。"><i>3</i>5</button>
+    <button type="button" data-fb="交回的是平方根，不是 n 本身。"><i>4</i>20</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- floor and ceil -->
+<section class="slide lay-columns" aria-label="预测：floor 和 ceil" data-chapter="取整" data-steps="4" data-at="4">
+  <h2 class="t">猜一猜：floor 和 ceil 往哪边走？</h2>
+  <div class="ledger" style="--key:300px;--mid:520px">
+    <div style="padding:26px 0 28px;grid-template-columns:300px 520px 1fr"><code class="plain">2.3</code><b class="step s2">floor 是 2</b><span class="step s2">ceil 是 3</span></div>
+    <div style="padding:26px 0 28px;grid-template-columns:300px 520px 1fr"><code class="plain">-2.3</code><b class="step s3">floor 是 -3</b><span class="step s3">ceil 是 -2</span></div>
+    <div style="padding:26px 0 28px;grid-template-columns:300px 520px 1fr"><code class="plain">5.0</code><b class="step s4">floor 是 5</b><span class="step s4">ceil 是 5</span></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">floor 往下取整，ceil 往上取整。三行各是几？-2.3 最容易想反。</p>
+    <p class="say step s4">想象一条数轴：<b>floor 往小的那边走</b>到整数，<b>ceil 往大的那边走</b>到整数。-3 比 -2.3 小，-2 比它大。本来就是整数的，不动。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: rounding -->
+<section class="slide lay-columns" aria-label="小测：四舍五入">
+  <h2 class="t r">小测：x 依次是 2.5、2.49、7，各输出几？</h2>
+  <p class="r d1 out" style="font:700 56px var(--code)">cout &lt;&lt; floor(x + 0.5);</p>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！先加 0.5 再往下取整，就是四舍五入。"><i>1</i>3 2 7</button>
+    <button type="button" data-fb="2.5 + 0.5 是 3.0，floor 还是 3。"><i>2</i>2 2 7</button>
+    <button type="button" data-fb="2.49 + 0.5 是 2.99，往下是 2。"><i>3</i>3 3 7</button>
+    <button type="button" data-fb="7.5 往下是 7。"><i>4</i>3 2 8</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- example: cars -->
+<section class="slide lay-walk" aria-label="追踪：要几辆车" data-chapter="坐车" data-steps="3" data-at="3">
+  <h2 class="t">例题：要几辆车？</h2>
+  <div class="editor"><div class="tab">cars.cpp</div>
+<pre class="code" data-file="solutions/02_cars.cpp" data-lines="6-8" style="counter-reset:ln 5" data-stdin="10 4&#10;" data-light="2:1 3:2-3"></pre></div>
+  <div class="turns">
+    <p class="say only1">输入人数 n 和每车坐几人 k，都是整数，每车至少坐 1 人。输入 10 4。</p>
+    <p class="say only2">n * 1.0 让除法带上小数：10 * 1.0 / 4 是 2.5。和第 9 课算平均分一样，乘 1.0 要写在除之前。</p>
+    <p class="say step s3">ceil 往上取整：2.5 变成 3，要 3 辆车。12 4 刚好坐满，还是 3，不会多要。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box"><i>n、k</i><b>10 4</b></div>
+    <div class="box step s2"><i>n * 1.0 / k</i><b>2.5</b></div>
+    <div class="box out step s3"><i>屏幕上</i><b>3</b></div>
+  </div>
+</section>
+
+<!-- predict: without * 1.0 -->
+<section class="slide dark lay-predict" aria-label="预测：少了乘 1.0" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：少了 * 1.0，还是 3 吗？</h2>
+  <div class="editor"><div class="tab">cars.cpp</div>
+<pre class="code was" data-file="solutions/02_cars.cpp" data-lines="6-8" style="counter-reset:ln 5"></pre>
+<pre class="code" data-change="2" data-file="solutions/demo_cars_bug.cpp" data-lines="6-8" style="counter-reset:ln 5" data-light="3:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">先看例题：输入 10 4，输出 3。下一步去掉 * 1.0。</p>
+    <p class="say only2">输入 10 4，屏幕上是几？</p>
+    <p class="say step s3">n / k 先算成整数 2，小数已经没了，ceil 再往上也是 2。<br>只有除不尽时才看得出：12 4 两种写法都是 3。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only2">?</p>
+    <div class="slip tilt step s3 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>2</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- egg boxes -->
+<section class="slide lay-try" aria-label="装蛋盒" data-chapter="动手">
+  <div class="band r"><b>动手<br>改一改</b><span>从 cars 开始。盒子数有了，空格怎么从盒子数算出来？</span></div>
+  <div class="turn">
+    <h2 class="r d1">装蛋盒</h2>
+    <p class="say r d1">输入鸡蛋数 n 和每盒能装 k 个，都是整数，每盒至少装 1 个。第一行输出要几个盒子，第二行输出最后一盒还空几格。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"><div><small>输入 25 6</small><pre>5
+5</pre></div><div><small>输入 24 6</small><pre>4
+0</pre></div><div><small>输入 6 6</small><pre>1
+0</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/03_boxes.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- quiz: ceil gives a decimal -->
+<section class="slide lay-ask" aria-label="小测：交回的是小数">
+  <h2 class="t r">小测：c 再除以 2，输出几？</h2>
+  <div class="editor r d2"><div class="tab">ceil.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;cmath&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double c = ceil(7.0 / 2);&#10;    cout &lt;&lt; c / 2 &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 5">double c = ceil(7.0 / 2);
+cout &lt;&lt; c / 2 &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！ceil 交回 4.0，是小数，4.0 / 2 是 2。"><i>1</i>2</button>
+    <button type="button" data-fb="c 是小数 4.0，c / 2 不是整数相除。"><i>2</i>1</button>
+    <button type="button" data-fb="先 ceil，再除以 2。"><i>3</i>1.75</button>
+    <button type="button" data-fb="7.0 / 2 是 3.5，ceil 往上是 4。"><i>4</i>2.5</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- review lesson 31 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 31 课">
+  <h2 class="t r">回顾第 31 课：total 是几？</h2>
+  <div class="editor r d2" style="--fs:31px"><div class="tab">t.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    ofstream a(&quot;t.txt&quot;);&#10;    a &lt;&lt; 5 &lt;&lt; endl;&#10;    a.close();&#10;    ofstream b(&quot;t.txt&quot;, ios::app);&#10;    b &lt;&lt; 7 &lt;&lt; endl;&#10;    b.close();&#10;    ifstream in(&quot;t.txt&quot;);&#10;    int x = 0, total = 0;&#10;    while (in &gt;&gt; x) {&#10;        total += x;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 5">ofstream a("t.txt");
+a &lt;&lt; 5 &lt;&lt; endl;
+a.close();
+ofstream b("t.txt", ios::app);
+b &lt;&lt; 7 &lt;&lt; endl;
+b.close();
+ifstream in("t.txt");
+int x = 0, total = 0;
+while (in &gt;&gt; x) {
+    total += x;
+}
+cout &lt;&lt; total &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！加了 ios::app，7 接在 5 后面，两个数都读到了。"><i>1</i>12</button>
+    <button type="button" data-fb="那是不写 ios::app：一打开就清空。"><i>2</i>7</button>
+    <button type="button" data-fb="while 会一直读到完，7 也读到了。"><i>3</i>5</button>
+    <button type="button" data-fb="读进来的是两个数，加起来。"><i>4</i>57</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+  <h2 class="t r">易错点</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:640px;--mid:640px">
+    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:40px">avg = (a + b) / 2;</code><b style="font-size:40px">avg = (a + b) / 2.0;</b><span>avg 是 double，右边先算成整数，也补不回来</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:40px">ceil(2.1) 当成四舍五入</code><b style="font-size:40px">floor(x + 0.5)</b><span>ceil(2.1) 是 3，只管往上走</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:40px">没有 #include &lt;cmath&gt;</code><b style="font-size:40px">#include &lt;cmath&gt;</b><span>sqrt、floor、ceil 都在 cmath 里</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：多了一页">
+  <h2 class="t r">找错：32 道题怎么要 5 页？</h2>
+  <div class="editor r d1"><div class="tab">pages.cpp（只阅读）</div>
+<pre class="code pick" data-bug="3" data-yes="找到了！往下取整再加 1，除不尽时对，刚好整除就多了一页。用 ceil 往上取整，刚好整除就不动。" data-no="这一行没有问题。想一想：32 除以 8 刚好是 4，还要加 1 吗？"><span class="ln"><span class="k">int</span> n = <span class="m">0</span>, k = <span class="m">0</span>;</span><span class="ln">cin &gt;&gt; n &gt;&gt; k;</span><span class="ln"><span class="k">int</span> pages = floor(n * <span class="m">1.0</span> / k) + <span class="m">1</span>;</span><span class="ln">cout &lt;&lt; pages &lt;&lt; endl;</span></pre></div>
+  <p class="say r d2">每页印 k 道题，一共 n 道，要几页纸？输入 30 8 是 4，对的；输入 32 8 应该是 4 页，屏幕上却是 5。<br>点有问题的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="铺最大的正方形" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">铺最大的<br>正方形</h2>
+  <p class="say r d2">有 n 块正方形地砖，n 是正整数。要铺成一个尽量大的正方形：每边铺几块？剩下几块？输出两行。</p>
+  <div class="slip tilt2 r d3 short" style="width:640px"><small>输入 20</small><pre>4
+4</pre><small>输入 16</small><pre>4
+0</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/04_square.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>一边铺 4 块，一共用了几块？一边铺 5 块呢？</span></p>
+    <p class="step s2"><i>提示 2</i><span>一边最多铺几块，和 n 的平方根有什么关系？</span></p>
+    <p class="step s3"><i>提示 3</i><span>放进 int，小数直接去掉，正好是“最多几块”。剩下的用 n 减一减。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer C lines 7-10 | 一边最多 sqrt(n) 块，放进 int 去掉小数；剩下的是 n - side * side。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>为什么 ceil(10 / 4) 还是 2？<em class="step s2" style="display:block">10 / 4 先算成整数 2，ceil 拿到的已经是 2。</em></span></p>
+    <p><i>Q2</i><span>floor 和 ceil 遇到 -2.3，有什么不同？<em class="step s3" style="display:block">floor 往小的走，是 -3；ceil 往大的走，是 -2。</em></span></p>
+    <p><i>Q3</i><span>n 个人分组，每组最多 k 人，至少要几组，怎么写？<em class="step s4" style="display:block">ceil(n * 1.0 / k)。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <p class="r d1" style="font:700 56px var(--code)">#include &lt;cmath&gt;</p>
+  <div class="sheet3">
+    <div class="r d1"><code>sqrt(x)</code><span>平方根，交回小数</span></div>
+    <div class="r d1"><code>floor(x)</code><span>往小的那边取整</span></div>
+    <div class="r d2"><code>ceil(x)</code><span>往大的那边取整</span></div>
+    <div class="r d2"><code>ceil(n * 1.0 / k)</code><span>除不尽要进一</span></div>
+    <div class="r d3"><code>floor(x + 0.5)</code><span>四舍五入</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>负数开平方</code><span>sqrt(-4.0) 显示 nan：不是一个数</span></div>
+    <div class="r d2"><code>pow、abs</code><span>cmath 里还有乘方、绝对值这些</span></div>
+    <div class="r d3"><code>保留几位</code><span>附加课程 4：printf 想留几位小数就留几位</span></div>
+  </div>
+  <p class="say r d3">今天学会开平方和取整，除不尽要进一的题，一行就能算对。</p>
+  <div class="foot"></div>
+</section>

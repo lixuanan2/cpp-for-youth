@@ -1,0 +1,71 @@
+[
+  {
+    "page": 3,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    return a.score > b.score;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<Record> v;\n    for (int i = 0; i < n; i++) {\n        Record r;\n        cin >> r.id >> r.score;\n        v.push_back(r);\n    }\n    sort(v.begin(), v.end(), higher);\n    for (int i = 0; i < n; i++) {\n        cout << v[i].id << \" \" << v[i].score << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "3\n101 85\n102 92\n103 70\n",
+    "stdout": "102 92\n101 85\n103 70\n"
+  },
+  {
+    "page": 4,
+    "code": "#include <iostream>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    return a.score > b.score;\n}\n\nint main() {\n    Record a = {101, 85};\n    Record b = {102, 92};\n    cout << higher(a, b) << \" \";\n    cout << higher(b, a) << endl;\n    return 0;\n}\n",
+    "stdout": "0 1\n"
+  },
+  {
+    "page": 6,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    return a.score < b.score;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<Record> v;\n    for (int i = 0; i < n; i++) {\n        Record r;\n        cin >> r.id >> r.score;\n        v.push_back(r);\n    }\n    sort(v.begin(), v.end(), higher);\n    for (int i = 0; i < n; i++) {\n        cout << v[i].id << \" \" << v[i].score << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "3\n101 85\n102 92\n103 70\n",
+    "stdout": "103 70\n101 85\n102 92\n"
+  },
+  {
+    "page": 7,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    if (a.score != b.score) {\n        return a.score > b.score;\n    }\n    return a.id < b.id;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<Record> v;\n    for (int i = 0; i < n; i++) {\n        Record r;\n        cin >> r.id >> r.score;\n        v.push_back(r);\n    }\n    sort(v.begin(), v.end(), higher);\n    for (int i = 0; i < n; i++) {\n        cout << v[i].id << \" \" << v[i].score << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "4\n101 85\n102 92\n103 85\n104 70\n",
+    "stdout": "102 92\n101 85\n103 85\n104 70\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    if (a.score != b.score) {\n        return a.score > b.score;\n    }\n    return a.id > b.id;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<Record> v;\n    for (int i = 0; i < n; i++) {\n        Record r;\n        cin >> r.id >> r.score;\n        v.push_back(r);\n    }\n    sort(v.begin(), v.end(), higher);\n    for (int i = 0; i < n; i++) {\n        cout << v[i].id << \" \" << v[i].score << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "4\n101 85\n102 92\n103 85\n104 70\n",
+    "stdout": "102 92\n103 85\n101 85\n104 70\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    if (a.score != b.score) {\n        return a.score > b.score;\n    }\n    return a.id > b.id;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<Record> v;\n    for (int i = 0; i < n; i++) {\n        Record r;\n        cin >> r.id >> r.score;\n        v.push_back(r);\n    }\n    sort(v.begin(), v.end(), higher);\n    for (int i = 0; i < n; i++) {\n        cout << v[i].id << \" \" << v[i].score << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "3\n101 85\n102 92\n103 70\n",
+    "stdout": "102 92\n101 85\n103 70\n"
+  },
+  {
+    "page": 10,
+    "ide": true,
+    "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"t.txt\");\n    out << \"Tom Lee\" << endl;\n    out.close();\n    ifstream in(\"t.txt\");\n    string s;\n    in >> s;\n    cout << s << endl;\n    return 0;\n}\n",
+    "stdout": "Tom\n"
+  },
+  {
+    "page": 11,
+    "ide": true,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    if (a.score != b.score) {\n        return a.score > b.score;\n    }\n    return a.id < b.id;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<Record> v;\n    for (int i = 0; i < n; i++) {\n        Record r;\n        cin >> r.id >> r.score;\n        v.push_back(r);\n    }\n    sort(v.begin(), v.end(), higher());\n    for (int i = 0; i < n; i++) {\n        cout << v[i].id << \" \" << v[i].score << endl;\n    }\n    return 0;\n}\n",
+    "error": {
+      "gcc": "too few arguments to function",
+      "clang": "no matching function for call to"
+    }
+  },
+  {
+    "page": 12,
+    "ide": true,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Record {\n    int id;\n    int score;\n};\n\nbool higher(Record a, Record b) {\n    if (a.score != b.score) {\n        return a.score > b.score;\n    }\n    return a.id < b.id;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<Record> v;\n    for (int i = 0; i < n; i++) {\n        Record r;\n        cin >> r.id >> r.score;\n        v.push_back(r);\n    }\n    sort(v.begin(), v.end(), higher);\n    int rank = 1;\n    for (int i = 0; i < n; i++) {\n        if (i > 0 && v[i].score < v[i - 1].score) {\n            rank++;\n        }\n        cout << rank << \" \" << v[i].id << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "4\n101 85\n102 92\n103 85\n104 70\n",
+    "stdout": "1 102\n2 101\n2 103\n3 104\n"
+  },
+  {
+    "page": 13,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nbool smaller_digit(int a, int b) {\n    if (a % 10 != b % 10) {\n        return a % 10 < b % 10;\n    }\n    return a < b;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<int> v;\n    for (int i = 0; i < n; i++) {\n        int x = 0;\n        cin >> x;\n        v.push_back(x);\n    }\n    sort(v.begin(), v.end(), smaller_digit);\n    for (int i = 0; i < n; i++) {\n        cout << v[i] << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+    "stdin": "5\n23 41 15 31 9\n",
+    "stdout": "31 41 23 15 9 \n"
+  },
+  {
+    "page": 13,
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nbool smaller_digit(int a, int b) {\n    if (a % 10 != b % 10) {\n        return a % 10 < b % 10;\n    }\n    return a < b;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    vector<int> v;\n    for (int i = 0; i < n; i++) {\n        int x = 0;\n        cin >> x;\n        v.push_back(x);\n    }\n    sort(v.begin(), v.end(), smaller_digit);\n    for (int i = 0; i < n; i++) {\n        cout << v[i] << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+    "stdin": "4\n25 5 14 15\n",
+    "stdout": "14 5 15 25 \n"
+  }
+]

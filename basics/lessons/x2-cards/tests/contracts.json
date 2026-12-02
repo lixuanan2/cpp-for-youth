@@ -1,0 +1,57 @@
+[
+  {
+    "source": "solutions/01_sort_cards.cpp",
+    "input": "tests/01_sort_cards-01.in",
+    "expected": "tests/01_sort_cards-01.out"
+  },
+  {
+    "source": "solutions/01_sort_cards.cpp",
+    "input": "tests/01_sort_cards-02.in",
+    "expected": "tests/01_sort_cards-02.out"
+  },
+  {
+    "source": "solutions/02_ties.cpp",
+    "input": "tests/02_ties-01.in",
+    "expected": "tests/02_ties-01.out"
+  },
+  {
+    "source": "solutions/02_ties.cpp",
+    "input": "tests/02_ties-02.in",
+    "expected": "tests/02_ties-02.out"
+  },
+  {
+    "source": "solutions/03_ranks.cpp",
+    "input": "tests/03_ranks-01.in",
+    "expected": "tests/03_ranks-01.out"
+  },
+  {
+    "source": "solutions/03_ranks.cpp",
+    "input": "tests/03_ranks-02.in",
+    "expected": "tests/03_ranks-02.out"
+  },
+  {
+    "source": "solutions/03_ranks.cpp",
+    "input": "tests/03_ranks-03.in",
+    "expected": "tests/03_ranks-03.out"
+  },
+  {
+    "source": "solutions/03_ranks.cpp",
+    "input": "tests/03_ranks-04.in",
+    "expected": "tests/03_ranks-04.out"
+  },
+  {
+    "source": "solutions/04_last_digit.cpp",
+    "input": "tests/04_last_digit-01.in",
+    "expected": "tests/04_last_digit-01.out"
+  },
+  {
+    "source": "solutions/04_last_digit.cpp",
+    "input": "tests/04_last_digit-02.in",
+    "expected": "tests/04_last_digit-02.out"
+  },
+  {
+    "source": "solutions/04_last_digit.cpp",
+    "input": "tests/04_last_digit-03.in",
+    "expected": "tests/04_last_digit-03.out"
+  }
+]
