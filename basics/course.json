@@ -175,9 +175,9 @@
     "structured": true
   },
   {
-    "id": "26-pointer",
+    "id": "26-break",
     "tag": "LESSON 26",
-    "title": "指针入门",
+    "title": "break 和 continue",
     "stage": "进阶语法",
     "structured": true
   },
@@ -217,11 +217,42 @@
     "structured": true
   },
   {
+    "title": "类（上）",
+    "stage": "更大的程序"
+  },
+  {
+    "title": "类（下）",
+    "stage": "更大的程序"
+  },
+  {
+    "title": "小数和数学函数",
+    "stage": "附加课程",
+    "extra": 1
+  },
+  {
+    "title": "卡片排名次",
+    "stage": "附加课程",
+    "extra": 2
+  },
+  {
+    "id": "x3-pointer",
+    "tag": "EXTRA 03",
+    "title": "指针入门",
+    "stage": "附加课程",
+    "extra": 3,
+    "structured": true
+  },
+  {
     "id": "x1-printf-scanf",
-    "tag": "EXTRA 01",
+    "tag": "EXTRA 04",
     "title": "printf 和 scanf",
     "stage": "附加课程",
-    "extra": 1,
+    "extra": 4,
     "structured": true
+  },
+  {
+    "title": "声明、定义和多个文件",
+    "stage": "附加课程",
+    "extra": 5
   }
 ]

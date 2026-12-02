@@ -1,6 +1,6 @@
 <!-- cover -->
 <section class="slide lay-cover" aria-label="printf 和 scanf" data-chapter="开始">
-  <p class="kicker r"># EXTRA 01</p>
+  <p class="kicker r"># EXTRA 04</p>
   <div class="cover-row"><b class="r" style="font-size:150px">printf</b><div class="wire r d1"><i></i><span>%.2f</span></div><b class="r d2" style="font-size:150px">scanf</b></div>
   <p class="headline r d3">printf 和 scanf</p>
   <p class="say r d3">学完以后，小数想保留几位就保留几位，还会用另一种写法读入和输出。</p>
@@ -70,7 +70,7 @@
   <div class="editor"><div class="tab">price.cpp</div>
 <pre class="code" data-file="solutions/03_price.cpp" data-lines="5-7" style="counter-reset:ln 4" data-light="1-2:1 3:2"></pre></div>
   <div class="turns">
-    <p class="say only1">double 是放小数的盒子，第 2 课预告过。<br>%f 是放小数的空位，不写几位就是 6 位。</p>
+    <p class="say only1">double 是放小数的盒子，第 2 课讲过。<br>%f 是放小数的空位，不写几位就是 6 位。</p>
     <p class="say only2">%.2f：点后面的 2 表示保留两位。<br>写 %.1f 就是一位，%.3f 就是三位。</p>
   </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
@@ -129,7 +129,7 @@
   <div class="editor"><div class="tab">scanf.cpp</div>
 <pre class="code" data-file="solutions/06_scanf.cpp" data-lines="5-7" style="counter-reset:ln 4" data-light="2:1 3:2" data-stdin="3 4&#10;"></pre></div>
   <div class="turns">
-    <p class="say only1">输入 3 4。两个 %d：读两个整数，放进 a 和 b。<br>&amp;a 是第 26 课的取地址：scanf 要把数放进盒子，得知道盒子在哪。</p>
+    <p class="say only1">输入 3 4。两个 %d：读两个整数，放进 a 和 b。<br>&amp;a 是附加课程 3 的取地址：scanf 要把数放进盒子，得知道盒子在哪。</p>
     <p class="say only2">printf 只是把值拿出来用，不用写 &amp;。</p>
   </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
@@ -201,14 +201,19 @@
   <a class="ide r d3" data-code-file="starter/08_change.cpp">▶ 在 IDE 开始改</a>
 </section>
 
-<section class="slide lay-columns" aria-label="小测：回顾第 30 课">
-  <h2 class="t r">回顾第 30 课：找 14，依次看了哪几个数？</h2>
-  <p class="r d1 out" style="font:700 44px/1.5 var(--code)">a：2 4 6 8 10 12 14</p>
+<section class="slide lay-ask" aria-label="小测：回顾附加课程 3">
+  <h2 class="t r">回顾附加课程 3：a 是几？</h2>
+  <div class="editor r d2"><div class="tab">point.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5;&#10;    int *p = &amp;a;&#10;    *p = b;&#10;    b = 9;&#10;    cout &lt;&lt; a &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int a = 3, b = 5;
+int *p = &amp;a;
+*p = b;
+b = 9;
+cout &lt;&lt; a &lt;&lt; endl;</pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！先看中间的 8，往右；下标 4 到 6 的中间是 12，再往右；只剩 14。"><i>1</i>8 12 14</button>
-    <button type="button" data-fb="二分不是一个个往后看。看完 8，下一次看的是右半边的中间 12。"><i>2</i>8 10 12 14</button>
-    <button type="button" data-fb="二分先看中间，不会一下子跳到最后。"><i>3</i>14</button>
-    <button type="button" data-fb="12 比 14 小，还要往右找，最后看到 14 才找到。"><i>4</i>8 12</button>
+    <button type="button" data-fb="答对了！放进 a 的是那时的 5，b 后来变 9，a 不变。"><i>1</i>5</button>
+    <button type="button" data-fb="*p = b 抄的是那一刻的 5，b 后来变了，a 不变。"><i>2</i>9</button>
+    <button type="button" data-fb="*p 就是 a，*p = b 改的就是 a。"><i>3</i>3</button>
+    <button type="button" data-fb="输出的是 a，不是 p，也不是 &amp;a。"><i>4</i>a 的地址</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>

@@ -91,7 +91,7 @@ CI 在 Ubuntu 和 Windows 上用 g++ 跑 `check.py` 和 `verify.py`；网页前�
 
 ## 以后的升级
 
-- 基础课 30 节讲了结构体（`19-struct`），还没有讲 class。等有了讲 class 的课，同一个项目再用 class 重做一轮，作为升级，就像老师大学里项目的第二部分那样。
+- 基础课讲了结构体（`19-struct`），还没有讲 class（主线第 32、33 课还在规划中）。等有了讲 class 的课，同一个项目再用 class 重做一轮，作为升级，就像老师大学里项目的第二部分那样。
 - 那一轮才加 getter、setter 和 toString 这类功能测试。toString 在 C++ 里可以是 `toString()` 成员函数，也可以是 `operator<<`，用哪种由开发文档定。
 
 ## 规划资料

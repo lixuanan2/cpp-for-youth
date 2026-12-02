@@ -1,0 +1,90 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 3,
+    "starter": "starter/02_break_first.cpp",
+    "solution": "solutions/02_break_first.cpp",
+    "scope": "第一行 n（1 到 100，数组开 100 格），第二行 n 个整数，第三行 x",
+    "sample_input": "4\n4 7 4 2\n4\n",
+    "sample_output": "0\n1\n",
+    "description": "找到第一个 x 就 break，输出位置和看了几个。"
+  },
+  {
+    "id": "B",
+    "role": "基础例题",
+    "page": 7,
+    "starter": "starter/05_while_true.cpp",
+    "solution": "solutions/05_while_true.cpp",
+    "scope": "一串整数，以 0 结束",
+    "sample_input": "5 8 3 0\n",
+    "sample_output": "16\n",
+    "description": "while (true) 一直读，读到 0 break，输出和。"
+  },
+  {
+    "id": "B2",
+    "role": "学生小改写",
+    "page": 9,
+    "starter": "starter/06_enough.cpp",
+    "solution": "solutions/06_enough.cpp",
+    "scope": "一串正整数，加起来能到 100",
+    "sample_input": "30 50 40 10\n",
+    "sample_output": "3\n",
+    "description": "加到 100 步就停，输出输入了几次。",
+    "brief": {
+      "title": "走够 100 步",
+      "goal": [
+        "一直输入走的步数，都是正整数。加起来到 100 步就停，输出一共输入了几次。"
+      ],
+      "hint": "先加，再问够没够。"
+    }
+  },
+  {
+    "id": "C",
+    "role": "基础例题",
+    "page": 11,
+    "starter": "starter/09_shopping.cpp",
+    "solution": "solutions/09_shopping.cpp",
+    "scope": "一串整数，以 0 结束，负数是输错的",
+    "sample_input": "5 -8 3 0\n",
+    "sample_output": "8\n",
+    "description": "读到 0 停，负数跳过，输出总价。"
+  },
+  {
+    "id": "C2",
+    "role": "学生小改写",
+    "page": 13,
+    "starter": "starter/10_skipped.cpp",
+    "solution": "solutions/10_skipped.cpp",
+    "scope": "同上",
+    "sample_input": "5 -8 3 -1 0\n",
+    "sample_output": "8\n2\n",
+    "description": "再输出跳过了几个负数。",
+    "brief": {
+      "title": "跳过了几个",
+      "goal": [
+        "一直输入价格，0 是读完了，负数是输错的，跳过。",
+        "第一行照样输出总价，第二行输出跳过了几个负数。"
+      ],
+      "hint": "数一下写在 continue 前面还是后面？"
+    }
+  },
+  {
+    "id": "D",
+    "role": "独立迁移",
+    "page": 18,
+    "starter": "starter/16_door.cpp",
+    "solution": "solutions/16_door.cpp",
+    "scope": "都是整数，试的密码最多读 3 个",
+    "sample_input": "7\n3\n7\n",
+    "sample_output": "Open\n",
+    "description": "最多试 3 次，猜中就停。",
+    "brief": {
+      "title": "密码锁",
+      "goal": [
+        "先输入正确的密码 p，再一个一个输入试的密码，都是整数，最多 3 次。",
+        "猜中就马上停，输出 Open；3 次都不对，输出 Locked。"
+      ]
+    }
+  }
+]

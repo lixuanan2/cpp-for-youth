@@ -1,0 +1,381 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="break 和 continue" data-chapter="开始">
+  <p class="kicker r"># LESSON 26</p>
+  <div class="cover-row"><b class="r" style="font-size:200px">找到了</b><div class="wire r d1"><i></i><span>break</span></div><b class="r d2" style="font-size:200px">就停</b></div>
+  <p class="headline r d3">break 和 continue</p>
+  <p class="say r d3">学完以后，循环可以提前停下，也可以跳过不要的那一轮。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide lay-columns" aria-label="找到了还要往后看吗">
+  <h2 class="t r">找到了，后面的还要看吗？</h2>
+  <div class="says">
+    <p class="say r d1">第 13 课在 4 7 4 2 里找第一个 4。第一个就是，可循环还是把 4 个都看完了。</p>
+    <p class="say r d2">4 个不要紧，4 万个呢？找到了就该停下。</p>
+    <p class="say r d3">这节课学两个词：<b>break</b> 让循环马上停，<b>continue</b> 跳过这一轮。</p>
+    <p class="say small muted r d3">生活里：在书架上找一本书，找到就不往后看了。<br>学完你还能回答：两层循环里写 break，停的是哪一层？</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- break, as a code change -->
+<section class="slide dark lay-predict" aria-label="预测：找到就停" data-chapter="break" data-steps="4" data-at="4">
+  <h2 class="t">猜一猜：找第一个 4，看了几个？</h2>
+  <div class="editor"><div class="tab">first.cpp</div>
+<pre class="code was" data-file="solutions/01_old_first.cpp" data-lines="13-20" style="counter-reset:ln 12"></pre>
+<pre class="code" data-change="3" data-file="solutions/02_break_first.cpp" data-lines="13-21" style="counter-reset:ln 12" data-light="7:4"></pre></div>
+  <div class="turns">
+    <p class="say only1">第 13 课的写法，looked 数一数看了几个。<br>4 7 4 2 里找 4，输出的两个数是？</p>
+    <p class="say only2">pos 是 0，可 4 个都看了：后面的 4 不会改 pos，循环还是走到底。</p>
+    <p class="say only3">改一改：找到了就写 <b>break</b>，&amp;&amp; pos == -1 也不用写了。</p>
+    <p class="say step s4">break 一运行，循环马上结束，去做循环后面的事。<br>第一个就是 4，只看了 1 个；旧写法要看完 4 个。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt only2 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>0
+4</pre></div>
+    <div class="slip tilt step s3 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>0
+1</pre></div>
+  </div>
+  <a class="ide step s4">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- trace: find 7 -->
+<section class="slide lay-walk wide" aria-label="追踪：找 7" data-steps="4" data-at="4">
+  <h2 class="t">一步步看：找 7</h2>
+  <div class="editor"><div class="tab">first.cpp</div>
+<pre class="code" data-file="solutions/02_break_first.cpp" data-lines="15-21" style="counter-reset:ln 14" data-stdin="4&#10;4 7 4 2&#10;7&#10;" data-light="3:1 3:2 4:3 5:4"></pre></div>
+  <div class="turns">
+    <p class="say only1">i 是 0：a[0] 是 4，不等于 7，接着找。</p>
+    <p class="say only2">i 是 1：a[1] 是 7，找到了。</p>
+    <p class="say only3">pos 记下 1。</p>
+    <p class="say step s4">break：循环结束，a[2]、a[3] 不再看。</p>
+  </div>
+  <a class="ide step s4">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box"><i>i</i><b class="turns"><span class="only1">0</span><span class="step s2">1</span></b></div>
+    <div class="box step s3"><i>pos</i><b>1</b></div>
+    <div class="box out step s4"><i>看了几个</i><b>2</b></div>
+  </div>
+</section>
+
+<!-- before or after break -->
+<section class="slide lay-columns" aria-label="预测：break 在前还是在后" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：cout 在 break 前面，还是后面？</h2>
+  <div class="vs">
+    <div><h3>先输出，再 break</h3><pre style="font-size:30px">for (int i = 1; i &lt;= 5; i++) {
+    cout &lt;&lt; i &lt;&lt; " ";
+    if (i == 3) {
+        break;
+    }
+}
+cout &lt;&lt; "End" &lt;&lt; endl;</pre><p class="res step s2 text-num">1 2 3 End</p></div>
+    <div><h3>先 break，再输出</h3><pre style="font-size:30px">for (int i = 1; i &lt;= 5; i++) {
+    if (i == 3) {
+        break;
+    }
+    cout &lt;&lt; i &lt;&lt; " ";
+}
+cout &lt;&lt; "End" &lt;&lt; endl;</pre><p class="res step s2 text-num">1 2 End</p></div>
+  </div>
+  <div class="turns">
+    <p class="say small only1">只差两行的顺序。两边各输出什么？先自己想一想。</p>
+    <p class="say small step s2">i 是 3 时：先输出的，3 已经在屏幕上了；先 break 的，这一轮后面的行就轮不到了。End 在循环外面，两边都有。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: not found -->
+<section class="slide lay-ask" aria-label="小测：找不到">
+  <h2 class="t r">小测：4 7 4 2 里找 9，输出什么？</h2>
+  <div class="editor r d2"><div class="tab">找 9</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    int a[100] = {};&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cin &gt;&gt; a[i];&#10;    }&#10;    int x = 0;&#10;    cin &gt;&gt; x;&#10;    int pos = -1;&#10;    int looked = 0;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        looked++;&#10;        if (a[i] == x) {&#10;            pos = i;&#10;            break;&#10;        }&#10;    }&#10;    cout &lt;&lt; pos &lt;&lt; endl;&#10;    cout &lt;&lt; looked &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 12">int pos = -1;
+int looked = 0;
+for (int i = 0; i &lt; n; i++) {
+    looked++;
+    if (a[i] == x) {
+        pos = i;
+        break;
+    }
+}
+cout &lt;&lt; pos &lt;&lt; endl;
+cout &lt;&lt; looked &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="没找到就不会 break，循环走到底。"><i>1</i>-1 和 1</button>
+    <button type="button" data-fb="答对了！一次也没运行 break，4 个都看完了，pos 还是 -1。"><i>2</i>-1 和 4</button>
+    <button type="button" data-fb="pos 先放的是 -1，没找到就不变。"><i>3</i>0 和 4</button>
+    <button type="button" data-fb="pos 记的是下标，不是要找的数。"><i>4</i>9 和 4</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- while (true) -->
+<section class="slide dark lay-predict" aria-label="预测：一直读，读到 0 停" data-chapter="一直读" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：条件一直成立，怎么停？</h2>
+  <div class="editor"><div class="tab">sum.cpp</div>
+<pre class="code" data-file="solutions/05_while_true.cpp" data-lines="6-13" style="counter-reset:ln 5" data-stdin="5 8 3 0&#10;" data-light="5:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">while (true) 的条件永远成立。输入 5 8 3 0，它会停吗？屏幕上是几？</p>
+    <p class="say only2">读到 0 时 break，循环停下，输出 5 + 8 + 3 = 16。</p>
+    <p class="say step s3">不知道读几次，就一直读，读到某个数 break。<br>第 23 课 cin &gt;&gt; x 要写两处，这样只写一处。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>16</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: two zeros -->
+<section class="slide lay-ask" aria-label="小测：两个 0">
+  <h2 class="t r">小测：输入 5 0 9 0，输出几？</h2>
+  <div class="editor r d2"><div class="tab">sum.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int total = 0;&#10;    while (true) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x == 0) {&#10;            break;&#10;        }&#10;        total += x;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int total = 0;
+while (true) {
+    int x = 0;
+    cin &gt;&gt; x;
+    if (x == 0) {
+        break;
+    }
+    total += x;
+}
+cout &lt;&lt; total &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="读到第一个 0 就停了，9 没读到。"><i>1</i>14</button>
+    <button type="button" data-fb="答对了！读到第一个 0 就 break，后面的没读。"><i>2</i>5</button>
+    <button type="button" data-fb="5 在 0 前面，已经加进去了。"><i>3</i>0</button>
+    <button type="button" data-fb="x 是 0 时会运行 break。"><i>4</i>停不下来</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- enough steps -->
+<section class="slide lay-try" aria-label="走够 100 步" data-chapter="动手">
+  <div class="band r"><b>动手<br>改一改</b><span>从 sum 开始。先加，再问够没够。</span></div>
+  <div class="turn">
+    <h2 class="r d1">走够 100 步</h2>
+    <p class="say r d1">一直输入走的步数，都是正整数。加起来到 100 步就停，输出一共输入了几次。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 30 50 40 10</small><pre>3</pre></div><div><small>输入 100</small><pre>1</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/06_enough.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- continue -->
+<section class="slide dark lay-predict" aria-label="预测：跳过这一轮" data-chapter="continue" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：continue 跳过了谁？</h2>
+  <div class="editor"><div class="tab">skip.cpp</div>
+<pre class="code" data-file="solutions/07_continue.cpp" data-lines="5-11" style="counter-reset:ln 4" data-light="3:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">i 从 1 走到 6，是 3 的倍数就 continue。屏幕上有哪几个数？</p>
+    <p class="say only2">i 是 3 和 6 时 continue，下面的 cout 这一轮不做。</p>
+    <p class="say step s3"><b>continue</b> 只跳过这一轮，回到 for 做 i++，接着下一轮。<br>break 是整个循环都停了。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>1 2 4 5</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- example: shopping list -->
+<section class="slide lay-walk wide" aria-label="追踪：购物清单" data-chapter="购物清单" data-steps="5" data-at="5">
+  <h2 class="t">例题：购物清单</h2>
+  <div class="editor"><div class="tab">shopping.cpp</div>
+<pre class="code" data-file="solutions/09_shopping.cpp" data-lines="6-16" style="counter-reset:ln 5" data-stdin="5 -8 3 0&#10;" data-light="10:1 8:2 10:3 5:4"></pre></div>
+  <a class="ide step s5">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="turns">
+      <p class="say small only1">输入 5 -8 3 0。一直读价格，0 是读完了；负数是输错的，不算。读到 5，加进去。</p>
+      <p class="say small only2">读到 -8：continue，这一轮不加，回去读下一个。</p>
+      <p class="say small only3">读到 3，加进去，total 是 8。</p>
+      <p class="say small only4">读到 0：break，循环停了。</p>
+      <p class="say small step s5">循环后面输出总价 8。0 停用 break，跳过负数用 continue。</p>
+    </div>
+    <div class="box longer"><i>x</i><b class="turns"><span class="only1">5</span><span class="only2">-8</span><span class="only3">3</span><span class="step s4">0</span></b></div>
+    <div class="box longer"><i>total</i><b class="turns"><span class="only1 only2">5</span><span class="step s3">8</span></b></div>
+    <div class="box longer out step s5"><i>屏幕上</i><b>8</b></div>
+  </div>
+</section>
+
+<!-- quiz: swapped -->
+<section class="slide lay-ask" aria-label="小测：两句换一换">
+  <h2 class="t r">小测：两句换一换，输入 5 -8 3 0 呢？</h2>
+  <div class="editor r d2"><div class="tab">shopping.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int total = 0;&#10;    while (true) {&#10;        int x = 0;&#10;        cin &gt;&gt; x;&#10;        if (x &lt; 0) {&#10;            break;&#10;        }&#10;        if (x == 0) {&#10;            continue;&#10;        }&#10;        total += x;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">int total = 0;
+while (true) {
+    int x = 0;
+    cin &gt;&gt; x;
+    if (x &lt; 0) {
+        break;
+    }
+    if (x == 0) {
+        continue;
+    }
+    total += x;
+}
+cout &lt;&lt; total &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="那是原来的写法：负数跳过，0 才停。"><i>1</i>8</button>
+    <button type="button" data-fb="答对了！读到 -8 就 break 了，3 没读到。"><i>2</i>5</button>
+    <button type="button" data-fb="5 在 -8 前面，已经加进去了。"><i>3</i>0</button>
+    <button type="button" data-fb="-8 让它停了。"><i>4</i>停不下来</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- how many skipped -->
+<section class="slide lay-try" aria-label="跳过了几个">
+  <div class="band r"><b>动手<br>改一改</b><span>从 shopping 开始。数一下写在 continue 前面还是后面？</span></div>
+  <div class="turn">
+    <h2 class="r d1">跳过了几个</h2>
+    <p class="say r d1">输入同上。第一行照样输出总价，第二行输出跳过了几个负数。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 5 -8 3 -1 0</small><pre>8
+2</pre></div><div><small>输入 0</small><pre>0
+0</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/10_skipped.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- two loops -->
+<section class="slide dark lay-predict" aria-label="预测：两层循环里的 break" data-chapter="两层" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：两层循环，break 停哪一层？</h2>
+  <div class="editor "><div class="tab">stars.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    for (int row = 1; row &lt;= 3; row++) {&#10;        for (int col = 1; col &lt;= 3; col++) {&#10;            if (col == 2) {&#10;                break;&#10;            }&#10;            cout &lt;&lt; &quot;*&quot;;&#10;        }&#10;        cout &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4">    for (int row = 1; row &lt;= 3; row++) {
+        for (int col = 1; col &lt;= 3; col++) {
+            if (col == 2) {
+                break;
+            }
+            cout &lt;&lt; "*";
+        }
+        cout &lt;&lt; endl;
+    }</pre></div>
+  <div class="turns">
+    <p class="say only1">3 行，每行本来 3 颗星。col 是 2 就 break。屏幕上是什么？</p>
+    <p class="say only2">每一行画完一颗，col 是 2 时 break，这一行就结束了，换行。</p>
+    <p class="say step s3"><b>break 只跳出它在的这一层</b>：内层停了，外层接着转下一行，所以还是 3 行。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>*
+*
+*</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- review lesson 25 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 25 课">
+  <h2 class="t r">回顾第 25 课：输出几？</h2>
+  <div class="editor r d2"><div class="tab">take.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;void take(int &amp;total, int x) {&#10;    if (x &gt; 0) {&#10;        total = total + x;&#10;    }&#10;}&#10;&#10;int main() {&#10;    int total = 0;&#10;    take(total, 5);&#10;    take(total, -3);&#10;    take(total, 2);&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 2">void take(int &amp;total, int x) {
+    if (x &gt; 0) {
+        total = total + x;
+    }
+}
+
+int main() {
+    int total = 0;
+    take(total, 5);
+    take(total, -3);
+    take(total, 2);
+    cout &lt;&lt; total &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="只有正数才加，-3 没加进去。"><i>1</i>4</button>
+    <button type="button" data-fb="答对了！&amp;total 改的就是外面的 total，-3 那次没加。"><i>2</i>7</button>
+    <button type="button" data-fb="有 &amp;，外面的 total 跟着变了。"><i>3</i>0</button>
+    <button type="button" data-fb="每次都接着加，不是只留最后一次。"><i>4</i>2</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+  <h2 class="t r">易错点</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:600px;--mid:600px">
+    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:40px">break;<br>total += x;</code><b style="font-size:40px">total += x;<br>break;</b><span>break 后面的行轮不到，要做的事写在前面</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:40px">while (true) {<br>    total += x;</code><b style="font-size:40px">while (true) {<br>    … break; …</b><span>没有走得到的 break，停不下来</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:40px">if (x == 0) {<br>    continue;</code><b style="font-size:40px">if (x == 0) {<br>    break;</b><span>continue 只跳过这一轮，不会停</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：第一对怎么成了 6 2">
+  <h2 class="t r">找错：第一对怎么成了 6 2？</h2>
+  <div class="editor r d1"><div class="tab">pair.cpp（只阅读）</div>
+<pre class="code pick" data-bug="7" data-yes="找到了！这个 break 只跳出内层，外层接着找，3 4、4 3、6 2 又把 a、b 盖掉了。找到以后外层也要停：用第 13 课的 bool 记下找到了，外层看到它也 break。" data-no="这一行没有问题。想一想：找到 2 6 以后，外层的 i 还在往下走吗？"><span class="ln"><span class="k">int</span> a = <span class="m">0</span>, b = <span class="m">0</span>;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">1</span>; i &lt;= <span class="m">6</span>; i++) {</span><span class="ln">    <span class="k">for</span> (<span class="k">int</span> j = <span class="m">1</span>; j &lt;= <span class="m">6</span>; j++) {</span><span class="ln">        <span class="k">if</span> (i * j == <span class="m">12</span>) {</span><span class="ln">            a = i;</span><span class="ln">            b = j;</span><span class="ln">            <span class="k">break</span>;</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">}</span></pre></div>
+  <p class="say r d2">想在 1 到 6 里，找 i × j 是 12 的第一对，最后输出 a 和 b。应该是 2 6，屏幕上却是 6 2。<br>点没做到它想做的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="密码锁" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">密码锁</h2>
+  <p class="say r d2">第 7 课的密码锁可以一直猜，这回最多 3 次。先输入正确的密码 p，再一个一个输入试的密码，都是整数。猜中就马上停，输出 Open；<b>3 次都不对</b>，输出 Locked。</p>
+  <div class="slip tilt2 r d3 short" style="width:640px"><small>输入 7，再输入 3 7</small><pre>Open</pre><small>输入 7，再输入 1 2 3</small><pre>Locked</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/16_door.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>最多 3 次，用 for 走 3 轮，每轮读一个试的密码。</span></p>
+    <p class="step s2"><i>提示 2</i><span>猜中以后还要不要再等输入？在 IDE 里先输 7，再输 7 试一试。</span></p>
+    <p class="step s3"><i>提示 3</i><span>循环后面怎么知道是猜中了，还是 3 次用完了？用第 13 课的 bool 记一下。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer D lines 8-15 | 猜中就把 open 改成 true，再 break。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>为什么 while (true) 里一定要有走得到的 break？<em class="step s2" style="display:block">条件永远成立，不 break 就停不下来。</em></span></p>
+    <p><i>Q2</i><span>循环里写 break 和写 return，有什么不同？<em class="step s3" style="display:block">break 只结束这个循环，后面的行接着走；return 结束整个函数。</em></span></p>
+    <p><i>Q3</i><span>一直输入数，读到负数就停，输出读到了几个（不算那个负数），怎么写？<em class="step s4" style="display:block">while (true) 里读 x，if (x &lt; 0) break，再 count++。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <p class="r d1" style="font:700 56px var(--code)">while (true) { … break; … }</p>
+  <div class="sheet3">
+    <div class="r d1"><code>break;</code><span>马上结束这个循环</span></div>
+    <div class="r d1"><code>continue;</code><span>这一轮后面的不做了，去下一轮</span></div>
+    <div class="r d2"><code>while (true)</code><span>不知道次数时一直读，里面要有 break</span></div>
+    <div class="r d2"><code>两层循环</code><span>break 只跳出它在的那一层</span></div>
+    <div class="r d3"><code>先做事</code><span>break、continue 后面的行，这一轮轮不到</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>枚举</code><span>下一课：让电脑一个一个试</span></div>
+    <div class="r d2"><code>读写文件</code><span>一直读，读到文件里没有为止</span></div>
+    <div class="r d3"><code>类</code><span>把数据和会做的事放在一起</span></div>
+  </div>
+  <p class="say r d3">今天学会 break 和 continue，循环想停就停，不要的就跳过。</p>
+  <div class="foot"></div>
+</section>
