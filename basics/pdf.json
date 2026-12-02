@@ -4,8 +4,8 @@
     "pdf": "dae2cf69890f2d30c935eb75cf662bc8e032aaeea371c81bb74a08733ddd7c1b"
   },
   "02-arithmetic": {
-    "deck": "3ef3872efd11d49329ff253330a5c764f8ef7c186f24902aa138879b5eea8528",
-    "pdf": "d1774d780f33eeecae7889c8a3ced1684b9ae6cd4ed5fd01507b2c301bf7fd3d"
+    "deck": "0c7082faa10c7aa8bdb50e4656e3b441fea80f84c5d4c573317f820edd6fd605",
+    "pdf": "ad659d1881869437f112e6bbc3fb4e1f815780590ad4f8e46e596e43e8e49ff9"
   },
   "03-if-else": {
     "deck": "8b536598f10066f4b99428dff57483ec547d5f917d8cf58699d691a0e2417ef8",
@@ -88,8 +88,8 @@
     "pdf": "e32361b52b09d3435847cf47ca85f318279490f080d936a06b3c9baa40506fea"
   },
   "23-vector": {
-    "deck": "0fd40cc8da42e1a36cf1ed44bdcb0661ea124c0156b3055601c5d5d6eb1632fc",
-    "pdf": "3767c1b035789d0d515068251bbeccfdf9fc9288660890efe04f772dd96f4bf5"
+    "deck": "910fcca47a5d8f4c72a0736afaf41c8e9dcc957d0e6ebba149938ed0d8a9d7f1",
+    "pdf": "4f8a8d45de6df51b83d15c91af1acb40e73d4f80e58f78b2e2f70f7e93428254"
   },
   "24-string-plus": {
     "deck": "ed7e2f79cad54db22270826148d719211ba2f74f0813f5d1455e098545ef1c9b",
@@ -116,8 +116,12 @@
     "pdf": "084edeefc0f832360d2e806d2f3815538e52c8d724798dd42983a98a28815132"
   },
   "30-binary-search": {
-    "deck": "4cb45dddaa0333dfe8157437a5abd04f6810f88313560cefdb5dbdf7154704bb",
-    "pdf": "d4439c6e60b02007f1454cf691462b584eee5991adf7d9e91ee05fef8facc364"
+    "deck": "13427f138e3661e28838c12cc492b6291407e2484ba1800f4b296573775eb6ff",
+    "pdf": "0baf42682397e10cf7ad9fe2f31ea2dd921a9998cdb9cb4ede04416307d12a4d"
+  },
+  "31-files": {
+    "deck": "5dcd943b6e0c068802d891e3bcdcd4e6d465235a09e5d51b02f3b22a9711dc6b",
+    "pdf": "0baaa574f459b45b2c2201d0fc3b0eb08f028f24d97e1cdceb6d9c04ac738a77"
   },
   "x1-printf-scanf": {
     "deck": "b13a4e763e8bbfea7ace5e4af9b99baae23d5e7b95b5a1ef8dbba828e65177b1",

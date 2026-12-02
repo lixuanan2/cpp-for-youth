@@ -210,6 +210,13 @@
     "structured": true
   },
   {
+    "id": "31-files",
+    "tag": "LESSON 31",
+    "title": "读写文件",
+    "stage": "更大的程序",
+    "structured": true
+  },
+  {
     "id": "x1-printf-scanf",
     "tag": "EXTRA 01",
     "title": "printf 和 scanf",

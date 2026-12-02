@@ -1,0 +1,409 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="读写文件" data-chapter="开始">
+  <p class="kicker r"># LESSON 31</p>
+  <div class="cover-row"><b class="r" style="font-size:200px">关掉</b><div class="wire r d1"><i></i><span>fstream</span></div><b class="r d2" style="font-size:200px">还在</b></div>
+  <p class="headline r d3">读写文件</p>
+  <p class="say r d3">学完以后，程序关了，记下的分数还在，下次打开接着用。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide lay-columns" aria-label="分数一关就没了">
+  <h2 class="t r">分数怎么一关就没了？</h2>
+  <div class="says">
+    <p class="say r d1">盒子里的数，程序一结束就没了。下次打开，又从头开始。</p>
+    <p class="say r d2">想让它留下来，要写进<b>文件</b>：文件存在电脑里，程序关了也在。</p>
+    <p class="say r d3">写出去像 cout，读进来像 cin，只是换了个地方。</p>
+    <p class="say small muted r d3">生活里：游戏存档、手机通讯录，关了再打开都还在。<br>学完你还能回答：写完文件，为什么要先关上，才能去读？</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- write -->
+<section class="slide dark lay-predict" aria-label="预测：写进文件" data-chapter="写和读" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：运行以后，屏幕上是什么？</h2>
+  <div class="editor"><div class="tab">write.cpp</div>
+<pre class="code" data-file="solutions/01_write.cpp" data-lines="6-8" style="counter-reset:ln 5" data-light="1-3:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">ofstream 用来写文件，out 是我们起的名字。<br>这里的 out 用起来和 cout 一样。</p>
+    <p class="say only2">什么也没有。out 把 42 送进了文件 score.txt。</p>
+    <p class="say step s3">out("score.txt")：打开这个文件准备写，没有就新建。<br>out.close()：写完关上。<br>开头加一行 #include &lt;fstream&gt;，照着写。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>文件 score.txt 里</small><pre>42</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- read -->
+<section class="slide lay-walk wide" aria-label="追踪：读回来" data-steps="4" data-at="4">
+  <h2 class="t">读回来：和 cin 一样用</h2>
+  <div class="editor"><div class="tab">read.cpp</div>
+<pre class="code" data-file="solutions/02_read.cpp" data-lines="10-13" style="counter-reset:ln 9" data-light="1:1 2:2 3:3 4:4"></pre></div>
+  <div class="turns">
+    <p class="say only1">ifstream 用来读文件。打开 score.txt，准备读。</p>
+    <p class="say only2">准备盒子 x，先放 0。</p>
+    <p class="say only3">in 从文件里拿一个数，放进 x。cin 等你打字，in 去文件里找。</p>
+    <p class="say step s4">输出 x，是 42。<br>第 6 到 8 行先把 42 写好：在线 IDE 每次点 Run，都从一个空文件夹开始。</p>
+  </div>
+  <a class="ide step s4">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box"><i>文件里</i><b>42</b></div>
+    <div class="box step s2"><i>x</i><b class="turns"><span class="only2">0</span><span class="step s3">42</span></b></div>
+    <div class="box out step s4"><i>屏幕上</i><b>42</b></div>
+  </div>
+</section>
+
+<!-- quiz: joined -->
+<section class="slide lay-ask" aria-label="小测：写了两次">
+  <h2 class="t r">小测：写了两次，读一次，输出几？</h2>
+  <div class="editor r d2"><div class="tab">t.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    ofstream out(&quot;t.txt&quot;);&#10;    out &lt;&lt; 4;&#10;    out &lt;&lt; 2;&#10;    out.close();&#10;    ifstream in(&quot;t.txt&quot;);&#10;    int x = 0;&#10;    in &gt;&gt; x;&#10;    cout &lt;&lt; x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 5">ofstream out("t.txt");
+out &lt;&lt; 4;
+out &lt;&lt; 2;
+out.close();
+ifstream in("t.txt");
+int x = 0;
+in &gt;&gt; x;
+cout &lt;&lt; x &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="两次写的挨在一起，文件里不是 4 和 2。"><i>1</i>4</button>
+    <button type="button" data-fb="答对了！没有 endl 也没有空格，文件里是 42，读成一个数。"><i>2</i>42</button>
+    <button type="button" data-fb="写进去的是文字，不会相加。"><i>3</i>6</button>
+    <button type="button" data-fb="2 接在 4 后面，没有盖掉它。"><i>4</i>2</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: not closed -->
+<section class="slide dark lay-predict" aria-label="预测：没关就读" data-chapter="关上" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：没关上就去读</h2>
+  <div class="editor "><div class="tab">word.cpp（只阅读，这样写有问题）</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    ofstream out(&quot;word.txt&quot;);&#10;    out &lt;&lt; &quot;red&quot;;&#10;    ifstream in(&quot;word.txt&quot;);&#10;    string word;&#10;    in &gt;&gt; word;&#10;    cout &lt;&lt; &quot;[&quot; &lt;&lt; word &lt;&lt; &quot;]&quot; &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6" data-light="1-2:2 3-5:2">    ofstream out("word.txt");
+    out &lt;&lt; "red";
+    ifstream in("word.txt");
+    string word;
+    in &gt;&gt; word;
+    cout &lt;&lt; "[" &lt;&lt; word &lt;&lt; "]" &lt;&lt; endl;</pre></div>
+  <div class="turns">
+    <p class="say only1">写了 red，没有 close，马上去读。<br>屏幕上是什么？</p>
+    <p class="say only2">我们试的电脑上是空的：red 还等在程序手里，没送进文件。</p>
+    <p class="say step s3">没关上就去读，读到什么说不准。<br><b>写完就 close，再去读。</b></p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>[]</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- two scores -->
+<section class="slide lay-try" aria-label="两个人的分数" data-chapter="动手">
+  <div class="band r"><b>动手<br>改一改</b><span>从 read 开始。写两个数，中间要隔开。</span></div>
+  <div class="turn">
+    <h2 class="r d1">两个人的分数</h2>
+    <p class="say r d1">输入两个整数分数，写进 score.txt。关上以后，再从文件里读出来，一行输出，中间空一格。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 80 95</small><pre>80 95</pre></div><div><small>输入 0 0</small><pre>0 0</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/03_two_scores.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- again or append -->
+<section class="slide lay-columns" aria-label="预测：重写和接着写" data-chapter="接着写" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：再打开一次，文件里有什么？</h2>
+  <div class="vs">
+    <div><h3>不写 ios::app</h3><pre style="font-size:38px">ofstream b("colors.txt");
+b &lt;&lt; "blue" &lt;&lt; endl;</pre><p class="res step s2 text-num">blue</p></div>
+    <div><h3>写 ios::app</h3><pre style="font-size:38px">ofstream b("colors.txt", ios::app);
+b &lt;&lt; "blue" &lt;&lt; endl;</pre><p class="res step s2 text-num">red<br>blue</p></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">colors.txt 里已经有一行 red。两边各写完以后，文件里有什么？先想一想。</p>
+    <p class="say step s2">不写 <b>ios::app</b>，一打开就清空，从头写；写了，就接在后面。它是固定写法，照着写。</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: opened in the loop -->
+<section class="slide lay-ask" aria-label="小测：放进循环">
+  <h2 class="t r">小测：每一轮都打开一次，输出几？</h2>
+  <div class="editor r d2"><div class="tab">log.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    for (int i = 1; i &lt;= 3; i++) {&#10;        ofstream out(&quot;log.txt&quot;);&#10;        out &lt;&lt; i &lt;&lt; endl;&#10;        out.close();&#10;    }&#10;    ifstream in(&quot;log.txt&quot;);&#10;    int x = 0;&#10;    in &gt;&gt; x;&#10;    cout &lt;&lt; x &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 5">for (int i = 1; i &lt;= 3; i++) {
+    ofstream out("log.txt");
+    out &lt;&lt; i &lt;&lt; endl;
+    out.close();
+}
+ifstream in("log.txt");
+int x = 0;
+in &gt;&gt; x;
+cout &lt;&lt; x &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="要写 ios::app 才会接着写，那样第一个数才是 1。"><i>1</i>1</button>
+    <button type="button" data-fb="答对了！每轮一打开就清空，文件里最后只剩 3。"><i>2</i>3</button>
+    <button type="button" data-fb="每个数后面有 endl，也没有接在一起：前两个被清掉了。"><i>3</i>123</button>
+    <button type="button" data-fb="没有人把它们加起来，in 只读一个数。"><i>4</i>6</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- no file -->
+<section class="slide dark lay-predict" aria-label="预测：还没有文件" data-chapter="没有文件" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：还没有这个文件就去读</h2>
+  <div class="editor "><div class="tab">nofile.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    ifstream in(&quot;nofile.txt&quot;);&#10;    if (!in) {&#10;        cout &lt;&lt; &quot;No file&quot; &lt;&lt; endl;&#10;    }&#10;    int x = 0;&#10;    if (in &gt;&gt; x) {&#10;        cout &lt;&lt; x &lt;&lt; endl;&#10;    } else {&#10;        cout &lt;&lt; &quot;Nothing&quot; &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6" data-light="1-3:2 5-6:3 9:3">    ifstream in("nofile.txt");
+    if (!in) {
+        cout &lt;&lt; "No file" &lt;&lt; endl;
+    }
+    int x = 0;
+    if (in &gt;&gt; x) {
+        cout &lt;&lt; x &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Nothing" &lt;&lt; endl;
+    }</pre></div>
+  <div class="answer">
+    <div class="turns">
+      <p class="say only1 small">程序会停下来报错吗？</p>
+      <p class="say only2 small">不会停。打不开时 <b>!in</b> 成立，输出 No file，程序接着往下走。</p>
+      <p class="say step s3 small"><b>!in</b> 成立，就是打不开，比如还没有这个文件；<b>in &gt;&gt; x</b> 读到了一个整数才成立，没读到就走 else。读之前自己先问一声。</p>
+    </div>
+    <div class="slip tilt step s2" style="width:450px"><small>屏幕上</small><pre>No file
+Nothing</pre></div>
+    <a class="ide step s3">▶ 在 IDE 验证</a>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- save and load -->
+<section class="slide dark lay-predict" aria-label="预测：save 和 load" data-chapter="积分本" data-steps="4" data-at="4" style="--predict-code:1000px">
+  <h2 class="t">猜一猜：save 写，load 读</h2>
+  <div class="editor" style="width:1000px;--fs:32px"><div class="tab">save_load.cpp</div>
+<pre class="code" data-file="solutions/04_save_load.cpp" data-lines="5-18" style="counter-reset:ln 4"></pre></div>
+  <div class="answer">
+    <div class="turns">
+      <p class="say only1 small">save 把 x 写进文件，load 把它读回来。读的 in 不写 close 也不会丢东西，函数结束自己关。</p>
+      <p class="say only2 small">还没存过就交回 -1。分数不会是 -1，和第 13 课的 pos 一个办法。</p>
+      <p class="say only3 small">main 里先输出 load()，再 save(42)，再输出 load()。屏幕上是什么？</p>
+      <p class="say step s4 small">第一次还没有文件，读不到，交回 <b>-1</b>；存了 42 以后，load 从文件里读到 <b>42</b>。</p>
+    </div>
+    <div class="slip tilt step s4 short" style="width:450px"><small>屏幕上</small><pre>-1
+42</pre></div>
+    <a class="ide step s4">▶ 在 IDE 验证</a>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- as if run three times -->
+<section class="slide lay-walk wide" aria-label="追踪：装作运行了三次" data-steps="4" data-at="4">
+  <h2 class="t">在线先装作运行三次</h2>
+  <div class="editor"><div class="tab">three_runs.cpp</div>
+<pre class="code" data-file="solutions/05_three_runs.cpp" data-lines="21-25" style="counter-reset:ln 20" data-light="1:1 2-3:2 4-5:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">第 1 次打开：还没存过，load 交回 -1。</p>
+    <p class="say only2">关掉以前存 42。第 2 次打开，读到 42。</p>
+    <p class="say only3">又存 50。第 3 次打开，读到 50。</p>
+    <p class="say step s4">每一次都不靠盒子记，数是从文件里来的。<br>在线 IDE 真的再点一次 Run，会从空文件夹重新开始，所以先装作三次。</p>
+  </div>
+  <a class="ide step s4">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box longer"><i>run 1</i><b>-1</b></div>
+    <div class="box longer step s2"><i>run 2</i><b>42</b></div>
+    <div class="box longer step s3"><i>run 3</i><b>50</b></div>
+    <div class="box longer out"><i>文件里</i><b class="turns"><span class="only1">没有</span><span class="only2">42</span><span class="step s3">50</span></b></div>
+  </div>
+</section>
+
+<!-- on the computer -->
+<section class="slide lay-columns" aria-label="到电脑上" data-chapter="到电脑上">
+  <h2 class="t r">到电脑上，真的关掉再打开</h2>
+  <div class="steps3">
+    <div class="r d1"><i>1</i><b>第一次</b><span>老师在 Dev-C++ 里打开 book.cpp，按 F11。看到 No score yet，输入 42</span></div>
+    <div class="r d2"><i>2</i><b>关掉再来</b><span>关掉黑窗口，再按 F11。这回是 Last time: 42</span></div>
+    <div class="r d3"><i>3</i><b>找文件</b><span>打开放 book.cpp 的文件夹，多了 score.txt，用记事本打开，里面就是 42</span></div>
+  </div>
+  <p class="say r d3">程序关了，文件还在。book.cpp 就是 save 和 load，加上几句问答。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- read to the end -->
+<section class="slide dark lay-predict" aria-label="预测：一个一个读到完" data-chapter="读到完" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：一个一个读到完</h2>
+  <div class="editor"><div class="tab">sum.cpp</div>
+<pre class="code" data-file="solutions/07_sum.cpp" data-lines="10-15" style="counter-reset:ln 9" data-light="3-4:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">nums.txt 里有三行：5、4、7。屏幕上是几？</p>
+    <p class="say only2">in &gt;&gt; x 读到了就成立，循环接着转；5、4、7 都加进去了。</p>
+    <p class="say step s3">没有数了，in &gt;&gt; x 不成立，循环停下，一共 16。<br>第 23 课要用一个 0 来停，文件自己会读完，不用放 0。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short" style="width:450px;align-self:start"><small>屏幕上</small><pre>16</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: a word among the numbers -->
+<section class="slide lay-ask" aria-label="小测：中间有个 abc">
+  <h2 class="t r">小测：文件里是 12、abc、7，输出几？</h2>
+  <div class="editor r d2"><div class="tab">t.txt 里有三行</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    ofstream out(&quot;t.txt&quot;);&#10;    out &lt;&lt; 12 &lt;&lt; endl &lt;&lt; &quot;abc&quot; &lt;&lt; endl &lt;&lt; 7 &lt;&lt; endl;&#10;    out.close();&#10;    ifstream in(&quot;t.txt&quot;);&#10;    int x = 0, total = 0;&#10;    while (in &gt;&gt; x) {&#10;        total += x;&#10;    }&#10;    cout &lt;&lt; total &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 8">ifstream in("t.txt");
+int x = 0, total = 0;
+while (in &gt;&gt; x) {
+    total += x;
+}
+cout &lt;&lt; total &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="它不会跳过 abc，接着读 7。"><i>1</i>19</button>
+    <button type="button" data-fb="答对了！abc 读不成数，条件不成立，循环停了，7 没读到。"><i>2</i>12</button>
+    <button type="button" data-fb="12 在前面，先读到、先加进去了。"><i>3</i>7</button>
+    <button type="button" data-fb="12 在 abc 前面，已经加进去了。"><i>4</i>0</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- read line by line -->
+<section class="slide dark lay-predict" aria-label="预测：一行一行读" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：换成 getline，输出几行？</h2>
+  <div class="editor"><div class="tab">names.cpp</div>
+<pre class="code" data-file="solutions/08_names.cpp" data-lines="11-15" style="counter-reset:ln 10" data-light="3-4:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">names.txt 里有两行：Tom Lee 和 Ann。<br>getline 第 24 课学过，cin 换成了 in。屏幕上有几行？</p>
+    <p class="say only2">getline 一次读一整行，空格也读进来，所以是两行。</p>
+    <p class="say step s3">getline(in, line) 读到了一行就成立，没有了就停，和 while (in &gt;&gt; x) 一样。<br>一行里有空格，就用 getline。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2" style="width:450px;align-self:start"><small>屏幕上</small><pre>Tom Lee
+Ann</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: words -->
+<section class="slide lay-ask" aria-label="小测：读到几段">
+  <h2 class="t r">小测：还是 Tom Lee 和 Ann，输出几？</h2>
+  <div class="editor r d2"><div class="tab">names.txt 里有两行</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    ofstream out(&quot;names.txt&quot;);&#10;    out &lt;&lt; &quot;Tom Lee&quot; &lt;&lt; endl &lt;&lt; &quot;Ann&quot; &lt;&lt; endl;&#10;    out.close();&#10;    ifstream in(&quot;names.txt&quot;);&#10;    string s;&#10;    int count = 0;&#10;    while (in &gt;&gt; s) {&#10;        count++;&#10;    }&#10;    cout &lt;&lt; count &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 9">ifstream in("names.txt");
+string s;
+int count = 0;
+while (in &gt;&gt; s) {
+    count++;
+}
+cout &lt;&lt; count &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="那是 getline 一行一行读。&gt;&gt; 碰到空格就停。"><i>1</i>2</button>
+    <button type="button" data-fb="答对了！Tom、Lee、Ann 是三段，空格也会分开。"><i>2</i>3</button>
+    <button type="button" data-fb="循环会一直读，读到没有为止。"><i>3</i>1</button>
+    <button type="button" data-fb="数的是读到几段，不是几个字母。"><i>4</i>9</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- review lesson 30 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 30 课">
+  <h2 class="t r">回顾第 30 课：1 到 2000 里猜，最多几次？</h2>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="1 到 1000 最多 10 次。范围多一倍，次数不会也多一倍。"><i>1</i>20 次</button>
+    <button type="button" data-fb="答对了！第一次就砍掉一半，最多剩 1000 个，再猜 10 次。"><i>2</i>11 次</button>
+    <button type="button" data-fb="多一倍只多砍一次，不会多 5 次。"><i>3</i>15 次</button>
+    <button type="button" data-fb="那是一个一个试。每次猜中间，一次砍掉一半。"><i>4</i>2000 次</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+  <h2 class="t r">易错点</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:620px;--mid:620px">
+    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:40px">ofstream in("a.txt");<br>in &gt;&gt; x;</code><b style="font-size:40px">ifstream in("a.txt");<br>in &gt;&gt; x;</b><span>ofstream 只管写，读要用 ifstream</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:40px">ofstream out("log.txt");</code><b style="font-size:40px">ofstream out("log.txt",<br>             ios::app);</b><span>接着写要加 ios::app</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:40px">#include &lt;iostream&gt;</code><b style="font-size:40px">#include &lt;iostream&gt;<br>#include &lt;fstream&gt;</b><span>读写文件，开头要加 fstream</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：42 加 10 怎么是 10">
+  <h2 class="t r">找错：42 加 10 怎么是 10？</h2>
+  <div class="editor r d1" style="width:960px"><div class="tab">add.cpp（只阅读）</div>
+<pre class="code pick" data-bug="1" data-yes="找到了！ofstream 一打开就清空，再去读已经没有了。先读完，再打开写。" data-no="这一行没有问题。想一想：读的时候，42 还在文件里吗？"><span class="ln">ofstream out(<span class="s">"score.txt"</span>);</span><span class="ln">ifstream in(<span class="s">"score.txt"</span>);</span><span class="ln"><span class="k">int</span> x = <span class="m">0</span>;</span><span class="ln">in &gt;&gt; x;</span><span class="ln">out &lt;&lt; x + <span class="m">10</span> &lt;&lt; endl;</span><span class="ln">out.close();</span></pre></div>
+  <p class="say r d2">score.txt 里存着 42。想加 10 再存回去，应该是 52，再读却是 10。<br>点来得太早的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="最高分" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">最高分</h2>
+  <p class="say r d2">程序要记住最高分，关了再开也在。save、load 和 main 都写好了：先输入局数 n，再输入每局的分数，分数都不小于 0，每局调用一次 play。你只写 void play(int score)：比记着的最高分高，就存起来，输出 New record；不然输出 Best 和最高分。<b>一样高不算新纪录。</b></p>
+  <div class="slip tilt2 r d3" style="width:640px"><small>输入</small><pre>5
+0 30 30 20 45</pre><small>输出</small><pre>New record
+New record
+Best 30
+Best 30
+New record</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/09_best.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>play 里的盒子每次都没了，最高分在文件里，先用 load 读。</span></p>
+    <p class="step s2"><i>提示 2</i><span>这一局比它高才 save，再输出 New record。</span></p>
+    <p class="step s3"><i>提示 3</i><span>用 0 30 30 试：第一局 0 分也是新纪录，因为没存过时 load 交回 -1；第二个 30 走哪条路？</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer C lines 20-28 | play 先 load 再比，比它高才 save。还没存过时 load 是 -1，所以 0 分也比它高；一样高走 else。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>为什么写完要先 close，才去读？<em class="step s2" style="display:block">写的字可能还没送进文件，没关上就读，读到什么说不准。</em></span></p>
+    <p><i>Q2</i><span>打开文件时写不写 ios::app，有什么不同？<em class="step s3" style="display:block">不写，一打开就清空，从头写；写了，接在后面。</em></span></p>
+    <p><i>Q3</i><span>文件里每行一个名字，中间可能有空格，怎么全部输出？<em class="step s4" style="display:block">while (getline(in, line))，一行输出一次。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <p class="r d1" style="font:700 56px var(--code)">#include &lt;fstream&gt;</p>
+  <div class="sheet3" style="--key:900px">
+    <div class="r d1"><code style="font-size:40px">ofstream out("a.txt");</code><span>写：先清空，写完 out.close()</span></div>
+    <div class="r d1"><code style="font-size:40px">ofstream out("a.txt", ios::app);</code><span>接在后面写</span></div>
+    <div class="r d2"><code style="font-size:40px">ifstream in("a.txt");</code><span>读；打不开时 !in 成立</span></div>
+    <div class="r d2"><code style="font-size:40px">while (in &gt;&gt; x)</code><span>一个一个读到完</span></div>
+    <div class="r d3"><code style="font-size:40px">while (getline(in, line))</code><span>一行一行读到完</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>一人一行</code><span>编号、名字、分数一起存进文件</span></div>
+    <div class="r d2"><code>找一条记录</code><span>从文件里找出一个人，改他的分数</span></div>
+    <div class="r d3"><code>类</code><span>把数据和会做的事放在一起</span></div>
+  </div>
+  <p class="say r d3">今天学会读写文件，程序关了，记下的东西也还在。</p>
+  <div class="foot"></div>
+</section>

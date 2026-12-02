@@ -1,0 +1,136 @@
+[
+  {
+    "page": 3,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream out(\"score.txt\");\n    out << 42 << endl;\n    out.close();\n    return 0;\n}\n",
+    "stdout": ""
+  },
+  {
+    "page": 4,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream out(\"score.txt\");\n    out << 42 << endl;\n    out.close();\n\n    ifstream in(\"score.txt\");\n    int x = 0;\n    in >> x;\n    cout << x << endl;\n    return 0;\n}\n",
+    "stdout": "42\n"
+  },
+  {
+    "page": 5,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream out(\"t.txt\");\n    out << 4;\n    out << 2;\n    out.close();\n    ifstream in(\"t.txt\");\n    int x = 0;\n    in >> x;\n    cout << x << endl;\n    return 0;\n}\n",
+    "stdout": "42\n"
+  },
+  {
+    "page": 6,
+    "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"word.txt\");\n    out << \"red\";\n    ifstream in(\"word.txt\");\n    string word;\n    in >> word;\n    cout << \"[\" << word << \"]\" << endl;\n    return 0;\n}\n",
+    "stdout": "[]\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nvoid show() {\n    ifstream in(\"colors.txt\");\n    string word;\n    while (in >> word) {\n        cout << word << endl;\n    }\n}\n\nint main() {\n    ofstream a(\"colors.txt\");\n    a << \"red\" << endl;\n    a.close();\n\n    ofstream b(\"colors.txt\");\n    b << \"blue\" << endl;\n    b.close();\n    show();\n    return 0;\n}\n",
+    "stdout": "blue\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nvoid show() {\n    ifstream in(\"colors.txt\");\n    string word;\n    while (in >> word) {\n        cout << word << endl;\n    }\n}\n\nint main() {\n    ofstream a(\"colors.txt\");\n    a << \"red\" << endl;\n    a.close();\n\n    ofstream b(\"colors.txt\", ios::app);\n    b << \"blue\" << endl;\n    b.close();\n    show();\n    return 0;\n}\n",
+    "stdout": "red\nblue\n"
+  },
+  {
+    "page": 9,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        ofstream out(\"log.txt\");\n        out << i << endl;\n        out.close();\n    }\n    ifstream in(\"log.txt\");\n    int x = 0;\n    in >> x;\n    cout << x << endl;\n    return 0;\n}\n",
+    "stdout": "3\n"
+  },
+  {
+    "page": 9,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        ofstream out(\"log.txt\", ios::app);\n        out << i << endl;\n        out.close();\n    }\n    ifstream in(\"log.txt\");\n    int x = 0;\n    in >> x;\n    cout << x << endl;\n    return 0;\n}\n",
+    "stdout": "1\n"
+  },
+  {
+    "page": 10,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ifstream in(\"nofile.txt\");\n    if (!in) {\n        cout << \"No file\" << endl;\n    }\n    int x = 0;\n    if (in >> x) {\n        cout << x << endl;\n    } else {\n        cout << \"Nothing\" << endl;\n    }\n    return 0;\n}\n",
+    "stdout": "No file\nNothing\n"
+  },
+  {
+    "page": 10,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream out(\"t.txt\");\n    out << \"abc\" << endl;\n    out.close();\n    ifstream in(\"t.txt\");\n    int x = 0;\n    if (in >> x) {\n        cout << x << endl;\n    } else {\n        cout << \"Nothing\" << endl;\n    }\n    return 0;\n}\n",
+    "stdout": "Nothing\n"
+  },
+  {
+    "page": 11,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nvoid save(int x) {\n    ofstream out(\"score.txt\");\n    out << x << endl;\n    out.close();\n}\n\nint load() {\n    ifstream in(\"score.txt\");\n    int x = 0;\n    if (in >> x) {\n        return x;\n    }\n    return -1;\n}\n\nint main() {\n    cout << load() << endl;\n    save(42);\n    cout << load() << endl;\n    return 0;\n}\n",
+    "stdout": "-1\n42\n"
+  },
+  {
+    "page": 12,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nvoid save(int x) {\n    ofstream out(\"score.txt\");\n    out << x << endl;\n    out.close();\n}\n\nint load() {\n    ifstream in(\"score.txt\");\n    int x = 0;\n    if (in >> x) {\n        return x;\n    }\n    return -1;\n}\n\nint main() {\n    cout << \"run 1: \" << load() << endl;\n    save(42);\n    cout << \"run 2: \" << load() << endl;\n    save(50);\n    cout << \"run 3: \" << load() << endl;\n    return 0;\n}\n",
+    "stdout": "run 1: -1\nrun 2: 42\nrun 3: 50\n"
+  },
+  {
+    "page": 13,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nvoid save(int x) {\n    ofstream out(\"score.txt\");\n    out << x << endl;\n    out.close();\n}\n\nint load() {\n    ifstream in(\"score.txt\");\n    int x = 0;\n    if (in >> x) {\n        return x;\n    }\n    return -1;\n}\n\nint main() {\n    int x = load();\n    if (x == -1) {\n        cout << \"No score yet\" << endl;\n    } else {\n        cout << \"Last time: \" << x << endl;\n    }\n    cout << \"New score?\" << endl;\n    cin >> x;\n    save(x);\n    return 0;\n}\n",
+    "stdin": "42\n",
+    "stdout": "No score yet\nNew score?\n",
+    "then": [
+      {
+        "stdin": "50\n",
+        "stdout": "Last time: 42\nNew score?\n"
+      }
+    ]
+  },
+  {
+    "page": 14,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream out(\"nums.txt\");\n    out << 5 << endl << 4 << endl << 7 << endl;\n    out.close();\n\n    ifstream in(\"nums.txt\");\n    int x = 0, total = 0;\n    while (in >> x) {\n        total += x;\n    }\n    cout << total << endl;\n    return 0;\n}\n",
+    "stdout": "16\n"
+  },
+  {
+    "page": 15,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream out(\"t.txt\");\n    out << 12 << endl << \"abc\" << endl << 7 << endl;\n    out.close();\n    ifstream in(\"t.txt\");\n    int x = 0, total = 0;\n    while (in >> x) {\n        total += x;\n    }\n    cout << total << endl;\n    return 0;\n}\n",
+    "stdout": "12\n"
+  },
+  {
+    "page": 16,
+    "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"names.txt\");\n    out << \"Tom Lee\" << endl << \"Ann\" << endl;\n    out.close();\n\n    ifstream in(\"names.txt\");\n    string line;\n    while (getline(in, line)) {\n        cout << line << endl;\n    }\n    return 0;\n}\n",
+    "stdout": "Tom Lee\nAnn\n"
+  },
+  {
+    "page": 17,
+    "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"names.txt\");\n    out << \"Tom Lee\" << endl << \"Ann\" << endl;\n    out.close();\n    ifstream in(\"names.txt\");\n    string s;\n    int count = 0;\n    while (in >> s) {\n        count++;\n    }\n    cout << count << endl;\n    return 0;\n}\n",
+    "stdout": "3\n"
+  },
+  {
+    "page": 17,
+    "code": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"names.txt\");\n    out << \"Tom Lee\" << endl << \"Ann\" << endl;\n    out.close();\n    ifstream in(\"names.txt\");\n    string s;\n    int count = 0;\n    while (getline(in, s)) {\n        count++;\n    }\n    cout << count << endl;\n    return 0;\n}\n",
+    "stdout": "2\n"
+  },
+  {
+    "page": 19,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream a(\"log.txt\");\n    a << 1 << endl;\n    a.close();\n    ofstream b(\"log.txt\");\n    b << 2 << endl;\n    b.close();\n    ifstream in(\"log.txt\");\n    int x = 0;\n    in >> x;\n    cout << x << endl;\n    return 0;\n}\n",
+    "stdout": "2\n"
+  },
+  {
+    "page": 19,
+    "ide": true,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    ofstream in(\"a.txt\");\n    int x = 0;\n    in >> x;\n    cout << x << endl;\n    return 0;\n}\n",
+    "error": {
+      "gcc": "no match for 'operator>>'",
+      "clang": "invalid operands to binary expression"
+    }
+  },
+  {
+    "page": 20,
+    "ide": true,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nvoid save(int x) {\n    ofstream out(\"score.txt\");\n    out << x << endl;\n    out.close();\n}\n\nint load() {\n    ifstream in(\"score.txt\");\n    int x = 0;\n    if (in >> x) {\n        return x;\n    }\n    return -1;\n}\n\nint main() {\n    save(42);\n    ofstream out(\"score.txt\");\n    ifstream in(\"score.txt\");\n    int x = 0;\n    in >> x;\n    out << x + 10 << endl;\n    out.close();\n    cout << load() << endl;\n    return 0;\n}\n",
+    "stdout": "10\n"
+  },
+  {
+    "page": 20,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nvoid save(int x) {\n    ofstream out(\"score.txt\");\n    out << x << endl;\n    out.close();\n}\n\nint load() {\n    ifstream in(\"score.txt\");\n    int x = 0;\n    if (in >> x) {\n        return x;\n    }\n    return -1;\n}\n\nint main() {\n    save(42);\n    ifstream in(\"score.txt\");\n    int x = 0;\n    in >> x;\n    ofstream out(\"score.txt\");\n    out << x + 10 << endl;\n    out.close();\n    cout << load() << endl;\n    return 0;\n}\n",
+    "stdout": "52\n"
+  },
+  {
+    "page": 21,
+    "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nvoid save(int x) {\n    ofstream out(\"score.txt\");\n    out << x << endl;\n    out.close();\n}\n\nint load() {\n    ifstream in(\"score.txt\");\n    int x = 0;\n    if (in >> x) {\n        return x;\n    }\n    return -1;\n}\n\nvoid play(int score) {\n    int best = load();\n    if (score > best) {\n        save(score);\n        cout << \"New record\" << endl;\n    } else {\n        cout << \"Best \" << best << endl;\n    }\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        int score = 0;\n        cin >> score;\n        play(score);\n    }\n    return 0;\n}\n",
+    "stdin": "5\n0 30 30 20 45\n",
+    "stdout": "New record\nNew record\nBest 30\nBest 30\nNew record\n",
+    "then": [
+      {
+        "stdin": "2\n45 46\n",
+        "stdout": "Best 45\nNew record\n"
+      }
+    ]
+  }
+]

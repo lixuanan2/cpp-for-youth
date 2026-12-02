@@ -1,0 +1,72 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 4,
+    "starter": "starter/02_read.cpp",
+    "solution": "solutions/02_read.cpp",
+    "scope": "没有输入",
+    "sample_input": "",
+    "sample_output": "42\n",
+    "description": "把 42 写进文件，再读出来。"
+  },
+  {
+    "id": "A2",
+    "role": "学生小改写",
+    "page": 7,
+    "starter": "starter/03_two_scores.cpp",
+    "solution": "solutions/03_two_scores.cpp",
+    "scope": "两个整数，用空格隔开",
+    "sample_input": "80 95\n",
+    "sample_output": "80 95\n",
+    "description": "两个分数写进文件，再读出来。",
+    "brief": {
+      "title": "两个人的分数",
+      "goal": [
+        "输入两个整数分数，写进 score.txt。关上以后，再从文件里读出来，一行输出，中间空一格。"
+      ],
+      "hint": "写两个数，中间要隔开。"
+    }
+  },
+  {
+    "id": "B",
+    "role": "基础例题",
+    "page": 11,
+    "starter": "starter/04_save_load.cpp",
+    "solution": "solutions/04_save_load.cpp",
+    "scope": "没有输入",
+    "sample_input": "",
+    "sample_output": "-1\n42\n",
+    "description": "save 写进文件，load 读回来，还没存过交回 -1。"
+  },
+  {
+    "id": "B2",
+    "role": "语法小演示",
+    "page": 13,
+    "starter": "starter/06_book.cpp",
+    "solution": "solutions/06_book.cpp",
+    "scope": "一个不小于 0 的整数；老师在电脑上连着运行两次",
+    "sample_input": "42\n",
+    "sample_output": "No score yet\nNew score?\n",
+    "description": "积分本：说出上次的分数，再存一个新的。老师用 Dev-C++ 演示。"
+  },
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 21,
+    "starter": "starter/09_best.cpp",
+    "solution": "solutions/09_best.cpp",
+    "scope": "n 是正整数，分数是不小于 0 的整数",
+    "sample_input": "5\n0 30 30 20 45\n",
+    "sample_output": "New record\nNew record\nBest 30\nBest 30\nNew record\n",
+    "description": "记住最高分，比它高才存。",
+    "brief": {
+      "title": "最高分",
+      "goal": [
+        "先输入局数 n，再输入每局的分数，分数都不小于 0，每局调用一次 play。",
+        "你只写 void play(int score)：比记着的最高分高，就存起来，输出 New record；不然输出 Best 和最高分。",
+        "一样高不算新纪录。"
+      ]
+    }
+  }
+]

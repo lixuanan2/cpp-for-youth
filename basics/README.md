@@ -68,9 +68,19 @@
 | [28](dist/28-recurrence/index.html) | 递推 | 19 |
 | [29](dist/29-prefix-sum/index.html) | 前缀和 | 19 |
 | [30](dist/30-binary-search/index.html) | 二分查找 | 21 |
+| [31](dist/31-files/index.html) | 读写文件 | 27 |
 | [附加 1](dist/x1-printf-scanf/index.html) | printf 和 scanf | 25 |
 
-30 节都已有新版。第 22 到 30 课是进阶内容（进阶语法和基础算法），路线见 [docs/module-baseline.md](docs/module-baseline.md)，按约定到第 30 课停。第 30 课后面另有附加课程 1（printf 和 scanf，保留几位小数），不算主线，主线的课不用它。课号是新路线的：旧 PART_01 拆成第 1 到 3 课，旧 PART_02 是综合复习，内容已包含在后面的循环课里，旧 PART_03 到 PART_07 课号比 PART 编号大 1，旧 PART_08、PART_09 合成第 9 课，旧 PART_10 起课号和 PART 编号相同。
+31 节都已有新版。第 22 到 30 课是进阶内容（进阶语法和基础算法），第 31 课读写文件，路线见 [docs/module-baseline.md](docs/module-baseline.md)。第 31 课后面另有附加课程 1（printf 和 scanf，保留几位小数），不算主线，主线的课不用它。课号是新路线的：旧 PART_01 拆成第 1 到 3 课，旧 PART_02 是综合复习，内容已包含在后面的循环课里，旧 PART_03 到 PART_07 课号比 PART 编号大 1，旧 PART_08、PART_09 合成第 9 课，旧 PART_10 起课号和 PART 编号相同。
+
+## 第 31 课“到电脑上”那一页，老师要做的
+
+第 13 页在大屏幕上真的关掉程序再打开，用 Dev-C++ 或别的本地 C++ 环境，只演示两次运行，学生不用跟着装。
+
+- 课前在第 31 课的起始程序页下载 `06_book.cpp`，改名 `book.cpp`，放到桌面或文档这样能写的文件夹。不要在压缩包里或只读的 U 盘里直接打开，不然 `score.txt` 写不进去。只有一个 `.cpp`，不用建工程。
+- 先自己按一次 F11，看 `score.txt` 是不是出现在 `book.cpp` 旁边。没出现就在资源管理器里搜一下它在哪个文件夹（这一步没有在 Windows 上试过）。
+- 上课按页上三步走：第一次运行输入 42；关掉黑窗口再按 F11；打开文件夹，用记事本看 `score.txt`。想再演示一遍，先删掉 `score.txt`。
+- 教室没有本地环境就跳过这一页，前一页已经在线装作运行过三次，课的其他部分不受影响。
 
 ## 做新课
 
@@ -84,7 +94,7 @@ python3 tools/check.py
 node tools/check_browser.mjs --changed
 ```
 
-浏览器检查不带参数会查全部 31 节课（30 节主线课和附加课程 1），要 15 到 20 分钟；`--changed` 只查上次在这台电脑上通过后改过的课，写课的编号（如 `06-for-loop`）只查那几节，`--status` 列出每节课要不要查。推送后 GitHub 上的 CI 每次都查全部。
+浏览器检查不带参数会查全部 32 节课（31 节主线课和附加课程 1），要 15 到 20 分钟；`--changed` 只查上次在这台电脑上通过后改过的课，写课的编号（如 `06-for-loop`）只查那几节，`--status` 列出每节课要不要查。推送后 GitHub 上的 CI 每次都查全部。
 
 需要装 Chrome、Node 和 C++ 编译器。`--pdf` 用 Chrome 把页面变了的课重新打印成 PDF，改了课件正文都要带上。[pdf.json](pdf.json) 记着每份 PDF 照哪一版页面打印，PDF 跟不上页面时 `check.py` 会报错。没装 Chrome 时怎么办，见 [CONTRIBUTING.md](../CONTRIBUTING.md)。
 
