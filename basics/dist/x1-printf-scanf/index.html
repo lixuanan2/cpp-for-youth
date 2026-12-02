@@ -865,14 +865,14 @@ dialog p{color:var(--muted);font-size:15px}
    a size in its own style (a font-size, a width, --fs for code). */
 
 :root{--predict-code:1160px;--ask-code:1000px}
-:root{--lesson:"附加课程 1 printf 和 scanf"}
+:root{--lesson:"附加课程 4 printf 和 scanf"}
 </style>
 </head>
 <body>
 <div class="deck-viewport"><main class="deck-stage" id="deckStage" aria-label="printf 和 scanf放映课件">
 <!-- cover -->
 <section id="page-1" class="slide active visible lay-cover" aria-label="printf 和 scanf" data-chapter="开始">
-  <p class="kicker r"># EXTRA 01</p>
+  <p class="kicker r"># EXTRA 04</p>
   <div class="cover-row"><b class="r" style="font-size:150px">printf</b><div class="wire r d1"><i></i><span>%.2f</span></div><b class="r d2" style="font-size:150px">scanf</b></div>
   <p class="headline r d3">printf 和 scanf</p>
   <p class="say r d3">学完以后，小数想保留几位就保留几位，还会用另一种写法读入和输出。</p>
@@ -941,7 +941,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor" style="--fs:47px"><div class="tab">price.cpp</div>
 <pre class="code" data-file="solutions/03_price.cpp" data-lines="5-7" data-full="#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double price = 3.5;&#10;    printf(&quot;%f\n&quot;, price);&#10;    printf(&quot;%.2f\n&quot;, price);&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln l1">    <span class="k">double</span> price = <span class="m">3.5</span>;</span><span class="ln l1">    <span class="f">printf</span>(<span class="s">"%f\n"</span>, price);</span><span class="ln l2">    <span class="f">printf</span>(<span class="s">"%.2f\n"</span>, price);</span></pre></div>
   <div class="turns">
-    <p class="say only1">double 是放小数的盒子，第 2 课预告过。<br>%f 是放小数的空位，不写几位就是 6 位。</p>
+    <p class="say only1">double 是放小数的盒子，第 2 课讲过。<br>%f 是放小数的空位，不写几位就是 6 位。</p>
     <p class="say only2">%.2f：点后面的 2 表示保留两位。<br>写 %.1f 就是一位，%.3f 就是三位。</p>
   </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
@@ -998,7 +998,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="editor" style="--fs:49px"><div class="tab">scanf.cpp</div>
 <pre class="code" data-file="solutions/06_scanf.cpp" data-lines="5-7" data-full="#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 0, b = 0;&#10;    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);&#10;    printf(&quot;%d\n&quot;, a + b);&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4" data-stdin="3 4&#10;"><span class="ln">    <span class="k">int</span> a = <span class="m">0</span>, b = <span class="m">0</span>;</span><span class="ln l1">    <span class="f">scanf</span>(<span class="s">"%d %d"</span>, &amp;a, &amp;b);</span><span class="ln l2">    <span class="f">printf</span>(<span class="s">"%d\n"</span>, a + b);</span></pre></div>
   <div class="turns">
-    <p class="say only1">输入 3 4。两个 %d：读两个整数，放进 a 和 b。<br>&amp;a 是第 26 课的取地址：scanf 要把数放进盒子，得知道盒子在哪。</p>
+    <p class="say only1">输入 3 4。两个 %d：读两个整数，放进 a 和 b。<br>&amp;a 是附加课程 3 的取地址：scanf 要把数放进盒子，得知道盒子在哪。</p>
     <p class="say only2">printf 只是把值拿出来用，不用写 &amp;。</p>
   </div>
   <a class="ide step s2">▶ 在 IDE 打开</a>
@@ -1068,14 +1068,15 @@ dialog p{color:var(--muted);font-size:15px}
   <a class="ide r d3" data-code="// 【找零多少？】&#10;// 一行输入付的钱、单价（都可能是小数）和买的个数（整数），&#10;//   用 printf 输出找零，保留两位小数。&#10;// 例如输入：20 3.5 4&#10;// 应该输出：6.00&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;cstdio&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    double price = 0;&#10;    int n = 0;&#10;    scanf(&quot;%lf %d&quot;, &amp;price, &amp;n);&#10;    printf(&quot;%.2f\n&quot;, price * n);&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
-<section id="page-15" class="slide lay-columns" aria-label="小测：回顾第 30 课">
-  <h2 class="t r">回顾第 30 课：找 14，依次看了哪几个数？</h2>
-  <p class="r d1 out" style="font:700 44px/1.5 var(--code)">a：2 4 6 8 10 12 14</p>
+<section id="page-15" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5;&#10;    int *p = &amp;a;&#10;    *p = b;&#10;    b = 9;&#10;    cout &lt;&lt; a &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-ask" aria-label="小测：回顾附加课程 3">
+  <h2 class="t r">回顾附加课程 3：a 是几？</h2>
+  <div class="editor r d2" style="--fs:48px"><div class="tab">point.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int a = 3, b = 5;&#10;    int *p = &amp;a;&#10;    *p = b;&#10;    b = 9;&#10;    cout &lt;&lt; a &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">int</span> a = <span class="m">3</span>, b = <span class="m">5</span>;</span><span class="ln"><span class="k">int</span> *p = &amp;a;</span><span class="ln">*p = b;</span><span class="ln">b = <span class="m">9</span>;</span><span class="ln">cout &lt;&lt; a &lt;&lt; endl;</span></pre></div>
   <div class="quiz r d1" data-right="0">
-    <button type="button" data-fb="答对了！先看中间的 8，往右；下标 4 到 6 的中间是 12，再往右；只剩 14。"><i>1</i>8 12 14</button>
-    <button type="button" data-fb="二分不是一个个往后看。看完 8，下一次看的是右半边的中间 12。"><i>2</i>8 10 12 14</button>
-    <button type="button" data-fb="二分先看中间，不会一下子跳到最后。"><i>3</i>14</button>
-    <button type="button" data-fb="12 比 14 小，还要往右找，最后看到 14 才找到。"><i>4</i>8 12</button>
+    <button type="button" data-fb="答对了！放进 a 的是那时的 5，b 后来变 9，a 不变。"><i>1</i>5</button>
+    <button type="button" data-fb="*p = b 抄的是那一刻的 5，b 后来变了，a 不变。"><i>2</i>9</button>
+    <button type="button" data-fb="*p 就是 a，*p = b 改的就是 a。"><i>3</i>3</button>
+    <button type="button" data-fb="输出的是 a，不是 p，也不是 &amp;a。"><i>4</i>a 的地址</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -1189,7 +1190,7 @@ dialog p{color:var(--muted);font-size:15px}
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>
-  <a class="go-next r d3" href="../index.html">回到课程首页</a><p class="abs say r d3 next-note">这门课的路线走完了，了不起！</p>
+  <a class="go-next r d3" href="../index.html">回到课程首页</a><p class="abs say r d3 next-note">下一课“附加课程 5 声明、定义和多个文件”还在准备中</p>
 </section>
 </main></div>
 

@@ -1,0 +1,132 @@
+[
+  {
+    "source": "solutions/01_old_first.cpp",
+    "input": "tests/01_old_first-01.in",
+    "expected": "tests/01_old_first-01.out"
+  },
+  {
+    "source": "solutions/01_old_first.cpp",
+    "input": "tests/01_old_first-02.in",
+    "expected": "tests/01_old_first-02.out"
+  },
+  {
+    "source": "solutions/01_old_first.cpp",
+    "input": "tests/01_old_first-03.in",
+    "expected": "tests/01_old_first-03.out"
+  },
+  {
+    "source": "solutions/02_break_first.cpp",
+    "input": "tests/02_break_first-01.in",
+    "expected": "tests/02_break_first-01.out"
+  },
+  {
+    "source": "solutions/02_break_first.cpp",
+    "input": "tests/02_break_first-02.in",
+    "expected": "tests/02_break_first-02.out"
+  },
+  {
+    "source": "solutions/02_break_first.cpp",
+    "input": "tests/02_break_first-03.in",
+    "expected": "tests/02_break_first-03.out"
+  },
+  {
+    "source": "solutions/02_break_first.cpp",
+    "input": "tests/02_break_first-04.in",
+    "expected": "tests/02_break_first-04.out"
+  },
+  {
+    "source": "solutions/05_while_true.cpp",
+    "input": "tests/05_while_true-01.in",
+    "expected": "tests/05_while_true-01.out"
+  },
+  {
+    "source": "solutions/05_while_true.cpp",
+    "input": "tests/05_while_true-02.in",
+    "expected": "tests/05_while_true-02.out"
+  },
+  {
+    "source": "solutions/05_while_true.cpp",
+    "input": "tests/05_while_true-03.in",
+    "expected": "tests/05_while_true-03.out"
+  },
+  {
+    "source": "solutions/05_while_true.cpp",
+    "input": "tests/05_while_true-04.in",
+    "expected": "tests/05_while_true-04.out"
+  },
+  {
+    "source": "solutions/06_enough.cpp",
+    "input": "tests/06_enough-01.in",
+    "expected": "tests/06_enough-01.out"
+  },
+  {
+    "source": "solutions/06_enough.cpp",
+    "input": "tests/06_enough-02.in",
+    "expected": "tests/06_enough-02.out"
+  },
+  {
+    "source": "solutions/06_enough.cpp",
+    "input": "tests/06_enough-03.in",
+    "expected": "tests/06_enough-03.out"
+  },
+  {
+    "source": "solutions/07_continue.cpp",
+    "input": "tests/07_continue-01.in",
+    "expected": "tests/07_continue-01.out"
+  },
+  {
+    "source": "solutions/09_shopping.cpp",
+    "input": "tests/09_shopping-01.in",
+    "expected": "tests/09_shopping-01.out"
+  },
+  {
+    "source": "solutions/09_shopping.cpp",
+    "input": "tests/09_shopping-02.in",
+    "expected": "tests/09_shopping-02.out"
+  },
+  {
+    "source": "solutions/09_shopping.cpp",
+    "input": "tests/09_shopping-03.in",
+    "expected": "tests/09_shopping-03.out"
+  },
+  {
+    "source": "solutions/10_skipped.cpp",
+    "input": "tests/10_skipped-01.in",
+    "expected": "tests/10_skipped-01.out"
+  },
+  {
+    "source": "solutions/10_skipped.cpp",
+    "input": "tests/10_skipped-02.in",
+    "expected": "tests/10_skipped-02.out"
+  },
+  {
+    "source": "solutions/10_skipped.cpp",
+    "input": "tests/10_skipped-03.in",
+    "expected": "tests/10_skipped-03.out"
+  },
+  {
+    "source": "solutions/16_door.cpp",
+    "input": "tests/16_door-01.in",
+    "expected": "tests/16_door-01.out"
+  },
+  {
+    "source": "solutions/16_door.cpp",
+    "input": "tests/16_door-02.in",
+    "expected": "tests/16_door-02.out"
+  },
+  {
+    "source": "solutions/16_door.cpp",
+    "input": "tests/16_door-03.in",
+    "expected": "tests/16_door-03.out"
+  },
+  {
+    "source": "solutions/16_door.cpp",
+    "input": "tests/16_door-04.in",
+    "expected": "tests/16_door-04.out"
+  },
+  {
+    "source": "solutions/16_door.cpp",
+    "input": "tests/16_door-05.in",
+    "expected": "tests/16_door-05.out"
+  }
+]

@@ -60,8 +60,9 @@
   },
   {
     "page": 15,
-    "code": "#include <cstdio>\nusing namespace std;\n\nint main() {\n    int a[7] = {2, 4, 6, 8, 10, 12, 14};\n    int n = 7, x = 14;\n    int lo = 0, hi = n - 1;\n    int ans = -1;\n    while (lo <= hi && ans == -1) {\n        int mid = (lo + hi) / 2;\n        printf(\"%d \", a[mid]);\n        if (a[mid] == x) {\n            ans = mid + 1;\n        } else if (a[mid] < x) {\n            lo = mid + 1;\n        } else {\n            hi = mid - 1;\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
-    "stdout": "8 12 14 \n"
+    "ide": true,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 3, b = 5;\n    int *p = &a;\n    *p = b;\n    b = 9;\n    cout << a << endl;\n    return 0;\n}\n",
+    "stdout": "5\n"
   },
   {
     "page": 17,
