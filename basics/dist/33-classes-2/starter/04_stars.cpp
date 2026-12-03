@@ -48,7 +48,5 @@ int main() {
     cout << a.toString() << endl;
     a.eat(3);
     cout << a.toString() << endl;
-    a.eat(7);
-    cout << a.toString() << endl;
     return 0;
 }

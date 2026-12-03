@@ -1016,7 +1016,7 @@ a.eat(3);
 cout &lt;&lt; a.toString() &lt;&lt; endl;</pre></div><div><small>输出</small><pre style="font-size:32px">Mimi
 Mimi ***</pre></div></div>
   </div>
-  <a class="ide r d3" data-code="// 【toString 换成星星】&#10;// 把 toString 改成：名字、一个空格，再加 food 个星。&#10;// food 是 3 就交回 Mimi ***。&#10;// 运行后应该输出（每个一行）：Mimi 、Mimi ***&#10;// 提示：和加数一样，每转一圈多一颗星。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    string getName() {&#10;        return name;&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;    string toString() {&#10;        if (food == 0) {&#10;            return name + &quot; (hungry)&quot;;&#10;        }&#10;        if (food == 10) {&#10;            return name + &quot; (full)&quot;;&#10;        }&#10;        return name + &quot; (fed)&quot;;&#10;    }&#10;};&#10;&#10;int main() {&#10;    Pet a(&quot;Mimi&quot;);&#10;    cout &lt;&lt; a.toString() &lt;&lt; endl;&#10;    a.eat(3);&#10;    cout &lt;&lt; a.toString() &lt;&lt; endl;&#10;    a.eat(7);&#10;    cout &lt;&lt; a.toString() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
+  <a class="ide r d3" data-code="// 【toString 换成星星】&#10;// 把 toString 改成：名字、一个空格，再加 food 个星。&#10;// food 是 3 就交回 Mimi ***。&#10;// 运行后应该输出（每个一行）：Mimi 、Mimi ***&#10;// 提示：和加数一样，每转一圈多一颗星。&#10;// ↓ 在下面这段程序上改&#10;&#10;#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    string getName() {&#10;        return name;&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;    string toString() {&#10;        if (food == 0) {&#10;            return name + &quot; (hungry)&quot;;&#10;        }&#10;        if (food == 10) {&#10;            return name + &quot; (full)&quot;;&#10;        }&#10;        return name + &quot; (fed)&quot;;&#10;    }&#10;};&#10;&#10;int main() {&#10;    Pet a(&quot;Mimi&quot;);&#10;    cout &lt;&lt; a.toString() &lt;&lt; endl;&#10;    a.eat(3);&#10;    cout &lt;&lt; a.toString() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 开始改</a>
 </section>
 
 <!-- review lesson 25 -->
@@ -1105,7 +1105,7 @@ Matilda: in</pre></div>
   <div class="hints qa">
     <p><i>Q1</i><span>food 放进 private 以后，为什么还要写 setFood？<em class="step s2">　检查只写在 setFood 里，谁要改都得走它，不合理的数进不来。</em></span></p>
     <p><i>Q2</i><span>toString 交回一句话，和 show() 里直接 cout，有什么不同？<em class="step s3">　交回的话，外面想输出、想拼进别的字都行；show() 只能直接输出。</em></span></p>
-    <p><i>Q3</i><span>存钱罐不让存负数，也不让外面直接改 money，怎么改？<em class="step s4">　money 放进 private，put 里先判断 n &gt; 0，再加 getMoney()。</em></span></p>
+    <p><i>Q3</i><span>存钱罐不让存负数，也不让外面直接改 money，怎么改？<em class="step s4">　money 放进 private，put 里先判断 n &gt; 0，另写一个 getMoney() 交出钱数。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>
