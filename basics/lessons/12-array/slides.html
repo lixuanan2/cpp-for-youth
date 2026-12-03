@@ -155,7 +155,7 @@
     <button type="button" data-fb="答对了！最后一个是 a[n - 1]，再往前一个是 a[n - 2]。"><i>1</i>a[n - 2]</button>
     <button type="button" data-fb="a[n - 1] 是最后一个。"><i>2</i>a[n - 1]</button>
     <button type="button" data-fb="a[2] 是第 3 个，只有 n 是 4 时才碰巧对。"><i>3</i>a[2]</button>
-    <button type="button" data-fb="a[n] 在最后一个数后面，没有读进数。"><i>4</i>a[n]</button>
+    <button type="button" data-fb="a[n] 在最后一个数后面：没读进数，n 是 100 时还在数组外面，越界。"><i>4</i>a[n]</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -220,10 +220,10 @@
 
 <!-- quiz: how many lines -->
 <section class="slide lay-ask" aria-label="小测：和后一天比">
-  <h2 class="t r">小测：循环里用 a[i + 1]，圆括号写什么？</h2>
+  <h2 class="t r">小测：n ≥ 2，用 a[i + 1]，圆括号写什么？</h2>
   <div class="quiz r d1" data-right="0">
     <button type="button" data-fb="答对了！最后一天没有后一天，i 只到 n - 2，所以写 i &lt; n - 1。"><i>1</i>int i = 0; i &lt; n - 1; i++</button>
-    <button type="button" data-fb="i 是 n - 1 时，a[i + 1] 就是 a[n]，那个盒子没存数。"><i>2</i>int i = 0; i &lt; n; i++</button>
+    <button type="button" data-fb="i 是 n - 1 时，a[i + 1] 就是 a[n]：没读进数，n 是 100 时还在数组外面，越界。"><i>2</i>int i = 0; i &lt; n; i++</button>
     <button type="button" data-fb="从 1 开始，就漏了第 1 天和第 2 天的差。"><i>3</i>int i = 1; i &lt; n; i++</button>
     <button type="button" data-fb="i 到 n 时，a[n + 1] 更远了，越界。"><i>4</i>int i = 1; i &lt;= n; i++</button>
   </div>
