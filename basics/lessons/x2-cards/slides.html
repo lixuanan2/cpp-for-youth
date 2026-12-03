@@ -1,0 +1,263 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="卡片排名次" data-chapter="开始">
+  <p class="kicker r"># EXTRA 02</p>
+  <div class="cover-row"><b class="r" style="font-size:200px">比分数</b><div class="wire r d1"><i></i><span>sort</span></div><b class="r d2" style="font-size:200px">排卡片</b></div>
+  <p class="headline r d3">卡片排名次</p>
+  <p class="say r d3">学完以后，一叠成绩卡片按分数排好，还能写出名次。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide lay-columns" aria-label="sort 能排卡片吗">
+  <h2 class="t r">冒泡写了 9 行，sort 能排卡片吗？</h2>
+  <div class="says">
+    <p class="say r d1">第 21 课的挑战：成绩卡片按分数从高到低排，冒泡写了两层循环，还要交换。</p>
+    <p class="say r d2">第 22 课的 sort 一行就排好，可它只会排数。两张卡片谁大，它不知道：比编号，还是比分数？</p>
+    <p class="say r d3">今天告诉它：自己写一个比较的函数，交给 sort。</p>
+    <p class="say small muted r d3">生活里：运动会成绩表、班级积分榜。<br>学完你还能回答：分数一样的两张卡，谁排前面？</p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- cards into a vector -->
+<section class="slide lay-walk wide" aria-label="追踪：卡片放进 vector" data-steps="3" data-at="3">
+  <h2 class="t">一叠卡片放进 vector</h2>
+  <div class="editor"><div class="tab">cards.cpp</div>
+<pre class="code" data-file="solutions/01_sort_cards.cpp" data-lines="16-23" style="counter-reset:ln 15" data-stdin="3&#10;101 85&#10;102 92&#10;103 70&#10;" data-light="3:1 5-7:2 5-7:3"></pre></div>
+  <div class="turns">
+    <p class="say only1">第 19 课的卡片 Record，加上第 23 课的 vector：准备一个空的 v。</p>
+    <p class="say only2">读一张卡片：编号和分数，放到 v 的最后面。</p>
+    <p class="say step s3">来一张放一张，不用先定多少格。读完 3 张，v[0] 是 101，v[2] 是 103。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 打开</a>
+  <div class="right">
+    <div class="box long"><i>v[0]</i><b>101 85</b></div>
+    <div class="box long step s2"><i>v[1]</i><b>102 92</b></div>
+    <div class="box long step s3"><i>v[2]</i><b>103 70</b></div>
+  </div>
+</section>
+
+<!-- predict: higher -->
+<section class="slide dark lay-predict" aria-label="预测：higher 交回什么" data-chapter="比较" data-steps="3" data-at="3" style="--predict-code:1000px">
+  <h2 class="t">猜一猜：higher 交回什么？</h2>
+  <div class="editor " style="width:1000px"><div class="tab">higher.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;struct Record {&#10;    int id;&#10;    int score;&#10;};&#10;&#10;bool higher(Record a, Record b) {&#10;    return a.score &gt; b.score;&#10;}&#10;&#10;int main() {&#10;    Record a = {101, 85};&#10;    Record b = {102, 92};&#10;    cout &lt;&lt; higher(a, b) &lt;&lt; &quot; &quot;;&#10;    cout &lt;&lt; higher(b, a) &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 8">bool higher(Record a, Record b) {
+    return a.score &gt; b.score;
+}
+
+int main() {
+    Record a = {101, 85};
+    Record b = {102, 92};
+    cout &lt;&lt; higher(a, b) &lt;&lt; " ";
+    cout &lt;&lt; higher(b, a) &lt;&lt; endl;</pre></div>
+  <div class="answer">
+    <div class="turns">
+      <p class="say only1 small">a 是 101 号 85 分，b 是 102 号 92 分。两次调用各交回什么？</p>
+      <p class="say only2 small">85 &gt; 92 不成立，交回 0；反过来 92 &gt; 85，交回 1。</p>
+      <p class="say step s3 small"><b>约定：a 该排在 b 前面，就交回 true。</b>分数高的在前，所以比 a.score &gt; b.score。</p>
+    </div>
+    <div class="slip tilt step s2 short" style="width:400px"><small>屏幕上</small><pre>0 1</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- sort with higher -->
+<section class="slide dark lay-predict" aria-label="预测：sort 带上 higher" data-steps="3" data-at="3">
+  <h2 class="t">猜一猜：交给 sort，顺序是？</h2>
+  <div class="editor"><div class="tab">cards.cpp</div>
+<pre class="code" data-file="solutions/01_sort_cards.cpp" data-lines="24-27" style="counter-reset:ln 23" data-light="1:2"></pre></div>
+  <div class="turns">
+    <p class="say only1">还是那三张：101 85、102 92、103 70。排好以后一行一张，顺序是？</p>
+    <p class="say only2">sort 每次要比两张卡，就去问 higher，高分的排前面。</p>
+    <p class="say step s3">higher 后面<b>不加括号</b>：把“怎么比”交给 sort，让它自己去调用。<br>和第 21 课冒泡的结果一样，开头要有 &lt;vector&gt; 和 &lt;algorithm&gt;。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2" style="width:450px;align-self:start"><small>屏幕上</small><pre>102 92
+101 85
+103 70</pre></div>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 验证</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: lower -->
+<section class="slide lay-ask" aria-label="小测：低分在前">
+  <h2 class="t r">小测：改成 &lt;，第一行输出什么？</h2>
+  <div class="editor r d2"><div class="tab">同样三张</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;vector&gt;&#10;#include &lt;algorithm&gt;&#10;using namespace std;&#10;&#10;struct Record {&#10;    int id;&#10;    int score;&#10;};&#10;&#10;bool higher(Record a, Record b) {&#10;    return a.score &lt; b.score;&#10;}&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    vector&lt;Record&gt; v;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        Record r;&#10;        cin &gt;&gt; r.id &gt;&gt; r.score;&#10;        v.push_back(r);&#10;    }&#10;    sort(v.begin(), v.end(), higher);&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; v[i].id &lt;&lt; &quot; &quot; &lt;&lt; v[i].score &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 8" data-mod="2:原来是 &gt;">bool higher(Record a, Record b) {
+    return a.score &lt; b.score;
+}</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！a 分数低才排前面，最前面是 70 分。"><i>1</i>103 70</button>
+    <button type="button" data-fb="那是 &gt;：高分在前。"><i>2</i>102 92</button>
+    <button type="button" data-fb="sort 会把三张都排好，第一行是最低分。"><i>3</i>101 85</button>
+    <button type="button" data-fb="只是换了比法，照样能编译。"><i>4</i>会报错</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: ties -->
+<section class="slide dark lay-predict" aria-label="预测：分数一样" data-chapter="一样分" data-steps="4" data-at="4">
+  <h2 class="t">猜一猜：分数一样，谁排前面？</h2>
+  <div class="editor"><div class="tab">cards.cpp</div>
+<pre class="code was" data-file="solutions/01_sort_cards.cpp" data-lines="11-13" style="counter-reset:ln 10"></pre>
+<pre class="code" data-change="3" data-file="solutions/02_ties.cpp" data-lines="11-16" style="counter-reset:ln 10" data-light="2-3:4 5:4"></pre></div>
+  <div class="turns">
+    <p class="say only1">4 张：101 85、102 92、103 85、104 70。101 和 103 都是 85，谁排前面？</p>
+    <p class="say only2">只比分数，说不准。第 21 课的冒泡，一样分不交换，先输入的留在前面；sort 不保证这一点。</p>
+    <p class="say only3">所以要自己说清楚：分数不一样就比分数，一样再比编号，编号小的在前。</p>
+    <p class="say step s4">排好是 102、101、103、104。三张都是 85 分，就按编号 101、102、103。</p>
+  </div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s4" style="width:450px;align-self:start"><small>屏幕上</small><pre>102 92
+101 85
+103 85
+104 70</pre></div>
+  </div>
+  <a class="ide step s4">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: which input changes -->
+<section class="slide lay-ask" aria-label="小测：哪组输入会变">
+  <h2 class="t r">小测：改成 &gt;，哪组输入结果会变？</h2>
+  <div class="editor r d2"><div class="tab">higher</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;vector&gt;&#10;#include &lt;algorithm&gt;&#10;using namespace std;&#10;&#10;struct Record {&#10;    int id;&#10;    int score;&#10;};&#10;&#10;bool higher(Record a, Record b) {&#10;    if (a.score != b.score) {&#10;        return a.score &gt; b.score;&#10;    }&#10;    return a.id &gt; b.id;&#10;}&#10;&#10;int main() {&#10;    int n = 0;&#10;    cin &gt;&gt; n;&#10;    vector&lt;Record&gt; v;&#10;    for (int i = 0; i &lt; n; i++) {&#10;        Record r;&#10;        cin &gt;&gt; r.id &gt;&gt; r.score;&#10;        v.push_back(r);&#10;    }&#10;    sort(v.begin(), v.end(), higher);&#10;    for (int i = 0; i &lt; n; i++) {&#10;        cout &lt;&lt; v[i].id &lt;&lt; &quot; &quot; &lt;&lt; v[i].score &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 10" data-mod="5:原来是 &lt;">bool higher(Record a, Record b) {
+    if (a.score != b.score) {
+        return a.score &gt; b.score;
+    }
+    return a.id &gt; b.id;
+}</pre></div>
+  <div class="quiz r d1" data-right="1">
+    <button type="button" data-fb="没有一样分，结果不变。"><i>1</i>三张，分数都不一样</button>
+    <button type="button" data-fb="答对了！一样分，103 跑到前面。"><i>2</i>四张，101 和 103 都是 85 分</button>
+    <button type="button" data-fb="一张卡，怎么排都一样。"><i>3</i>只有一张</button>
+    <button type="button" data-fb="分数不一样，用不到比编号那句。"><i>4</i>两张，85 分和 92 分</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- ranks -->
+<section class="slide lay-try" aria-label="写出名次" data-chapter="动手">
+  <div class="band r"><b>动手<br>改一改</b><span>从 ties 开始。名次什么时候才变？变成几？</span></div>
+  <div class="turn">
+    <h2 class="r d1">写出名次</h2>
+    <p class="say r d1">输入同上。排好以后，每行输出“名次 编号”。分数一样名次一样，<b>后面的名次跳过去</b>：两个第 2，下一个是第 4。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px"><div><small>输入 4 张：101 85、102 92、103 85、104 70</small><pre>1 102
+2 101
+2 103
+4 104</pre></div><div><small>输入 3 张，都是 5 分</small><pre>1 1
+1 2
+1 3</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/03_ranks.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- review lesson 31 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 31 课">
+  <h2 class="t r">回顾第 31 课：输出什么？</h2>
+  <div class="editor r d2"><div class="tab">t.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    ofstream out(&quot;t.txt&quot;);&#10;    out &lt;&lt; &quot;Tom Lee&quot; &lt;&lt; endl;&#10;    out.close();&#10;    ifstream in(&quot;t.txt&quot;);&#10;    string s;&#10;    in &gt;&gt; s;&#10;    cout &lt;&lt; s &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6">ofstream out("t.txt");
+out &lt;&lt; "Tom Lee" &lt;&lt; endl;
+out.close();
+ifstream in("t.txt");
+string s;
+in &gt;&gt; s;
+cout &lt;&lt; s &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！&gt;&gt; 碰到空格就停，读到的是 Tom。"><i>1</i>Tom</button>
+    <button type="button" data-fb="那是 getline：一整行读进来。"><i>2</i>Tom Lee</button>
+    <button type="button" data-fb="先读到的是前面的 Tom。"><i>3</i>Lee</button>
+    <button type="button" data-fb="写完关上了，读得到。"><i>4</i>什么也没有</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+  <h2 class="t r">易错点</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:640px;--mid:640px">
+    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:40px">sort(…, higher());</code><b style="font-size:40px">sort(…, higher);</b><span>加了括号成了“现在就调用”，编译不过</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:40px">a.score &gt;= b.score</code><b style="font-size:40px">a.score &gt; b.score</b><span>一样分不能说“a 该在前”，交给下一句去比</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:40px">没有 #include &lt;algorithm&gt;</code><b style="font-size:40px">#include &lt;algorithm&gt;</b><span>sort 在 algorithm 里</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：第 4 名成了第 3 名">
+  <h2 class="t r">找错：第 4 名怎么成了第 3 名？</h2>
+  <div class="editor r d1"><div class="tab">ranks.cpp（只阅读）</div>
+<pre class="code pick" data-bug="4" data-yes="找到了！这道题要的是并列以后跳过名次：第 i + 1 个就是第 i + 1 名。rank++ 只加 1，跳不过去。" data-no="这一行没有问题。想一想：两个第 2 名以后，下一个是第几名？"><span class="ln"><span class="k">int</span> rank = <span class="m">1</span>;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">    <span class="k">if</span> (i &gt; <span class="m">0</span> &amp;&amp; v[i].score &lt; v[i - <span class="m">1</span>].score) {</span><span class="ln">        rank++;</span><span class="ln">    }</span><span class="ln">    cout &lt;&lt; rank &lt;&lt; <span class="s">" "</span> &lt;&lt; v[i].id &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
+  <p class="say r d2">排好以后写名次，输入 4 张：101 85、102 92、103 85、104 70。应该是 1 2 2 4，屏幕上却是 1 2 2 3。<br>点有问题的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="按个位排" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">按个位排</h2>
+  <p class="say r d2">先输入 n，再输入 n 个正整数。按个位从小到大排；<b>个位一样，小的在前</b>。排好以后在一行里输出，每个数后面空一格。</p>
+  <div class="slip tilt2 r d3" style="width:640px"><small>输入 5，再输入 23 41 15 31 9</small><pre>31 41 23 15 9</pre><small>输入 4，再输入 25 5 14 15</small><pre>14 5 15 25</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/04_last_digit.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>sort 要知道：a 什么时候该排在 b 前面？写一个交回 bool 的函数。</span></p>
+    <p class="step s2"><i>提示 2</i><span>个位怎么算？第 8 课学过，除以 10 的余数。</span></p>
+    <p class="step s3"><i>提示 3</i><span>个位一样时交回什么？想想卡片一样分时怎么比编号。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer C lines 6-11 | 先比个位 a % 10，个位一样再比数本身。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>为什么 sort 排卡片，要我们自己写 higher？<em class="step s2" style="display:block">两张卡片谁大，sort 不知道；要说清比哪一格、怎么比。</em></span></p>
+    <p><i>Q2</i><span>higher 里写 &gt; 和写 &gt;=，有什么不同？<em class="step s3" style="display:block">写 &gt;= 时，一样分的两张卡，a 在前、b 在前都说 true，sort 不知道该听哪个。</em></span></p>
+    <p><i>Q3</i><span>想按编号从小到大排卡片，higher 怎么写？<em class="step s4" style="display:block">return a.id &lt; b.id;</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <p class="r d1" style="font:700 48px var(--code)">sort(v.begin(), v.end(), higher);</p>
+  <div class="sheet3" style="--key:820px">
+    <div class="r d1"><code style="font-size:40px">vector&lt;Record&gt; v;</code><span>一叠卡片</span></div>
+    <div class="r d1"><code style="font-size:40px">bool higher(Record a, Record b)</code><span>a 该在前就交回 true</span></div>
+    <div class="r d2"><code style="font-size:40px">sort(…, higher)</code><span>函数名后面不加括号</span></div>
+    <div class="r d2"><code style="font-size:40px">return a.id &lt; b.id;</code><span>一样分再比编号</span></div>
+    <div class="r d3"><code style="font-size:40px">rank = i + 1;</code><span>分数变了，名次就是第几个</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>stable_sort</code><span>一样的保持原来的先后，用法和 sort 一样</span></div>
+    <div class="r d2"><code>排别的东西</code><span>名字、日期、坐标……也是写一个比较的函数</span></div>
+    <div class="r d3"><code>附加课程 3</code><span>指针：变量住在哪里</span></div>
+  </div>
+  <p class="say r d3">今天学会自己告诉 sort 怎么比，卡片、个位，想按什么排就按什么排。</p>
+  <div class="foot"></div>
+</section>

@@ -1,0 +1,92 @@
+[
+  {
+    "source": "solutions/01_sqrt.cpp",
+    "input": "tests/01_sqrt-01.in",
+    "expected": "tests/01_sqrt-01.out"
+  },
+  {
+    "source": "solutions/01_sqrt.cpp",
+    "input": "tests/01_sqrt-02.in",
+    "expected": "tests/01_sqrt-02.out"
+  },
+  {
+    "source": "solutions/01_sqrt.cpp",
+    "input": "tests/01_sqrt-03.in",
+    "expected": "tests/01_sqrt-03.out"
+  },
+  {
+    "source": "solutions/02_cars.cpp",
+    "input": "tests/02_cars-01.in",
+    "expected": "tests/02_cars-01.out"
+  },
+  {
+    "source": "solutions/02_cars.cpp",
+    "input": "tests/02_cars-02.in",
+    "expected": "tests/02_cars-02.out"
+  },
+  {
+    "source": "solutions/02_cars.cpp",
+    "input": "tests/02_cars-03.in",
+    "expected": "tests/02_cars-03.out"
+  },
+  {
+    "source": "solutions/02_cars.cpp",
+    "input": "tests/02_cars-04.in",
+    "expected": "tests/02_cars-04.out"
+  },
+  {
+    "source": "solutions/demo_cars_bug.cpp",
+    "input": "tests/demo_cars_bug-01.in",
+    "expected": "tests/demo_cars_bug-01.out"
+  },
+  {
+    "source": "solutions/demo_cars_bug.cpp",
+    "input": "tests/demo_cars_bug-02.in",
+    "expected": "tests/demo_cars_bug-02.out"
+  },
+  {
+    "source": "solutions/03_boxes.cpp",
+    "input": "tests/03_boxes-01.in",
+    "expected": "tests/03_boxes-01.out"
+  },
+  {
+    "source": "solutions/03_boxes.cpp",
+    "input": "tests/03_boxes-02.in",
+    "expected": "tests/03_boxes-02.out"
+  },
+  {
+    "source": "solutions/03_boxes.cpp",
+    "input": "tests/03_boxes-03.in",
+    "expected": "tests/03_boxes-03.out"
+  },
+  {
+    "source": "solutions/03_boxes.cpp",
+    "input": "tests/03_boxes-04.in",
+    "expected": "tests/03_boxes-04.out"
+  },
+  {
+    "source": "solutions/04_square.cpp",
+    "input": "tests/04_square-01.in",
+    "expected": "tests/04_square-01.out"
+  },
+  {
+    "source": "solutions/04_square.cpp",
+    "input": "tests/04_square-02.in",
+    "expected": "tests/04_square-02.out"
+  },
+  {
+    "source": "solutions/04_square.cpp",
+    "input": "tests/04_square-03.in",
+    "expected": "tests/04_square-03.out"
+  },
+  {
+    "source": "solutions/04_square.cpp",
+    "input": "tests/04_square-04.in",
+    "expected": "tests/04_square-04.out"
+  },
+  {
+    "source": "solutions/04_square.cpp",
+    "input": "tests/04_square-05.in",
+    "expected": "tests/04_square-05.out"
+  }
+]

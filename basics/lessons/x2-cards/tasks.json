@@ -1,0 +1,61 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 5,
+    "starter": "starter/01_sort_cards.cpp",
+    "solution": "solutions/01_sort_cards.cpp",
+    "scope": "先输入 n，再输入 n 行编号和分数，都是整数",
+    "sample_input": "3\n101 85\n102 92\n103 70\n",
+    "sample_output": "102 92\n101 85\n103 70\n",
+    "description": "写 higher 交给 sort，按分数从高到低排卡片。"
+  },
+  {
+    "id": "B",
+    "role": "基础例题",
+    "page": 7,
+    "starter": "starter/02_ties.cpp",
+    "solution": "solutions/02_ties.cpp",
+    "scope": "同上",
+    "sample_input": "4\n101 85\n102 92\n103 85\n104 70\n",
+    "sample_output": "102 92\n101 85\n103 85\n104 70\n",
+    "description": "分数一样再比编号。"
+  },
+  {
+    "id": "B2",
+    "role": "学生小改写",
+    "page": 9,
+    "starter": "starter/03_ranks.cpp",
+    "solution": "solutions/03_ranks.cpp",
+    "scope": "同上",
+    "sample_input": "4\n101 85\n102 92\n103 85\n104 70\n",
+    "sample_output": "1 102\n2 101\n2 103\n4 104\n",
+    "description": "排好以后输出名次，并列以后跳过。",
+    "brief": {
+      "title": "写出名次",
+      "goal": [
+        "先输入 n，再输入 n 行编号和分数，都是整数。排好以后，每行输出“名次 编号”。",
+        "分数一样名次一样，后面的名次跳过去：两个第 2，下一个是第 4。"
+      ],
+      "hint": "名次什么时候才变？变成几？"
+    }
+  },
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 13,
+    "starter": "starter/04_last_digit.cpp",
+    "solution": "solutions/04_last_digit.cpp",
+    "scope": "先输入 n，再输入 n 个正整数",
+    "sample_input": "5\n23 41 15 31 9\n",
+    "sample_output": "31 41 23 15 9 \n",
+    "description": "按个位从小到大排，个位一样小的在前。",
+    "brief": {
+      "title": "按个位排",
+      "goal": [
+        "先输入 n，再输入 n 个正整数。按个位从小到大排；个位一样，小的在前。",
+        "排好以后在一行里输出，每个数后面空一格。"
+      ]
+    }
+  }
+]
