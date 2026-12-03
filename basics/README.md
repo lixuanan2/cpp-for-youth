@@ -75,8 +75,10 @@
 | [附加 2](dist/x2-cards/index.html) | 卡片排名次 | 19 |
 | [附加 3](dist/x3-pointer/index.html) | 指针入门 | 22 |
 | [附加 4](dist/x4-printf-scanf/index.html) | printf 和 scanf | 25 |
+| [附加 6](dist/x6-random/index.html) | 随机数 | 20 |
+| [附加 7](dist/x7-map/index.html) | map | 20 |
 
-主线一共 33 节（老师 2026-12-01 定的课表），33 节都已有新版。第 22 到 30 课是进阶内容（进阶语法和基础算法），第 31 课读写文件，第 32、33 课是类，路线见 [docs/module-baseline.md](docs/module-baseline.md)。主线后面另有 5 节附加课程，不算主线，主线的课不用它们：已做好的是附加课程 1 小数和数学函数、2 卡片排名次、3 指针入门（原第 26 课）和 4 printf 和 scanf（保留几位小数）；附加课程 5 声明、定义和多个文件还在规划中。课号是新路线的：旧 PART_01 拆成第 1 到 3 课，旧 PART_02 是综合复习，内容已包含在后面的循环课里，旧 PART_03 到 PART_07 课号比 PART 编号大 1，旧 PART_08、PART_09 合成第 9 课，旧 PART_10 起课号和 PART 编号相同。
+主线一共 33 节（老师 2026-12-01 定的课表），33 节都已有新版。第 22 到 30 课是进阶内容（进阶语法和基础算法），第 31 课读写文件，第 32、33 课是类，路线见 [docs/module-baseline.md](docs/module-baseline.md)。主线后面另有 7 节附加课程，不算主线，主线的课不用它们：已做好的是附加课程 1 小数和数学函数、2 卡片排名次、3 指针入门（原第 26 课）、4 printf 和 scanf（保留几位小数）、6 随机数和 7 map；附加课程 5 声明、定义和多个文件还在准备中。课号是新路线的：旧 PART_01 拆成第 1 到 3 课，旧 PART_02 是综合复习，内容已包含在后面的循环课里，旧 PART_03 到 PART_07 课号比 PART 编号大 1，旧 PART_08、PART_09 合成第 9 课，旧 PART_10 起课号和 PART 编号相同。
 
 ## 第 31 课“到电脑上”那一页，老师要做的
 
@@ -99,7 +101,7 @@ python3 tools/check.py
 node tools/check_browser.mjs --changed
 ```
 
-浏览器检查不带参数会查全部做好的 37 节课（33 节主线课和附加课程 1 到 4），要 15 到 20 分钟；`--changed` 只查上次在这台电脑上通过后改过的课，写课的编号（如 `06-for-loop`）只查那几节，`--status` 列出每节课要不要查。推送后 GitHub 上的 CI 按改动挑课查：改了哪些课就查哪些课；改了共用模板，和每周一次，全部课都查。
+浏览器检查不带参数会查全部做好的 39 节课（33 节主线课和附加课程 1 到 4、6、7），要 15 到 20 分钟；`--changed` 只查上次在这台电脑上通过后改过的课，写课的编号（如 `06-for-loop`）只查那几节，`--status` 列出每节课要不要查。推送后 GitHub 上的 CI 按改动挑课查：改了哪些课就查哪些课；改了共用模板，和每周一次，全部课都查。
 
 需要装 Chrome、Node 和 C++ 编译器。`--pdf` 用 Chrome 把页面变了的课重新打印成 PDF，改了课件正文都要带上。[pdf.json](pdf.json) 记着每份 PDF 照哪一版页面打印，PDF 跟不上页面时 `check.py` 会报错。没装 Chrome 时怎么办，见 [CONTRIBUTING.md](../CONTRIBUTING.md)。
 

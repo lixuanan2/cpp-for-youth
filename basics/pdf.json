@@ -144,7 +144,15 @@
     "pdf": "4c8138a1499f360992f68010bd9b33a71ad5dd413795fa29f27db4fec6f5b0b2"
   },
   "x4-printf-scanf": {
-    "deck": "adac66ef4a386b4d223715749ded6f65b1da408745456ce406e635e9ab9ebc42",
-    "pdf": "b45613768e45b6eb58e6d2c8e63ffa173bd95408317c029bfd9f816c27ffb180"
+    "deck": "4b651fca52270c3da8ca68283f82bb72fcb9f94e0889762a6007f7590ed90436",
+    "pdf": "7d38bccc2e5ffa16296e1795a712ddadf6b5d5a3f3c650a90c10bd211fc414e0"
+  },
+  "x6-random": {
+    "deck": "251a47ce8bad54c50bacadfac400b1de7055fc93a522e4885e53a6140e551807",
+    "pdf": "c8429754d490e5139adb3ff7791bee287f1d2596db0caf09a79e1a16c6dc7b2d"
+  },
+  "x7-map": {
+    "deck": "d0e48de84e970cd0a5d2b8cd267c733595d06297e94e0f775c3c17027bfa06fd",
+    "pdf": "736787c7fde10dab1ab2678951f96585e483b44cb077ae266023f8a1ff4cb4ca"
   }
 }

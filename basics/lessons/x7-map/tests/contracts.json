@@ -1,0 +1,72 @@
+[
+  {
+    "source": "solutions/01_count.cpp",
+    "input": "tests/01_count-01.in",
+    "expected": "tests/01_count-01.out"
+  },
+  {
+    "source": "solutions/01_count.cpp",
+    "input": "tests/01_count-02.in",
+    "expected": "tests/01_count-02.out"
+  },
+  {
+    "source": "solutions/02_count_all.cpp",
+    "input": "tests/02_count_all-01.in",
+    "expected": "tests/02_count_all-01.out"
+  },
+  {
+    "source": "solutions/02_count_all.cpp",
+    "input": "tests/02_count_all-02.in",
+    "expected": "tests/02_count_all-02.out"
+  },
+  {
+    "source": "solutions/02_count_all.cpp",
+    "input": "tests/02_count_all-03.in",
+    "expected": "tests/02_count_all-03.out"
+  },
+  {
+    "source": "solutions/03_phone.cpp",
+    "input": "tests/03_phone-01.in",
+    "expected": "tests/03_phone-01.out"
+  },
+  {
+    "source": "solutions/03_phone.cpp",
+    "input": "tests/03_phone-02.in",
+    "expected": "tests/03_phone-02.out"
+  },
+  {
+    "source": "solutions/03_phone.cpp",
+    "input": "tests/03_phone-03.in",
+    "expected": "tests/03_phone-03.out"
+  },
+  {
+    "source": "solutions/04_numbers.cpp",
+    "input": "tests/04_numbers-01.in",
+    "expected": "tests/04_numbers-01.out"
+  },
+  {
+    "source": "solutions/04_numbers.cpp",
+    "input": "tests/04_numbers-02.in",
+    "expected": "tests/04_numbers-02.out"
+  },
+  {
+    "source": "solutions/04_numbers.cpp",
+    "input": "tests/04_numbers-03.in",
+    "expected": "tests/04_numbers-03.out"
+  },
+  {
+    "source": "solutions/05_top.cpp",
+    "input": "tests/05_top-01.in",
+    "expected": "tests/05_top-01.out"
+  },
+  {
+    "source": "solutions/05_top.cpp",
+    "input": "tests/05_top-02.in",
+    "expected": "tests/05_top-02.out"
+  },
+  {
+    "source": "solutions/05_top.cpp",
+    "input": "tests/05_top-03.in",
+    "expected": "tests/05_top-03.out"
+  }
+]

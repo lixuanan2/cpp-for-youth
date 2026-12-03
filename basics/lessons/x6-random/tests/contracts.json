@@ -1,0 +1,57 @@
+[
+  {
+    "source": "solutions/01_guess.cpp",
+    "input": "tests/01_guess-01.in",
+    "expected": "tests/01_guess-01.out"
+  },
+  {
+    "source": "solutions/01_guess.cpp",
+    "input": "tests/01_guess-02.in",
+    "expected": "tests/01_guess-02.out"
+  },
+  {
+    "source": "solutions/01_guess.cpp",
+    "input": "tests/01_guess-03.in",
+    "expected": "tests/01_guess-03.out"
+  },
+  {
+    "source": "solutions/03_rps.cpp",
+    "input": "tests/03_rps-01.in",
+    "expected": "tests/03_rps-01.out"
+  },
+  {
+    "source": "solutions/03_rps.cpp",
+    "input": "tests/03_rps-02.in",
+    "expected": "tests/03_rps-02.out"
+  },
+  {
+    "source": "solutions/03_rps.cpp",
+    "input": "tests/03_rps-03.in",
+    "expected": "tests/03_rps-03.out"
+  },
+  {
+    "source": "solutions/03_rps.cpp",
+    "input": "tests/03_rps-04.in",
+    "expected": "tests/03_rps-04.out"
+  },
+  {
+    "source": "solutions/03_rps.cpp",
+    "input": "tests/03_rps-05.in",
+    "expected": "tests/03_rps-05.out"
+  },
+  {
+    "source": "solutions/04_duel.cpp",
+    "input": "tests/04_duel-01.in",
+    "expected": "tests/04_duel-01.out"
+  },
+  {
+    "source": "solutions/04_duel.cpp",
+    "input": "tests/04_duel-02.in",
+    "expected": "tests/04_duel-02.out"
+  },
+  {
+    "source": "solutions/04_duel.cpp",
+    "input": "tests/04_duel-03.in",
+    "expected": "tests/04_duel-03.out"
+  }
+]

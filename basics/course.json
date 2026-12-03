@@ -266,5 +266,21 @@
     "title": "声明、定义和多个文件",
     "stage": "附加课程",
     "extra": 5
+  },
+  {
+    "title": "随机数",
+    "stage": "附加课程",
+    "extra": 6,
+    "id": "x6-random",
+    "tag": "EXTRA 06",
+    "structured": true
+  },
+  {
+    "title": "map",
+    "stage": "附加课程",
+    "extra": 7,
+    "id": "x7-map",
+    "tag": "EXTRA 07",
+    "structured": true
   }
 ]

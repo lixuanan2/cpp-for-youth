@@ -1,0 +1,50 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 9,
+    "starter": "starter/01_guess.cpp",
+    "solution": "solutions/01_guess.cpp",
+    "scope": "第一个是秘密数，后面是猜的数，都是整数，最后一个猜中",
+    "sample_input": "37\n50\n25\n37\n",
+    "sample_output": "Too big\nToo small\nGot it in 3\n",
+    "description": "猜数游戏，秘密数先从输入读。"
+  },
+  {
+    "id": "B2",
+    "role": "学生小改写",
+    "page": 11,
+    "starter": "starter/03_rps.cpp",
+    "solution": "solutions/03_rps.cpp",
+    "scope": "两个整数，都是 0、1 或 2",
+    "sample_input": "0 1\n",
+    "sample_output": "You win\n",
+    "description": "石头剪刀布，判断谁赢。",
+    "brief": {
+      "title": "石头剪刀布",
+      "goal": [
+        "0 是石头，1 是剪刀，2 是布。输入你出的和电脑出的两个数，",
+        "输出 You win、You lose 或 Draw。写对以后，把电脑那个换成 rand() % 3。"
+      ],
+      "hint": "石头赢剪刀、剪刀赢布、布赢石头。"
+    }
+  },
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 14,
+    "starter": "starter/04_duel.cpp",
+    "solution": "solutions/04_duel.cpp",
+    "scope": "第一行轮数 n，下面每行两个 1 到 6 的点数",
+    "sample_input": "3\n6 2\n3 5\n4 4\n",
+    "sample_output": "A 1, B 1\n",
+    "description": "两人掷骰子比大小，先用固定的数。",
+    "brief": {
+      "title": "两人掷骰子比大小",
+      "goal": [
+        "输入轮数 n，每轮 A、B 各掷一个骰子，点数大的赢一轮，一样就都不算。",
+        "最后输出 A 几, B 几。先用固定的数：每轮从输入读两个点数，写对了再换成两个 rand() % 6 + 1。"
+      ]
+    }
+  }
+]
