@@ -1195,7 +1195,7 @@ dialog p{color:var(--muted);font-size:15px}
   <h2 class="abs r" style="left:96px;top:130px;font:800 240px/1.2 var(--text)">谢谢！</h2>
   <p class="abs say r d1" style="left:96px;top:470px;font-size:52px">喜欢这节课？欢迎来 GitHub 和我交流。</p>
   <div class="links r d2"><a class="gh-link" href="https://github.com/lixuanan2/cpp-for-youth" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>cpp-for-youth</a></div>
-  <a class="go-next r d3" href="../index.html">回到课程首页</a><p class="abs say r d3 next-note">附加课程 5“声明、定义和多个文件”还在准备中</p>
+  <a class="go-next r d3" href="../x5-files/index.html">下一课：附加课程 5 声明、定义和多个文件</a>
 </section>
 </main></div>
 
@@ -2444,7 +2444,8 @@ class SlidePresentation {
   }
   linkIde() {
     const settings = IDE.load();
-    this.stage.querySelectorAll('a.ide').forEach(a => {
+    // a.ide[data-site] opens another website; build.py gave it its address (site.json "sites").
+    this.stage.querySelectorAll('a.ide:not([data-site])').forEach(a => {
       a.href = a.dataset.lab ? IDE.lab(a.dataset.lab) : IDE.url(a.dataset.code ?? this.codeOf(a.closest('.slide')), settings);
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -2455,10 +2456,18 @@ class SlidePresentation {
     const slide = this.slides[this.index];
     const quick = document.getElementById('ide-quick');
     // The button follows the step: the IDE link the page shows now, else the one it ends with.
-    const at = Number(slide.dataset.at || 1), links = [...slide.querySelectorAll('a.ide')];
+    const at = Number(slide.dataset.at || 1), links = [...slide.querySelectorAll('a.ide:not([data-site])')];
     const from = (a, re) => Number([...a.classList].find(c => re.test(c))?.replace(/\D/g, '') || 0);
     const shown = a => from(a, /^only\d$/) ? from(a, /^only\d$/) === at : from(a, /^s\d$/) <= at;
     const onPage = links.find(shown) || links.find(a => !from(a, /^only\d$/)) || links[0];
+    // A page with a website button and no IDE button belongs to that website (code in several files, say): the button
+    // opens the site, not the IDE with this page's code pasted into one program.
+    const site = onPage ? null : slide.querySelector('a[data-site]');
+    if (site) {
+      quick.href = site.href;
+      quick.textContent = site.textContent.trim();
+      return;
+    }
     const code = this.codeOf(slide);
     quick.href = onPage ? onPage.href : code ? IDE.url(code, IDE.load()) : IDE.url(IDE.config.blank, IDE.load());
     quick.textContent = onPage || code ? '▶ 本页代码进 IDE' : '▶ 打开空白 IDE';

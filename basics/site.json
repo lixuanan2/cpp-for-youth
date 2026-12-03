@@ -24,6 +24,7 @@
     "fixed": {},
     "settings": []
   },
+  "sites": {"wandbox": {"name": "Wandbox", "url": "https://wandbox.org/"}},
   "thanks": {
     "message": "喜欢这节课？欢迎来 GitHub 和我交流。",
     "links": [
