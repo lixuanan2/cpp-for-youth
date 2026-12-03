@@ -97,7 +97,7 @@
   },
   {
     "page": 20,
-    "code": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    cout << sqrt(-4.0) << endl;\n    return 0;\n}\n",
-    "stdout": "nan\n"
+    "code": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    cout << isnan(sqrt(-4.0)) << endl;\n    return 0;\n}\n",
+    "stdout": "1\n"
   }
 ]
