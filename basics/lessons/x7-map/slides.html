@@ -1,0 +1,287 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="map" data-chapter="开始">
+  <p class="kicker r"># EXTRA 07</p>
+  <div class="cover-row"><b class="r">按名字</b><div class="wire r d1"><i></i><span>map</span></div><b class="r d2">找数</b></div>
+  <p class="headline r d3">map</p>
+  <p class="say r d3">学完你能按名字记数、查数，数单词、数票、查电话都只要几行。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="按名字找">
+  <h2 class="t r">按名字找，vector 要一个一个比</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>第 33 课宠物店</small><pre>for 一个一个比名字</pre></div>
+    <div class="slip r d2 long"><small>投票</small><pre>Ann Tom Ann …</pre></div>
+    <div class="slip tilt r d3 long"><small>要是有</small><pre>1000 个名字</pre></div>
+  </div>
+  <p class="say r d3">vector 按号码找很快，v[3] 一下就到。按名字找，要从头比到尾，还得自己记哪个名字在第几格。</p>
+  <p class="say tip r d3">生活里：字典按字母查，通讯录按名字查。先想一想：能不能直接拿名字当“号码”？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- map -->
+<section class="slide lay-columns" aria-label="map：名字当号码" data-steps="3" data-at="3" data-chapter="map">
+  <h2 class="t">map：名字当号码</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">main 里（开头 #include &lt;map&gt;）</div>
+<pre class="code">map&lt;string, int&gt; m;
+m["cat"] = 3;
+cout &lt;&lt; m["cat"] &lt;&lt; " " &lt;&lt; m["dog"] &lt;&lt; endl;
+cout &lt;&lt; m.size() &lt;&lt; endl;</pre></div></div>
+    <div><h3>屏幕上</h3><p class="res step s2" style="font-size:52px">3 0</p><p class="res step s3" style="font-size:52px">2</p>
+      <div class="turns">
+        <p class="say only1">map&lt;string, int&gt;：用 string 找 int。开头要 #include &lt;map&gt;。</p>
+        <p class="say only2">m["cat"] = 3; 存进去，m["cat"] 拿出来，像数组，只是方括号里是名字。没存过的 m["dog"] 是 0。</p>
+        <p class="say step s3">可一查就多了一个 dog：size 从 1 变成 2。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;#include &lt;map&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    map&lt;string, int&gt; m;&#10;    m[&quot;cat&quot;] = 3;&#10;    cout &lt;&lt; m[&quot;cat&quot;] &lt;&lt; &quot; &quot; &lt;&lt; m[&quot;dog&quot;] &lt;&lt; endl;&#10;    cout &lt;&lt; m.size() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- count words -->
+<section class="slide lay-columns" aria-label="数单词：m[w]++" data-steps="3" data-at="3" data-chapter="数单词">
+  <h2 class="t">数单词：m[w]++</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">main 里</div>
+<pre class="code">int n = 0;
+cin &gt;&gt; n;
+map&lt;string, int&gt; m;
+for (int i = 0; i &lt; n; i++) {
+    string w;
+    cin &gt;&gt; w;
+    m[w]++;
+}
+cout &lt;&lt; m["cat"] &lt;&lt; " " &lt;&lt; m["dog"] &lt;&lt; endl;</pre></div></div>
+    <div><h3>输入 5 个单词</h3><pre style="font-size:36px">cat dog cat bird cat</pre><p class="res step s3" style="font-size:52px">3 1</p>
+      <div class="turns">
+        <p class="say only1">每读一个单词，那一格加 1。</p>
+        <p class="say only2">第一次见到的单词是 0，加 1 变成 1；再见到接着加。不用先看有没有。</p>
+        <p class="say step s3">cat 见了 3 次，dog 1 次。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/01_count.cpp">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- pair by pair -->
+<section class="slide dark lay-predict" aria-label="一对一对拿出来" data-steps="3" data-at="3">
+  <h2 class="t">一对一对拿出来：for (auto p : m)</h2>
+  <div class="editor"><div class="tab">数完以后（接上一页）</div>
+<pre class="code" data-file="solutions/02_count_all.cpp" data-lines="15-17" style="counter-reset:ln 14"></pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s3 short" style="width:400px"><small>屏幕上</small><pre>bird 1
+cat 3
+dog 1</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">还是那 5 个单词。从 m 里拿出来一对，叫 p。auto 是让编译器自己看 p 是什么。</p>
+    <p class="say only2">p.first 是单词，p.second 是次数。这种 for 要 C++11，cpp.sh 默认就行。</p>
+    <p class="say step s3">拿出来是按名字从小到大，不是输入的顺序：bird 在 cat 前面。</p>
+  </div>
+  <a class="ide step s3" data-code-file="solutions/02_count_all.cpp">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: looking adds one -->
+<section class="slide lay-ask" aria-label="小测：查一下多了一个">
+  <h2 class="t r">小测：查一下，map 里有几个？</h2>
+  <div class="editor r d1"><div class="tab">main 里</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;#include &lt;map&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    map&lt;string, int&gt; m;&#10;    m[&quot;cat&quot;] = 3;&#10;    if (m[&quot;dog&quot;] == 0) {&#10;        cout &lt;&lt; &quot;no dog&quot; &lt;&lt; endl;&#10;    }&#10;    cout &lt;&lt; m.size() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">map&lt;string, int&gt; m;
+m["cat"] = 3;
+if (m["dog"] == 0) {
+    cout &lt;&lt; "no dog" &lt;&lt; endl;
+}
+cout &lt;&lt; m.size() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！m[&quot;dog&quot;] 一查，dog 就以 0 放进去了。"><i>1</i>no dog 和 2</button>
+    <button type="button" data-fb="用 [] 查一个没有的名字，它会被放进去。"><i>2</i>no dog 和 1</button>
+    <button type="button" data-fb="m[&quot;dog&quot;] 是 0，if 成立，会输出 no dog。"><i>3</i>只有 1</button>
+    <button type="button" data-fb="没存过的名字也能用 []，是 0。"><i>4</i>编译不过</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- count -->
+<section class="slide lay-columns" aria-label="count：只看有没有" data-steps="2" data-at="2">
+  <h2 class="t">count：只看有没有</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">main 里</div>
+<pre class="code">map&lt;string, int&gt; m;
+m["cat"] = 3;
+cout &lt;&lt; m.count("cat") &lt;&lt; " " &lt;&lt; m.count("dog") &lt;&lt; endl;
+cout &lt;&lt; m.size() &lt;&lt; endl;</pre></div></div>
+    <div><h3>屏幕上</h3><p class="res step s2" style="font-size:52px">1 0<br>1</p>
+      <div class="turns">
+        <p class="say only1">m.count("cat")：有是 1，没有是 0。</p>
+        <p class="say step s2">count 只看，不放进去，size 还是 1。只想知道有没有，用 count；要拿数、改数，用 []。</p>
+      </div>
+      <div class="go"><a class="ide step s2" data-code="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;#include &lt;map&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    map&lt;string, int&gt; m;&#10;    m[&quot;cat&quot;] = 3;&#10;    cout &lt;&lt; m.count(&quot;cat&quot;) &lt;&lt; &quot; &quot; &lt;&lt; m.count(&quot;dog&quot;) &lt;&lt; endl;&#10;    cout &lt;&lt; m.size() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- worked example: phone book -->
+<section class="slide lay-columns" aria-label="例题：通讯录" data-steps="4" data-at="4" data-chapter="通讯录">
+  <h2 class="t">例题：通讯录</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">phone.cpp：查</div>
+<pre class="code" data-file="solutions/03_phone.cpp" data-lines="17-25" style="counter-reset:ln 16"></pre></div></div>
+    <div><h3>先存</h3><pre style="font-size:32px">map&lt;string, string&gt; book;
+book[name] = phone;</pre><p class="res step s4" style="font-size:36px">存 Tom、Ann、Bob<br>查 Ann、Joe<br>5678<br>Not found</p>
+      <div class="turns">
+        <p class="say only1">名字查电话，值也可以是 string：map&lt;string, string&gt;。</p>
+        <p class="say only2">先读 n 个“名字 电话”存进去。同一个名字再存一次，新的盖掉旧的。</p>
+        <p class="say only3">再读 k 个名字。查之前先 count：没有就说 Not found，也不会多放一个空的进去。</p>
+        <p class="say step s4">Ann 存过，输出她的电话；Joe 没存过。</p>
+      </div>
+      <div class="go"><a class="ide step s4" data-code-file="solutions/03_phone.cpp">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: stored twice -->
+<section class="slide lay-ask" aria-label="小测：存两次">
+  <h2 class="t r">小测：同一个名字存两次，输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main 里</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;#include &lt;map&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    map&lt;string, string&gt; book;&#10;    book[&quot;Tom&quot;] = &quot;1111&quot;;&#10;    book[&quot;Tom&quot;] = &quot;2222&quot;;&#10;    cout &lt;&lt; book[&quot;Tom&quot;] &lt;&lt; &quot; &quot;;&#10;    cout &lt;&lt; book.size() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">map&lt;string, string&gt; book;
+book["Tom"] = "1111";
+book["Tom"] = "2222";
+cout &lt;&lt; book["Tom"] &lt;&lt; " ";
+cout &lt;&lt; book.size() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！一个名字只对一个值，后存的盖掉先存的。"><i>1</i>2222 1</button>
+    <button type="button" data-fb="后存的盖掉先存的。"><i>2</i>1111 1</button>
+    <button type="button" data-fb="名字一样，还是那一个。"><i>3</i>2222 2</button>
+    <button type="button" data-fb="是盖掉，不是接在后面。"><i>4</i>11112222 1</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- review lesson 33 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 33 课">
+  <h2 class="t r">回顾第 33 课：Mimi、Qiuqiu 括号里各是什么？</h2>
+  <div class="editor r d1"><div class="tab">宠物店：pets 里已经有 Mimi、Qiuqiu、Doudou</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;#include &lt;vector&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    string getName() {&#10;        return name;&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;    string toString() {&#10;        if (food == 0) {&#10;            return name + &quot; (hungry)&quot;;&#10;        }&#10;        if (food == 10) {&#10;            return name + &quot; (full)&quot;;&#10;        }&#10;        return name + &quot; (fed)&quot;;&#10;    }&#10;};&#10;&#10;int main() {&#10;    vector&lt;Pet&gt; pets;&#10;    pets.push_back(Pet(&quot;Mimi&quot;));&#10;    pets.push_back(Pet(&quot;Qiuqiu&quot;));&#10;    pets.push_back(Pet(&quot;Doudou&quot;));&#10;    string who[3] = {&quot;Qiuqiu&quot;, &quot;Mimi&quot;, &quot;Qiuqiu&quot;};&#10;    int n[3] = {6, 10, 4};&#10;    for (int i = 0; i &lt; 3; i++) {&#10;        for (int j = 0; j &lt; 3; j++) {&#10;            if (pets[j].getName() == who[i]) {&#10;                pets[j].eat(n[i]);&#10;            }&#10;        }&#10;    }&#10;    cout &lt;&lt; pets[0].toString() &lt;&lt; endl;&#10;    cout &lt;&lt; pets[1].toString() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">string who[3] = {"Qiuqiu", "Mimi", "Qiuqiu"};
+int n[3] = {6, 10, 4};
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 3; j++) {
+        if (pets[j].getName() == who[i]) {
+            pets[j].eat(n[i]);
+        }
+    }
+}
+cout &lt;&lt; pets[0].toString() &lt;&lt; endl;
+cout &lt;&lt; pets[1].toString() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！Mimi 吃 10；Qiuqiu 6 + 4 也是 10。"><i>1</i>full 和 full</button>
+    <button type="button" data-fb="Qiuqiu 6 + 4 = 10，也满了。"><i>2</i>full 和 fed</button>
+    <button type="button" data-fb="Mimi 吃 10 正好是 10，可以。"><i>3</i>fed 和 full</button>
+    <button type="button" data-fb="for 找到了 Qiuqiu，喂了两次。"><i>4</i>full 和 hungry</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="数字出现几次" data-chapter="动手">
+  <div class="band r"><b>动手<br>改一改</b><span>从第 5 页的程序开始，键也可以是 int。</span></div>
+  <div class="turn">
+    <h2 class="r d1">数字出现几次</h2>
+    <p class="say r d1">先输入 n，再输入 n 个整数。按数从小到大，每行输出“数 次数”。数可以是负的，也可以很大，数组开不下。</p>
+    <div class="sheet two r d2"><div><small>输入 7，再输入 5 3 5 9 3 5 1</small><pre>1 1
+3 2
+5 3
+9 1</pre></div><div><small>输入 3，再输入 10 2 10</small><pre>2 1
+10 2</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/04_numbers.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+  <h2 class="t r">易错点</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:600px;--mid:560px">
+    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:38px">没有 #include &lt;map&gt;</code><b style="font-size:38px">#include &lt;map&gt;</b><span>map 在 map 里，编译不过</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:38px">if (m["dog"] &gt; 0)</code><b style="font-size:38px">if (m.count("dog") == 1)</b><span>只看有没有，[] 一查就放进去一个 0</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:38px">以为按输入的顺序</code><b style="font-size:38px">按名字从小到大</b><span>map 自己排好了</span></div>
+  </div>
+  <p class="say r d3">第一种编译不过；后两种能运行，结果悄悄不对。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：cat 怎么是 1">
+  <h2 class="t r">找错：cat 明明有 3 个，怎么是 1？</h2>
+  <div class="editor r d1"><div class="tab">count.cpp（前面读了 n，只阅读）</div>
+<pre class="code pick" data-bug="5" data-yes="找到了！= 1 是每次都放成 1，见几次都是 1。要 m[w]++，在原来的数上加 1。" data-no="这一行没问题。想一想：第二次见到 cat，那一格应该变成几？"><span class="ln">map&lt;<span class="k">string</span>, <span class="k">int</span>&gt; m;</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; n; i++) {</span><span class="ln">    <span class="k">string</span> w;</span><span class="ln">    cin &gt;&gt; w;</span><span class="ln">    m[w] = <span class="m">1</span>;</span><span class="ln">}</span><span class="ln"><span class="k">for</span> (auto p : m) {</span><span class="ln">    cout &lt;&lt; p.first &lt;&lt; <span class="s">" "</span> &lt;&lt; p.second &lt;&lt; endl;</span><span class="ln">}</span></pre></div>
+  <p class="say r d2">输入 5 个单词：cat dog cat bird cat。cat 有 3 个，屏幕上却是 bird 1、cat 1、dog 1。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="出现最多的水果" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">出现最多的水果</h2>
+  <p class="say r d2">先输入 n，再输入 n 个水果名。输出出现最多的那个和次数；<b>一样多，就输出名字排在前面的</b>。</p>
+  <div class="slip tilt2 r d3" style="width:640px"><small>输入 6，再输入 pear fig pear kiwi fig pear</small><pre>pear 3</pre><small>输入 4，再输入 b a b a</small><pre>a 2</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/05_top.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>起始程序已经数好了每种几次，和第 4 页一样。</span></p>
+    <p class="step s2"><i>提示 2</i><span>再用 for (auto p : m) 一对一对拿出来，擂台：p.second &gt; most 就换 best、most（第 10 课）。</span></p>
+    <p class="step s3"><i>提示 3</i><span>一样多要名字靠前的：map 按名字从小到大拿，用 &gt;，先碰到的就留着。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer C lines 17-22 | map 先数好，再擂台；用 > 留下名字靠前的。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>数单词为什么可以直接 m[w]++，不用先看有没有？<em class="step s2">　没有的键是 0，加 1 正好是第一次。</em></span></p>
+    <p><i>Q2</i><span>m["dog"] 和 m.count("dog") 都能看有没有，有什么不同？<em class="step s3">　[] 没有就放进去一个 0；count 只看，不放。</em></span></p>
+    <p><i>Q3</i><span>通讯录里删掉 Tom，怎么写？<em class="step s4">　book.erase("Tom");，删掉以后 count 是 0。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code style="font-size:40px">map&lt;string, int&gt; m;</code><span>用 string 找 int，开头 #include &lt;map&gt;</span></div>
+    <div class="r d1"><code style="font-size:40px">m["cat"] = 3;　m[w]++;</code><span>没有的键是 0</span></div>
+    <div class="r d2"><code style="font-size:40px">m.count("cat")</code><span>有是 1，没有是 0，不放进去</span></div>
+    <div class="r d2"><code style="font-size:40px">for (auto p : m)</code><span>按名字从小到大，一对一对拿</span></div>
+    <div class="r d3"><code style="font-size:40px">p.first　p.second</code><span>名字、次数</span></div>
+    <div class="r d3"><code style="font-size:40px">m.erase("cat");</code><span>删掉</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>unordered_map</code><span>不排序，更快</span></div>
+    <div class="r d2"><code>set</code><span>只记有没有，不记几个</span></div>
+    <div class="r d3"><code>map 套 vector</code><span>一个名字对一串数</span></div>
+  </div>
+  <p class="say r d3">今天学会拿名字当号码：数单词、数数、查电话，都只要几行。</p>
+  <div class="foot"></div>
+</section>

@@ -1,0 +1,266 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="随机数" data-chapter="开始">
+  <p class="kicker r"># EXTRA 06</p>
+  <div class="cover-row"><b class="r">掷骰子</b><div class="wire r d1"><i></i><span>rand()</span></div><b class="r d2">说不准</b></div>
+  <p class="headline r d3">随机数</p>
+  <p class="say r d3">学完你能让程序掷骰子、出题、出拳，每次都不一样。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="程序怎么掷骰子">
+  <h2 class="t r">游戏里的骰子，程序怎么掷？</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>飞行棋</small><pre>掷骰子</pre></div>
+    <div class="slip r d2 long"><small>猜数游戏</small><pre>心里想一个数</pre></div>
+    <div class="slip tilt r d3 long"><small>石头剪刀布</small><pre>电脑出拳</pre></div>
+  </div>
+  <p class="say r d3">到现在为止，程序每次运行，同样的输入出同样的结果。游戏要的是“说不准”的数。</p>
+  <p class="say tip r d3">生活里：抽签、掷骰子，谁也说不准下一个是几。先想一想：程序里怎么拿到一个说不准的数？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- rand -->
+<section class="slide lay-columns" aria-label="rand：说不准的整数" data-steps="3" data-at="3" data-chapter="rand">
+  <h2 class="t">rand()：一个说不准的整数</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:34px"><div class="tab">main 里（开头 #include &lt;cstdlib&gt;）</div>
+<pre class="code">cout &lt;&lt; rand() &lt;&lt; endl;
+cout &lt;&lt; rand() &lt;&lt; endl;
+cout &lt;&lt; rand() &lt;&lt; endl;</pre></div></div>
+    <div><h3>屏幕上</h3><p class="res step s2" style="font-size:40px">三个说不准的整数</p>
+      <div class="turns">
+        <p class="say only1">rand() 交回一个说不准的整数。它在 cstdlib 里，开头要加 #include &lt;cstdlib&gt;。</p>
+        <p class="say only2">三个数各不一样，可能是 0，也可能到十几亿。每台电脑出的也可能不一样。</p>
+        <p class="say step s3">再运行一次，还是那三个。为什么？下下页讲。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code="#include &lt;iostream&gt;&#10;#include &lt;cstdlib&gt;&#10;#include &lt;ctime&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; rand() &lt;&lt; endl;&#10;    cout &lt;&lt; rand() &lt;&lt; endl;&#10;    cout &lt;&lt; rand() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 运行两次</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- one to six -->
+<section class="slide lay-columns" aria-label="变成 1 到 6" data-steps="3" data-at="3">
+  <h2 class="t">变成 1 到 6：rand() % 6 + 1</h2>
+  <div class="ledger" style="--key:420px;--mid:420px">
+    <div class="r d1" style="padding:12px 0 14px"><code style="font-size:36px">r</code><b style="font-size:36px">r % 6</b><span style="font:700 36px var(--code)">r % 6 + 1</span></div>
+    <div class="step" style="padding:12px 0 14px"><code style="font-size:36px">0</code><b style="font-size:36px">0</b><span style="font:700 36px var(--code)">1</span></div>
+    <div class="step" style="padding:12px 0 14px"><code style="font-size:36px">5</code><b style="font-size:36px">5</b><span style="font:700 36px var(--code)">6</span></div>
+    <div class="step s2" style="padding:12px 0 14px"><code style="font-size:36px">6</code><b style="font-size:36px">0</b><span style="font:700 36px var(--code)">1</span></div>
+    <div class="step s2" style="padding:12px 0 14px"><code style="font-size:36px">17</code><b style="font-size:36px">5</b><span style="font:700 36px var(--code)">6</span></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">先用固定的数算一遍。% 6 是除以 6 的余数（第 8 课），只有 0 到 5。</p>
+    <p class="say only2">再 + 1，变成 1 到 6。</p>
+    <p class="say step s3">不管 rand() 交回多大的数，rand() % 6 + 1 一定在 1 到 6 之间。</p>
+  </div>
+  <a class="ide step s3">▶ 在 IDE 算一遍</a>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: range -->
+<section class="slide lay-ask" aria-label="小测：rand() % 10 + 5">
+  <h2 class="t r">小测：rand() % 10 + 5 可能是哪些数？</h2>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！% 10 是 0 到 9，加 5 是 5 到 14。"><i>1</i>5 到 14</button>
+    <button type="button" data-fb="% 10 最大是 9，不是 10。"><i>2</i>5 到 15</button>
+    <button type="button" data-fb="加了 5，最小是 5。"><i>3</i>0 到 14</button>
+    <button type="button" data-fb="那是 rand() % 10 + 1。"><i>4</i>1 到 10</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- srand -->
+<section class="slide lay-columns" aria-label="srand(time(0))" data-steps="3" data-at="3" data-chapter="每次不一样">
+  <h2 class="t">每次都一样？srand(time(0))</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:34px"><div class="tab">main 里（开头还要 #include &lt;ctime&gt;）</div>
+<pre class="code">srand(time(0));
+for (int i = 0; i &lt; 5; i++) {
+    cout &lt;&lt; rand() % 6 + 1 &lt;&lt; " ";
+}
+cout &lt;&lt; endl;</pre></div></div>
+    <div><h3>运行两次</h3><p class="res step s3" style="font-size:40px">五个点数不一样了</p>
+      <div class="turns">
+        <p class="say only1">rand() 像一本写好的数字书，每次运行都从第一页翻，所以每次一样。</p>
+        <p class="say only2">srand(time(0)); 按现在的时间（秒）翻到不同的页。time 在 ctime 里。同一秒里连着运行两次，还会一样。</p>
+        <p class="say step s3">main 开头写一次就够。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code="#include &lt;iostream&gt;&#10;#include &lt;cstdlib&gt;&#10;#include &lt;ctime&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    srand(time(0));&#10;    for (int i = 0; i &lt; 5; i++) {&#10;        cout &lt;&lt; rand() % 6 + 1 &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 运行两次</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- review lesson 33 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 33 课">
+  <h2 class="t r">回顾第 33 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main 里（图纸是第 33 课的 Pet）</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    string getName() {&#10;        return name;&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;    string toString() {&#10;        if (food == 0) {&#10;            return name + &quot; (hungry)&quot;;&#10;        }&#10;        if (food == 10) {&#10;            return name + &quot; (full)&quot;;&#10;        }&#10;        return name + &quot; (fed)&quot;;&#10;    }&#10;};&#10;&#10;int main() {&#10;    Pet a(&quot;Mimi&quot;);&#10;    Pet p = a;&#10;    p.eat(4);&#10;    a.eat(1);&#10;    cout &lt;&lt; a.getFood() &lt;&lt; &quot; &quot;;&#10;    cout &lt;&lt; p.getFood() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">Pet a("Mimi");
+Pet p = a;
+p.eat(4);
+a.eat(1);
+cout &lt;&lt; a.getFood() &lt;&lt; " ";
+cout &lt;&lt; p.getFood() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！p 是照 a 抄出来的另一只，各吃各的。"><i>1</i>1 4</button>
+    <button type="button" data-fb="Pet p = a; 是抄出新的一只，不是同一只。"><i>2</i>5 5</button>
+    <button type="button" data-fb="p 自己吃了 4。"><i>3</i>1 1</button>
+    <button type="button" data-fb="a 吃的是 1，p 吃的是 4。"><i>4</i>4 1</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- worked example: 600 rolls -->
+<section class="slide lay-columns" aria-label="例题：掷 600 次" data-steps="3" data-at="3" data-chapter="掷骰子">
+  <h2 class="t">例题：掷 600 次，各几次？</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">main 里</div>
+<pre class="code">srand(time(0));
+int cnt[7] = {};
+for (int i = 0; i &lt; 600; i++) {
+    cnt[rand() % 6 + 1]++;
+}
+for (int k = 1; k &lt;= 6; k++) {
+    cout &lt;&lt; k &lt;&lt; ": " &lt;&lt; cnt[k] &lt;&lt; endl;
+}</pre></div></div>
+    <div><h3>屏幕上（每次不一样）</h3><p class="res step s3" style="font-size:40px">每种大约 100 次<br>加起来 600</p>
+      <div class="turns">
+        <p class="say only1">cnt[1] 到 cnt[6] 各记一种点数，cnt[0] 不用（第 12 课的数组）。</p>
+        <p class="say only2">掷出几，就给那一格加 1：cnt[rand() % 6 + 1]++。</p>
+        <p class="say step s3">六种差不多一样多，每次运行都不一样，加起来一定是 600。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code="#include &lt;iostream&gt;&#10;#include &lt;cstdlib&gt;&#10;#include &lt;ctime&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    srand(time(0));&#10;    int cnt[7] = {};&#10;    for (int i = 0; i &lt; 600; i++) {&#10;        cnt[rand() % 6 + 1]++;&#10;    }&#10;    for (int k = 1; k &lt;= 6; k++) {&#10;        cout &lt;&lt; k &lt;&lt; &quot;: &quot; &lt;&lt; cnt[k] &lt;&lt; endl;&#10;    }&#10;    return 0;&#10;}&#10;">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- worked example: guess -->
+<section class="slide lay-columns" aria-label="例题：猜数" data-steps="4" data-at="4" data-chapter="猜数">
+  <h2 class="t">例题：猜数，先用固定的数</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">guess.cpp</div>
+<pre class="code" data-file="solutions/01_guess.cpp" data-lines="7-17" style="counter-reset:ln 6"></pre></div></div>
+    <div><h3>秘密数先从输入读</h3><pre style="font-size:34px">int secret = 0;
+cin &gt;&gt; secret;</pre><p class="res step s4" style="font-size:36px">输入 37、50、25、37<br>Too big<br>Too small<br>Got it in 3</p>
+      <div class="turns">
+        <p class="say only1">秘密数先用输入代替。随机的数每次不一样，写错了也看不出来。</p>
+        <p class="say only2">while 一直猜，猜中才停（第 7 课）。</p>
+        <p class="say only3">大了、小了各说一句，tries 记猜了几次。</p>
+        <p class="say step s4">第一个 37 是秘密数，后面三个是猜的。</p>
+      </div>
+      <div class="go"><a class="ide step s4" data-code-file="solutions/01_guess.cpp">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- switch to rand -->
+<section class="slide dark lay-predict" aria-label="最后一步：换成随机的" data-steps="2" data-at="2">
+  <h2 class="t">最后一步：换成随机的</h2>
+  <div class="editor "><div class="tab">guess.cpp 的 main 开头</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;cstdlib&gt;&#10;#include &lt;ctime&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    srand(time(0));&#10;    int secret = rand() % 100 + 1;&#10;    int guess = 0, tries = 0;&#10;    while (guess != secret) {&#10;        cin &gt;&gt; guess;&#10;        tries++;&#10;        if (guess &gt; secret) {&#10;            cout &lt;&lt; &quot;Too big&quot; &lt;&lt; endl;&#10;        } else if (guess &lt; secret) {&#10;            cout &lt;&lt; &quot;Too small&quot; &lt;&lt; endl;&#10;        }&#10;    }&#10;    cout &lt;&lt; &quot;Got it in &quot; &lt;&lt; tries &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 6">srand(time(0));
+int secret = rand() % 100 + 1;</pre></div>
+  <div class="turns">
+    <p class="say only1">程序已经写对了。把读秘密数的两行换成这两行，别的都不动。</p>
+    <p class="say step s2">秘密数是 rand() % 100 + 1，每次玩都不一样。<br>在 IDE 里一个一个打字猜，猜中以后程序才停。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 玩一次</a>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="石头剪刀布" data-chapter="动手">
+  <div class="band r"><b>动手<br>改一改</b><span>先用固定的数写对，再把电脑那个换成 rand() % 3。</span></div>
+  <div class="turn">
+    <h2 class="r d1">石头剪刀布</h2>
+    <p class="say r d1">0 是石头，1 是剪刀，2 是布。输入你出的和电脑出的两个数，输出 You win、You lose 或 Draw。</p>
+    <div class="sheet r d2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px"><div><small>输入 0 1</small><pre>You win</pre></div><div><small>输入 0 2</small><pre>You lose</pre></div><div><small>输入 1 1</small><pre>Draw</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/03_rps.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+  <h2 class="t r">易错点</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:600px;--mid:560px">
+    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:38px">循环里写 srand(time(0));</code><b style="font-size:38px">main 开头写一次</b><span>一秒里时间不变，每次翻回同一页，五个点数一样</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:38px">srand(0);</code><b style="font-size:38px">srand(time(0));</b><span>种子是定好的数，每次运行还是一样</span></div>
+    <div class="r d3" style="padding:26px 0 28px"><code style="font-size:38px">rand() % 6</code><b style="font-size:38px">rand() % 6 + 1</b><span>只有 0 到 5</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：掷不出 6">
+  <h2 class="t r">找错：怎么从来掷不出 6？</h2>
+  <div class="editor r d1"><div class="tab">dice.cpp（只阅读）</div>
+<pre class="code pick" data-bug="3" data-yes="找到了！骰子有 6 种点数，要 % 6，余数 0 到 5，加 1 才是 1 到 6。% 5 只有 1 到 5，永远掷不出 6。" data-no="这一行没问题。想一想：骰子有几种点数？"><span class="ln"><span class="k">int</span> r[<span class="m">4</span>] = {<span class="m">5</span>, <span class="m">11</span>, <span class="m">17</span>, <span class="m">23</span>};</span><span class="ln"><span class="k">for</span> (<span class="k">int</span> i = <span class="m">0</span>; i &lt; <span class="m">4</span>; i++) {</span><span class="ln">    cout &lt;&lt; r[i] % <span class="m">5</span> + <span class="m">1</span> &lt;&lt; <span class="s">" "</span>;</span><span class="ln">}</span><span class="ln">cout &lt;&lt; endl;</span></pre></div>
+  <p class="say r d2">用固定的数试：按骰子的算法，这四个数都该是 6，屏幕上却是 1 2 3 4。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="两人掷骰子比大小" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">两人掷骰子比大小</h2>
+  <p class="say r d2">输入轮数 n，每轮 A、B 各掷一个骰子，大的赢一轮，一样都不算，最后输出 A 几, B 几。<b>先用固定的数</b>：每轮读两个点数，写对了再换成 rand() % 6 + 1。</p>
+  <div class="slip tilt2 r d3 short" style="width:480px"><small>输入</small><pre style="white-space:pre">3
+6 2
+3 5
+4 4</pre><small>输出</small><pre style="white-space:pre">A 1, B 1</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/04_duel.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>起始程序已经会读 n 和每轮两个点数，a、b 两个数各记 A、B 赢了几轮。</span></p>
+    <p class="step s2"><i>提示 2</i><span>每轮 if (x &gt; y) A 加一，else if (y &gt; x) B 加一，一样就都不加。</span></p>
+    <p class="step s3"><i>提示 3</i><span>写对以后，把读两个点数换成两个 rand() % 6 + 1，main 开头 srand(time(0));。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer C lines 11-15 | 先用定好的数写对，再换成随机。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>不写 srand，为什么每次运行都一样？<em class="step s2">　rand 每次都从同一本数字书的第一页翻。</em></span></p>
+    <p><i>Q2</i><span>rand() % 6 + 1 和 rand() % 7，有什么不同？<em class="step s3">　前者 1 到 6；后者 0 到 6，会有 0，也多一种数。</em></span></p>
+    <p><i>Q3</i><span>想随机抽一个 1 到 40 号的同学，怎么写？<em class="step s4">　rand() % 40 + 1。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code style="font-size:40px">#include &lt;cstdlib&gt;、&lt;ctime&gt;</code><span>rand 和 time 在这里</span></div>
+    <div class="r d1"><code style="font-size:40px">srand(time(0));</code><span>main 开头写一次</span></div>
+    <div class="r d2"><code style="font-size:40px">rand() % 6 + 1</code><span>1 到 6</span></div>
+    <div class="r d2"><code style="font-size:40px">rand() % k + a</code><span>a 到 a + k − 1</span></div>
+    <div class="r d3"><code style="font-size:40px">cin &gt;&gt; secret;</code><span>先用固定的数写对，再换成 rand</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>mt19937</code><span>random 里更均匀的随机数</span></div>
+    <div class="r d2"><code>洗牌</code><span>一排牌随机排：自己一张一张交换</span></div>
+    <div class="r d3"><code>附加课程 7</code><span>map：拿名字查东西</span></div>
+  </div>
+  <p class="say r d3">今天学会让程序掷骰子：先用固定的数写对，再换成 rand。</p>
+  <div class="foot"></div>
+</section>

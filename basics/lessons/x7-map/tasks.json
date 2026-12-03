@@ -1,0 +1,72 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 4,
+    "starter": "starter/01_count.cpp",
+    "solution": "solutions/01_count.cpp",
+    "scope": "先输入 n，再输入 n 个单词",
+    "sample_input": "5\ncat dog cat bird cat\n",
+    "sample_output": "3 1\n",
+    "description": "m[w]++ 数单词，输出 cat、dog 各几次。"
+  },
+  {
+    "id": "A2",
+    "role": "基础例题",
+    "page": 5,
+    "starter": "starter/02_count_all.cpp",
+    "solution": "solutions/02_count_all.cpp",
+    "scope": "先输入 n，再输入 n 个单词",
+    "sample_input": "5\ncat dog cat bird cat\n",
+    "sample_output": "bird 1\ncat 3\ndog 1\n",
+    "description": "数完一对一对拿出来，按名字从小到大。"
+  },
+  {
+    "id": "B",
+    "role": "基础例题",
+    "page": 8,
+    "starter": "starter/03_phone.cpp",
+    "solution": "solutions/03_phone.cpp",
+    "scope": "先输入 n 个“名字 电话”，再输入 k 个要查的名字",
+    "sample_input": "3\nTom 1234\nAnn 5678\nBob 9012\n2\nAnn\nJoe\n",
+    "sample_output": "5678\nNot found\n",
+    "description": "通讯录：先 count 再查。"
+  },
+  {
+    "id": "B2",
+    "role": "学生小改写",
+    "page": 11,
+    "starter": "starter/04_numbers.cpp",
+    "solution": "solutions/04_numbers.cpp",
+    "scope": "先输入 n，再输入 n 个整数",
+    "sample_input": "7\n5 3 5 9 3 5 1\n",
+    "sample_output": "1 1\n3 2\n5 3\n9 1\n",
+    "description": "数字出现几次，键是 int。",
+    "brief": {
+      "title": "数字出现几次",
+      "goal": [
+        "先输入 n，再输入 n 个整数。",
+        "按数从小到大，每行输出“数 次数”。"
+      ],
+      "hint": "键也可以是 int。"
+    }
+  },
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 14,
+    "starter": "starter/05_top.cpp",
+    "solution": "solutions/05_top.cpp",
+    "scope": "先输入 n，再输入 n 个水果名",
+    "sample_input": "6\npear fig pear kiwi fig pear\n",
+    "sample_output": "pear 3\n",
+    "description": "出现最多的那个，一样多取名字靠前的。",
+    "brief": {
+      "title": "出现最多的水果",
+      "goal": [
+        "先输入 n，再输入 n 个水果名。",
+        "输出出现最多的那个和次数；一样多，就输出名字排在前面的。"
+      ]
+    }
+  }
+]
