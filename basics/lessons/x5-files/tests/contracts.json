@@ -1,0 +1,43 @@
+[
+  {
+    "source": "solutions/01_declare.cpp",
+    "input": "tests/01_declare-01.in",
+    "expected": "tests/01_declare-01.out"
+  },
+  {
+    "source": "solutions/02_main.cpp",
+    "input": "tests/02_main-01.in",
+    "expected": "tests/02_main-01.out",
+    "sources": {
+      "budget.h": "tests/budget.h",
+      "budget.cpp": "solutions/02_budget.cpp"
+    }
+  },
+  {
+    "source": "solutions/05_main.cpp",
+    "input": "tests/05_main-01.in",
+    "expected": "tests/05_main-01.out",
+    "sources": {
+      "leap.h": "tests/leap.h",
+      "leap.cpp": "solutions/05_leap.cpp"
+    }
+  },
+  {
+    "source": "solutions/05_main.cpp",
+    "input": "tests/05_main-02.in",
+    "expected": "tests/05_main-02.out",
+    "sources": {
+      "leap.h": "tests/leap.h",
+      "leap.cpp": "solutions/05_leap.cpp"
+    }
+  },
+  {
+    "source": "solutions/05_main.cpp",
+    "input": "tests/05_main-03.in",
+    "expected": "tests/05_main-03.out",
+    "sources": {
+      "leap.h": "tests/leap.h",
+      "leap.cpp": "solutions/05_leap.cpp"
+    }
+  }
+]

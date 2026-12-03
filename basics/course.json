@@ -265,6 +265,9 @@
   {
     "title": "声明、定义和多个文件",
     "stage": "附加课程",
-    "extra": 5
+    "extra": 5,
+    "id": "x5-files",
+    "tag": "EXTRA 05",
+    "structured": true
   }
 ]
