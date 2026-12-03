@@ -1,0 +1,302 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="类（下）" data-chapter="开始">
+  <p class="kicker r"># LESSON 33</p>
+  <div class="cover-row"><b class="r">守规矩</b><div class="wire r d1"><i></i><span>private</span></div><b class="r d2">会介绍</b></div>
+  <p class="headline r d3">类（下）：看好数据，会介绍自己</p>
+  <p class="say r d3">学完你能让宠物的数据只按规矩改，让它交回一句人能看懂的话，还能把一排宠物放进 vector。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="food 怎么成了 -100">
+  <h2 class="t r">food 怎么成了 -100？</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>谁都能改</small><pre>a.food = -100;</pre></div>
+    <div class="slip r d2 long"><small>输出 a</small><pre>Mimi -100</pre></div>
+    <div class="slip tilt r d3 long"><small>想输出一只宠物</small><pre>一个一个写</pre></div>
+  </div>
+  <p class="say r d3">第 32 课的宠物，谁都能直接改 food，改成 -100 也行。想输出一只宠物，每次都得自己把 name、food 一个一个写出来。</p>
+  <p class="say tip r d3">生活里：自动售货机只能投币、按按钮，不能伸手进去拿。先想一想：能不能让宠物只按规矩改，还会说清自己怎么样？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- private -->
+<section class="slide lay-columns" aria-label="private：外面碰不到" data-steps="2" data-at="2" data-chapter="看好数据">
+  <h2 class="t">private：外面碰不到</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">图纸</div>
+<pre class="code">class Pet {
+private:
+    string name;
+    int food;
+public:
+    Pet(string n) {
+        name = n;
+        food = 0;
+    }
+};</pre></div></div>
+    <div><h3>main 里</h3><pre style="font-size:40px">Pet a("Mimi");
+a.food = -100;</pre><p class="res step s2" style="font-size:52px">编译不过</p>
+      <div class="turns">
+        <p class="say only1">private: 下面的盒子，只有图纸里的成员函数能碰；public: 下面的，外面也能用。构造函数放在 public 下面，外面才能造。</p>
+        <p class="say step s2">外面写 a.food，读也不行、改也不行，编译就不过：food 是 private 的。规矩写在图纸里，谁都绕不过去。</p>
+      </div>
+      <div class="go"><a class="ide step s2" data-code="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;};&#10;&#10;int main() {&#10;    Pet a(&quot;Mimi&quot;);&#10;    a.food = -100;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- set and get -->
+<section class="slide lay-columns" aria-label="先检查再改" data-steps="3" data-at="3">
+  <h2 class="t">先检查再改：setFood、getFood</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">图纸里加两个成员函数</div>
+<pre class="code">void setFood(int n) {
+    if (n &gt;= 0 &amp;&amp; n &lt;= 10) {
+        food = n;
+    }
+}
+int getFood() {
+    return food;
+}</pre></div></div>
+    <div><h3>main 里</h3><pre style="font-size:36px">a.setFood(5);
+a.setFood(-3);
+a.setFood(12);
+cout &lt;&lt; a.getFood();</pre><p class="res step s3" style="font-size:52px">5</p>
+      <div class="turns">
+        <p class="say only1">setFood 先检查：0 到 10 才改。5 改了。</p>
+        <p class="say only2">-3、12 不合理，整个不改，还是 5。</p>
+        <p class="say step s3">getFood 把 food 交出来。外面读 food 也用成员函数。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/01_set_get.cpp">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: eat via setFood -->
+<section class="slide dark lay-predict" aria-label="猜一猜：吃多了会怎样" data-steps="2" data-at="2">
+  <h2 class="t">猜一猜：eat 也用 setFood，吃多了会怎样？</h2>
+  <div class="editor "><div class="tab">图纸里加 eat；下面是 main 里</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;};&#10;&#10;int main() {&#10;    Pet a(&quot;Mimi&quot;);&#10;    a.setFood(8);&#10;    a.eat(5);&#10;    a.eat(2);&#10;    cout &lt;&lt; a.getFood() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">void eat(int n) {
+    setFood(food + n);
+}
+Pet a("Mimi");
+a.setFood(8);
+a.eat(5);
+a.eat(2);
+cout &lt;&lt; a.getFood() &lt;&lt; endl;</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 short"><small>屏幕上</small><pre>10</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">成员函数里叫这一只的另一个成员函数，直接写名字：setFood(…)，不用写点。</p>
+    <p class="say step s2">吃 5 要变成 13，超过 10，整个不改，还是 8；再吃 2 是 10。超过 10 是不改，不是改成 10。</p>
+  </div>
+  <a class="ide step s2">▶ 在 IDE 打开</a>
+  <div class="foot"></div>
+</section>
+
+<!-- toString -->
+<section class="slide lay-columns" aria-label="会介绍自己" data-steps="3" data-at="3" data-chapter="介绍自己">
+  <h2 class="t">会介绍自己：toString</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">图纸里再加 toString</div>
+<pre class="code">string toString() {
+    if (food == 0) {
+        return name + " (hungry)";
+    }
+    if (food == 10) {
+        return name + " (full)";
+    }
+    return name + " (fed)";
+}</pre></div></div>
+    <div><h3>输出</h3><pre class="step s2" style="font-size:40px">Mimi (hungry)
+Mimi (fed)
+Mimi (full)</pre>
+      <div class="turns">
+        <p class="say only1">toString 交回一句话，用第 24 课的 + 把名字和括号拼起来。</p>
+        <p class="say only2">main 里 cout &lt;&lt; a.toString() 三次，中间吃 3、吃 7。不用再一个个写盒子。</p>
+        <p class="say step s3">交回的是一句 string，外面想 cout 就 cout，想拼进别的字也行。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/02_to_string.cpp">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- worked example: pet shop -->
+<section class="slide lay-columns" aria-label="例题：宠物店" data-steps="4" data-at="4" data-chapter="一排宠物">
+  <h2 class="t">例题：宠物店</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">main 里接着读、喂（图纸接第 6 页）</div>
+<pre class="code" data-file="solutions/03_shop.cpp" data-lines="48-57" style="counter-reset:ln 47"></pre></div></div>
+    <div><h3>先放进 vector</h3><pre style="font-size:34px">vector&lt;Pet&gt; pets;
+pets.push_back(Pet("Mimi"));</pre>
+      <p class="res step s4" style="font-size:40px">Mimi (full)<br>Qiuqiu (fed)<br>Doudou (hungry)</p>
+      <div class="turns">
+        <p class="say only1">Pet("Mimi") 不起名字就造一只，直接放进 vector，和放数一样。Qiuqiu、Doudou 也这样放。</p>
+        <p class="say only2">名字是 private，外面用 getName() 读。用 for 找到名字对的那一只，要写 pets[j].eat(n)，直接改 vector 里那一只。</p>
+        <p class="say only3">最后再用 for，一只一只 cout pets[j].toString()。图纸里比上一页多一个 getName。</p>
+        <p class="say step s4">输入 4 次：Qiuqiu 2、Mimi 4、Qiuqiu 20、Mimi 6。Qiuqiu 吃 20 超过 10，不改，还是 2。</p>
+      </div>
+      <div class="go"><a class="ide step s4" data-code-file="solutions/03_shop.cpp">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: change one in the row -->
+<section class="slide lay-ask" aria-label="小测：一排宠物里改一只">
+  <h2 class="t r">小测：一排宠物里改一只，输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main 里（图纸接第 4 页）</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;#include &lt;vector&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    string getName() {&#10;        return name;&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;    string toString() {&#10;        if (food == 0) {&#10;            return name + &quot; (hungry)&quot;;&#10;        }&#10;        if (food == 10) {&#10;            return name + &quot; (full)&quot;;&#10;        }&#10;        return name + &quot; (fed)&quot;;&#10;    }&#10;};&#10;&#10;int main() {&#10;    vector&lt;Pet&gt; pets;&#10;    pets.push_back(Pet(&quot;Mimi&quot;));&#10;    pets.push_back(Pet(&quot;Qiuqiu&quot;));&#10;    Pet p = pets[0];&#10;    p.setFood(4);&#10;    pets[1].setFood(p.getFood() * 2);&#10;    cout &lt;&lt; pets[0].getFood() &lt;&lt; &quot; &quot;;&#10;    cout &lt;&lt; pets[1].getFood() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">vector&lt;Pet&gt; pets;
+pets.push_back(Pet("Mimi"));
+pets.push_back(Pet("Qiuqiu"));
+Pet p = pets[0];
+p.setFood(4);
+pets[1].setFood(p.getFood() * 2);
+cout &lt;&lt; pets[0].getFood() &lt;&lt; " ";
+cout &lt;&lt; pets[1].getFood() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！p 是抄出来的，pets[0] 还是 0；4 × 2 = 8。"><i>1</i>0 8</button>
+    <button type="button" data-fb="p 是抄出来的新一只（第 32 课），pets[0] 没动。"><i>2</i>4 8</button>
+    <button type="button" data-fb="p 自己改成了 4，4 × 2 是 8，没超过 10。"><i>3</i>0 0</button>
+    <button type="button" data-fb="pets[1] 用的是 p 的 4，乘 2 是 8。"><i>4</i>4 0</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- your turn -->
+<section class="slide lay-try" aria-label="toString 换成星星" data-chapter="动手">
+  <div class="band r"><b>动手<br>改一改</b><span>和加数一样，s = s + "*" 每转一圈多一颗星。</span></div>
+  <div class="turn">
+    <h2 class="r d1">toString 换成星星</h2>
+    <p class="say r d1">从第 6 页的程序开始，把 toString 改成：名字、一个空格，再加 food 个星。food 是 3 就交回 Mimi ***。</p>
+    <div class="sheet two r d2"><div><small>main 里</small><pre style="font-size:32px">cout &lt;&lt; a.toString() &lt;&lt; endl;
+a.eat(3);
+cout &lt;&lt; a.toString() &lt;&lt; endl;</pre></div><div><small>输出</small><pre style="font-size:32px">Mimi
+Mimi ***</pre></div></div>
+  </div>
+  <a class="ide r d3" data-code-file="starter/04_stars.cpp">▶ 在 IDE 开始改</a>
+</section>
+
+<!-- review lesson 25 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 25 课">
+  <h2 class="t r">回顾第 25 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main 前面是两个函数（图纸接第 6 页）</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    string getName() {&#10;        return name;&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;    string toString() {&#10;        if (food == 0) {&#10;            return name + &quot; (hungry)&quot;;&#10;        }&#10;        if (food == 10) {&#10;            return name + &quot; (full)&quot;;&#10;        }&#10;        return name + &quot; (fed)&quot;;&#10;    }&#10;};&#10;&#10;void feed(Pet p) {&#10;    p.eat(2);&#10;}&#10;&#10;void feedRef(Pet &amp;p) {&#10;    p.eat(2);&#10;}&#10;&#10;int main() {&#10;    Pet a(&quot;Mimi&quot;);&#10;    feed(a);&#10;    feedRef(a);&#10;    feed(a);&#10;    cout &lt;&lt; a.getFood() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">void feed(Pet p) {
+    p.eat(2);
+}
+
+void feedRef(Pet &amp;p) {
+    p.eat(2);
+}
+Pet a("Mimi");
+feed(a);
+feedRef(a);
+feed(a);
+cout &lt;&lt; a.getFood() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！只有 feedRef 带 &amp;，喂的是 a 本身。"><i>1</i>2</button>
+    <button type="button" data-fb="feed 没有 &amp;，交进去的是副本，喂完就扔了。"><i>2</i>6</button>
+    <button type="button" data-fb="feedRef 带 &amp;，喂的就是 a。"><i>3</i>0</button>
+    <button type="button" data-fb="两次 feed 都没有 &amp;。"><i>4</i>4</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="三种常见错误" data-chapter="找错">
+  <h2 class="t r">这节课常见的三种错误</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:560px;--mid:620px">
+    <div class="r d1"><code style="font-size:38px">a.food = 12;</code><b style="font-size:38px">a.setFood(12);</b><span>food 是 private，外面碰不到</span></div>
+    <div class="r d2"><code style="font-size:38px">cout &lt;&lt; a.toString;</code><b style="font-size:38px">cout &lt;&lt; a.toString();</b><span>叫成员函数要加括号</span></div>
+    <div class="r d3"><code style="font-size:38px">n &gt;= 0 || n &lt;= 10</code><b style="font-size:38px">n &gt;= 0 &amp;&amp; n &lt;= 10</b><span>写成 ||，什么数都成立</span></div>
+  </div>
+  <p class="say r d3">前两种编译不过；第三种能运行，setFood(20) 也改进去了。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：-3 也放进去了">
+  <h2 class="t r">找错：-3 怎么也放进去了？</h2>
+  <div class="editor r d1"><div class="tab">pet.cpp 图纸的后半段（只阅读）</div>
+<pre class="code pick" data-bug="2" style="counter-reset:ln 13" data-yes="找到了！检查的是原来的 food，原来的 5 当然合理。要检查的是新来的 n：if (n &gt;= 0 &amp;&amp; n &lt;= 10)，改完输出 5。" data-no="这一行没问题。想一想：setFood 检查的是哪个数？"><span class="ln">    <span class="k">void</span> setFood(<span class="k">int</span> n) {</span><span class="ln">        <span class="k">if</span> (food &gt;= <span class="m">0</span> &amp;&amp; food &lt;= <span class="m">10</span>) {</span><span class="ln">            food = n;</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">    <span class="k">int</span> getFood() {</span><span class="ln">        <span class="k">return</span> food;</span><span class="ln">    }</span><span class="ln">};</span></pre></div>
+  <p class="say r d2">main 里：Pet a("Mimi"); a.setFood(5); a.setFood(-3); 再输出 a.getFood()。<br>-3 不合理，应该还是 5，程序却输出 -3。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="图书馆的书" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">图书馆的书</h2>
+  <p class="say r d2">写图纸 Book，书名和借没借出都放进 private。borrow() 借出、giveBack() 还回来，<b>做不成就交回 false，外面再输出</b> 书名 is already out 或 书名 is already in。getTitle() 交出书名，toString() 交回 Holes: out 或 Holes: in。做完一本一本输出 toString。</p>
+  <div class="slip tilt2 r d3 longest" style="width:560px"><small>输入</small><pre style="white-space:pre">3
+Holes
+Wonder
+Matilda
+3
+borrow Holes
+borrow Holes
+return Matilda</pre><small>输出</small><pre style="white-space:pre">Holes is already out
+Matilda is already in
+Holes: out
+Wonder: in
+Matilda: in</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/05_book.cpp">▶ 在 IDE 开始写</a><p class="say">先自己写，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>构造函数里 title = t; out = false;（第 32 课说得清吗 Q3）。成员函数不能叫 return，所以叫 giveBack；命令里的 return 只是读进来的字。</span></p>
+    <p class="step s2"><i>提示 2</i><span>borrow 先看 out：借出了就 return false;；没借出就改成 true，return true;。giveBack 反过来。外面写 if (!books[j].borrow()) 再输出。</span></p>
+    <p class="step s3"><i>提示 3</i><span>先用 for 读书名，books.push_back(Book(t));。每条命令 cin &gt;&gt; op &gt;&gt; t;，用 for 找 getTitle() == t 的那本。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer C lines 18-24 | 借先看 out，交回成没成；giveBack 反过来。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>food 放进 private 以后，为什么还要写 setFood？<em class="step s2">　检查只写在 setFood 里，谁要改都得走它，不合理的数进不来。</em></span></p>
+    <p><i>Q2</i><span>toString 交回一句话，和 show() 里直接 cout，有什么不同？<em class="step s3">　交回的话，外面想输出、想拼进别的字都行；show() 只能直接输出。</em></span></p>
+    <p><i>Q3</i><span>存钱罐不让存负数，也不让外面直接改 money，怎么改？<em class="step s4">　money 放进 private，put 里先判断 n &gt; 0，再加 getMoney()。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code style="font-size:40px">private:　public:</code><span>只有图纸里能碰；外面也能用</span></div>
+    <div class="r d1"><code style="font-size:40px">void setFood(int n)</code><span>先检查，合理才改</span></div>
+    <div class="r d2"><code style="font-size:40px">int getFood()</code><span>把数交出来</span></div>
+    <div class="r d2"><code style="font-size:40px">string toString()</code><span>交回一句话，外面 cout</span></div>
+    <div class="r d3"><code style="font-size:40px">pets.push_back(Pet("Mimi"));</code><span>造一只，放进 vector</span></div>
+    <div class="r d3"><code style="font-size:40px">bool borrow()</code><span>交回成没成，外面再说话</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>operator&lt;&lt;</code><span>让 cout &lt;&lt; a 直接输出一只宠物</span></div>
+    <div class="r d2"><code>继承</code><span>一张图纸接着另一张画</span></div>
+    <div class="r d3"><code>井字棋</code><span>用类重做：一盘棋是一张图纸 Board，测试会考 get、set 和 toString</span></div>
+  </div>
+  <p class="say r d3">要守规矩的数据，外面只用成员函数；成员函数交回结果，外面再说话。</p>
+  <div class="foot"></div>
+</section>

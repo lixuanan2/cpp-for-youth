@@ -1,0 +1,57 @@
+[
+  {
+    "source": "solutions/01_one_pet.cpp",
+    "input": "tests/01_one_pet-01.in",
+    "expected": "tests/01_one_pet-01.out"
+  },
+  {
+    "source": "solutions/02_eat.cpp",
+    "input": "tests/02_eat-01.in",
+    "expected": "tests/02_eat-01.out"
+  },
+  {
+    "source": "solutions/03_fuller.cpp",
+    "input": "tests/03_fuller-01.in",
+    "expected": "tests/03_fuller-01.out"
+  },
+  {
+    "source": "solutions/03_fuller.cpp",
+    "input": "tests/03_fuller-02.in",
+    "expected": "tests/03_fuller-02.out"
+  },
+  {
+    "source": "solutions/03_fuller.cpp",
+    "input": "tests/03_fuller-03.in",
+    "expected": "tests/03_fuller-03.out"
+  },
+  {
+    "source": "solutions/04_play.cpp",
+    "input": "tests/04_play-01.in",
+    "expected": "tests/04_play-01.out"
+  },
+  {
+    "source": "solutions/05_piggy.cpp",
+    "input": "tests/05_piggy-01.in",
+    "expected": "tests/05_piggy-01.out"
+  },
+  {
+    "source": "solutions/05_piggy.cpp",
+    "input": "tests/05_piggy-02.in",
+    "expected": "tests/05_piggy-02.out"
+  },
+  {
+    "source": "solutions/05_piggy.cpp",
+    "input": "tests/05_piggy-03.in",
+    "expected": "tests/05_piggy-03.out"
+  },
+  {
+    "source": "solutions/05_piggy.cpp",
+    "input": "tests/05_piggy-04.in",
+    "expected": "tests/05_piggy-04.out"
+  },
+  {
+    "source": "solutions/05_piggy.cpp",
+    "input": "tests/05_piggy-05.in",
+    "expected": "tests/05_piggy-05.out"
+  }
+]

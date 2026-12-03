@@ -1,0 +1,52 @@
+[
+  {
+    "source": "solutions/01_set_get.cpp",
+    "input": "tests/01_set_get-01.in",
+    "expected": "tests/01_set_get-01.out"
+  },
+  {
+    "source": "solutions/02_to_string.cpp",
+    "input": "tests/02_to_string-01.in",
+    "expected": "tests/02_to_string-01.out"
+  },
+  {
+    "source": "solutions/03_shop.cpp",
+    "input": "tests/03_shop-01.in",
+    "expected": "tests/03_shop-01.out"
+  },
+  {
+    "source": "solutions/03_shop.cpp",
+    "input": "tests/03_shop-02.in",
+    "expected": "tests/03_shop-02.out"
+  },
+  {
+    "source": "solutions/03_shop.cpp",
+    "input": "tests/03_shop-03.in",
+    "expected": "tests/03_shop-03.out"
+  },
+  {
+    "source": "solutions/04_stars.cpp",
+    "input": "tests/04_stars-01.in",
+    "expected": "tests/04_stars-01.out"
+  },
+  {
+    "source": "solutions/05_book.cpp",
+    "input": "tests/05_book-01.in",
+    "expected": "tests/05_book-01.out"
+  },
+  {
+    "source": "solutions/05_book.cpp",
+    "input": "tests/05_book-02.in",
+    "expected": "tests/05_book-02.out"
+  },
+  {
+    "source": "solutions/05_book.cpp",
+    "input": "tests/05_book-03.in",
+    "expected": "tests/05_book-03.out"
+  },
+  {
+    "source": "solutions/05_book.cpp",
+    "input": "tests/05_book-04.in",
+    "expected": "tests/05_book-04.out"
+  }
+]

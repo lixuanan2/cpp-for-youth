@@ -1,0 +1,103 @@
+[
+  {
+    "page": 2,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\npublic:\n    string name;\n    int food;\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    void eat(int n) {\n        food += n;\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.food = -100;\n    cout << a.name << \" \" << a.food << endl;\n    return 0;\n}\n",
+    "stdout": "Mimi -100\n"
+  },
+  {
+    "page": 3,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.food = -100;\n    return 0;\n}\n",
+    "error": {
+      "gcc": "is private within this context",
+      "clang": "is a private member of 'Pet'"
+    }
+  },
+  {
+    "page": 4,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    int getFood() {\n        return food;\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.setFood(5);\n    a.setFood(-3);\n    a.setFood(12);\n    cout << a.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "5\n"
+  },
+  {
+    "page": 5,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    int getFood() {\n        return food;\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.setFood(8);\n    a.eat(5);\n    a.eat(2);\n    cout << a.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "10\n"
+  },
+  {
+    "page": 6,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    cout << a.toString() << endl;\n    a.eat(3);\n    cout << a.toString() << endl;\n    a.eat(7);\n    cout << a.toString() << endl;\n    return 0;\n}\n",
+    "stdout": "Mimi (hungry)\nMimi (fed)\nMimi (full)\n"
+  },
+  {
+    "page": 7,
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    vector<Pet> pets;\n    pets.push_back(Pet(\"Mimi\"));\n    pets.push_back(Pet(\"Qiuqiu\"));\n    pets.push_back(Pet(\"Doudou\"));\n    int m = pets.size();\n    int k = 0;\n    cin >> k;\n    for (int i = 0; i < k; i++) {\n        string name;\n        int n = 0;\n        cin >> name >> n;\n        for (int j = 0; j < m; j++) {\n            if (pets[j].getName() == name) {\n                pets[j].eat(n);\n            }\n        }\n    }\n    for (int j = 0; j < m; j++) {\n        cout << pets[j].toString() << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "4\nQiuqiu 2\nMimi 4\nQiuqiu 20\nMimi 6\n",
+    "stdout": "Mimi (full)\nQiuqiu (fed)\nDoudou (hungry)\n"
+  },
+  {
+    "page": 7,
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    vector<Pet> pets;\n    pets.push_back(Pet(\"Mimi\"));\n    pets.push_back(Pet(\"Qiuqiu\"));\n    pets.push_back(Pet(\"Doudou\"));\n    int m = pets.size();\n    int k = 0;\n    cin >> k;\n    for (int i = 0; i < k; i++) {\n        string name;\n        int n = 0;\n        cin >> name >> n;\n        for (int j = 0; j < m; j++) {\n            if (pets[j].getName() == name) {\n                pets[j].eat(n);\n            }\n        }\n    }\n    for (int j = 0; j < m; j++) {\n        cout << pets[j].toString() << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "0\n",
+    "stdout": "Mimi (hungry)\nQiuqiu (hungry)\nDoudou (hungry)\n"
+  },
+  {
+    "page": 7,
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    vector<Pet> pets;\n    pets.push_back(Pet(\"Mimi\"));\n    pets.push_back(Pet(\"Qiuqiu\"));\n    pets.push_back(Pet(\"Doudou\"));\n    int m = pets.size();\n    int k = 0;\n    cin >> k;\n    for (int i = 0; i < k; i++) {\n        string name;\n        int n = 0;\n        cin >> name >> n;\n        for (int j = 0; j < m; j++) {\n            if (pets[j].getName() == name) {\n                pets[j].eat(n);\n            }\n        }\n    }\n    for (int j = 0; j < m; j++) {\n        cout << pets[j].toString() << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "2\nDoudou 10\nXiaobai 3\n",
+    "stdout": "Mimi (hungry)\nQiuqiu (hungry)\nDoudou (full)\n"
+  },
+  {
+    "page": 8,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    vector<Pet> pets;\n    pets.push_back(Pet(\"Mimi\"));\n    pets.push_back(Pet(\"Qiuqiu\"));\n    Pet p = pets[0];\n    p.setFood(4);\n    pets[1].setFood(p.getFood() * 2);\n    cout << pets[0].getFood() << \" \";\n    cout << pets[1].getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "0 8\n"
+  },
+  {
+    "page": 10,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nvoid feed(Pet p) {\n    p.eat(2);\n}\n\nvoid feedRef(Pet &p) {\n    p.eat(2);\n}\n\nint main() {\n    Pet a(\"Mimi\");\n    feed(a);\n    feedRef(a);\n    feed(a);\n    cout << a.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "2\n"
+  },
+  {
+    "page": 11,
+    "ide": false,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.food = 12;\n    return 0;\n}\n",
+    "error": {
+      "gcc": "is private within this context",
+      "clang": "is a private member of 'Pet'"
+    }
+  },
+  {
+    "page": 11,
+    "ide": false,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    cout << a.toString << endl;\n    return 0;\n}\n",
+    "error": {
+      "gcc": "invalid use of non-static member function",
+      "clang": "reference to non-static member function must be called"
+    }
+  },
+  {
+    "page": 11,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    void setFood(int n) {\n        if (n >= 0 || n <= 10) {\n            food = n;\n        }\n    }\n    int getFood() {\n        return food;\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.setFood(20);\n    cout << a.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "20\n"
+  },
+  {
+    "page": 12,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    void setFood(int n) {\n        if (food >= 0 && food <= 10) {\n            food = n;\n        }\n    }\n    int getFood() {\n        return food;\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.setFood(5);\n    a.setFood(-3);\n    cout << a.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "-3\n"
+  },
+  {
+    "page": 12,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    int getFood() {\n        return food;\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.setFood(5);\n    a.setFood(-3);\n    a.setFood(12);\n    cout << a.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "5\n"
+  },
+  {
+    "page": 16,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Piggy {\nprivate:\n    int money;\npublic:\n    Piggy() {\n        money = 0;\n    }\n    void put(int n) {\n        if (n > 0) {\n            money += n;\n        }\n    }\n    int getMoney() {\n        return money;\n    }\n};\n\nint main() {\n    Piggy p;\n    p.put(5);\n    p.put(-2);\n    cout << p.getMoney() << endl;\n    return 0;\n}\n",
+    "stdout": "5\n"
+  }
+]
