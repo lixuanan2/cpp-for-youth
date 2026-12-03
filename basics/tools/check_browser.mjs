@@ -200,6 +200,10 @@ const OVERLAP = `(() => {
     return r || {width: 0};
   };
   const out = [], pad = 6;
+  // Nothing may sit on the footer line (lesson name and Ln): a button pushed down by a long text covers it.
+  // The footer's words are drawn by ::before and ::after, so its own box is the line to keep clear.
+  const foot = slide.querySelector('.foot'), f = foot && seen(foot) ? foot.getBoundingClientRect() : {height: 0};
+  if (f.height) for (const p of parts) { const a = shown(p); if (a.width && a.bottom > f.top + pad && a.top < f.bottom - pad) out.push('on the footer: ' + p.textContent.trim().slice(0, 14)); }
   for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
     const a = shown(parts[i]), b = shown(parts[j]);
     if (a.width && b.width && a.left + pad < b.right && b.left + pad < a.right && a.top + pad < b.bottom && b.top + pad < a.bottom)
@@ -304,13 +308,15 @@ const INTERACT = `(async () => {
     dispatchEvent(new Event('afterprint'));
     return [{page: page + 1, filter, waits, printed, cases, raw, slots: slots.length, longest, few: slots.length <= 2}];
   });
-  const before = links[0].href;
+  // Lab links open files, not settings; the settings must reach the other IDE links.
+  const coded = links.find(a => !a.dataset.lab);
+  const before = coded?.href;
   const select = document.querySelector('#ide-fields select');
-  let changed = !select;
-  if (select) {
+  let changed = !select || !coded;
+  if (select && coded) {
     const first = select.value;
     select.value = select.options[1].value; select.onchange();
-    changed = links[0].href !== before;
+    changed = coded.href !== before;
     select.value = first; select.onchange();
   }
   const shell = {};
@@ -320,7 +326,9 @@ const INTERACT = `(async () => {
   show(codePage);
   shell.thumbJump = document.getElementById('counter').textContent.startsWith((codePage + 1) + ' /');
   shell.thumbOn = document.querySelectorAll('.thumb.on').length === 1;
-  shell.ideHasPageCode = Boolean(new URL(document.getElementById('ide-quick').href).searchParams.get(IDE.config.codeParam).trim());
+  // A page whose IDE button opens the lab hands the quick button its files instead of code.
+  const quickUrl = new URL(document.getElementById('ide-quick').href);
+  shell.ideHasPageCode = Boolean((quickUrl.searchParams.get(IDE.config.codeParam) || quickUrl.searchParams.getAll('path').join('')).trim());
   const slider = document.getElementById('slider');
   slider.value = 3; slider.dispatchEvent(new Event('input'));
   shell.slider = document.getElementById('counter').textContent.startsWith('3 /');
@@ -465,7 +473,9 @@ const INTERACT = `(async () => {
   return {
     shell,
     font: [400, 700, 800].every(w => document.fonts.check(w + ' 40px "JetBrains Mono"')),
-    badLinks: links.filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || !new URL(a.href).searchParams.get(IDE.config.codeParam)).length,
+    badLinks: links.filter(a => !a.href.startsWith('https://') || a.target !== '_blank' || (a.dataset.lab
+      ? a.href !== IDE.lab(a.dataset.lab) || new URL(a.href).searchParams.getAll('path').join(' ') !== a.dataset.lab.trim().split(/\\s+/).join(' ')
+      : !new URL(a.href).searchParams.get(IDE.config.codeParam))).length,
     links: links.length, quizzes, picks, gates, live, changed
   };
 })()`;

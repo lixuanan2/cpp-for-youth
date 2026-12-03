@@ -70,11 +70,11 @@
 <section class="slide lay-columns" aria-label="追踪：走完全程" data-steps="5" data-at="5">
   <h2 class="t">接着走：col 又从 1 开始</h2>
   <div class="ledger" style="--key:320px;--mid:660px">
-    <div style="padding:20px 0 22px;grid-template-columns:320px 660px 1fr"><code class="plain">row 是 1</code><b>col 走完 1、2、3</b><span>输出 ***</span></div>
-    <div class="step s2" style="padding:20px 0 22px;grid-template-columns:320px 660px 1fr"><code class="plain">内层结束</code><b>col 是 4，不成立</b><span>换行</span></div>
-    <div class="step s3" style="padding:20px 0 22px;grid-template-columns:320px 660px 1fr"><code class="plain">row 是 2</code><b>col 回到 1，再走一遍</b><span>输出 ***</span></div>
-    <div class="step s4" style="padding:20px 0 22px;grid-template-columns:320px 660px 1fr"><code class="plain">内层结束</code><b>col 是 4，不成立</b><span>换行</span></div>
-    <div class="step s5" style="padding:20px 0 22px;grid-template-columns:320px 660px 1fr"><code class="plain">row 是 3</code><b>3 &lt;= 2 不成立</b><span>外层结束</span></div>
+    <div style="padding:14px 0 16px;grid-template-columns:320px 660px 1fr"><code class="plain">row 是 1</code><b>col 走完 1、2、3</b><span>输出 ***</span></div>
+    <div class="step s2" style="padding:14px 0 16px;grid-template-columns:320px 660px 1fr"><code class="plain">内层结束</code><b>col 是 4，不成立</b><span>换行</span></div>
+    <div class="step s3" style="padding:14px 0 16px;grid-template-columns:320px 660px 1fr"><code class="plain">row 是 2</code><b>col 回到 1，再走一遍</b><span>输出 ***</span></div>
+    <div class="step s4" style="padding:14px 0 16px;grid-template-columns:320px 660px 1fr"><code class="plain">内层结束</code><b>col 是 4，不成立</b><span>换行</span></div>
+    <div class="step s5" style="padding:14px 0 16px;grid-template-columns:320px 660px 1fr"><code class="plain">row 是 3</code><b>3 &lt;= 2 不成立</b><span>外层结束</span></div>
   </div>
   <p class="say step s5">外层走一轮，内层就从头到尾走完一整遍。<br>每次走到第 8 行，int col = 1 都会重新运行，所以 col 能回到 1。</p>
   <div class="foot"></div>
