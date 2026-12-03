@@ -1094,7 +1094,7 @@ dialog p{color:var(--muted);font-size:15px}
   <div class="hints qa">
     <p><i>Q1</i><span>读到 0 才停的题，为什么用 vector 比 int a[100] 好？<em class="step s2" style="display:block">事先不知道有几个；vector 来一个放一个，不怕多，也不用先猜大小。</em></span></p>
     <p><i>Q2</i><span>v 是空的，v.push_back(3) 和 v[0] = 3 有什么不同？<em class="step s3" style="display:block">push_back 长出新位置放进去；v[0] 那一格还不存在，越界了。</em></span></p>
-    <p><i>Q3</i><span>读到 0 停，输出读到的数里最大的，怎么写？<em class="step s4" style="display:block">先都放进 v，再让 v[0] 上台，从 i = 1 比到 v.size() - 1。</em></span></p>
+    <p><i>Q3</i><span>读到 0 停（第一个数不是 0），输出读到的数里最大的，怎么写？<em class="step s4" style="display:block">先都放进 v，再让 v[0] 上台，从 i = 1 比到 v.size() - 1。</em></span></p>
   </div>
   <p class="say only1">先自己说一说，再翻下一步看答案。</p>
   <div class="foot"></div>

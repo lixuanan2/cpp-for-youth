@@ -1,0 +1,96 @@
+[
+  {
+    "page": 3,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    map<string, int> m;\n    m[\"cat\"] = 3;\n    cout << m[\"cat\"] << \" \" << m[\"dog\"] << endl;\n    cout << m.size() << endl;\n    return 0;\n}\n",
+    "stdout": "3 0\n2\n"
+  },
+  {
+    "page": 4,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, int> m;\n    for (int i = 0; i < n; i++) {\n        string w;\n        cin >> w;\n        m[w]++;\n    }\n    cout << m[\"cat\"] << \" \" << m[\"dog\"] << endl;\n    return 0;\n}\n",
+    "stdin": "5\ncat dog cat bird cat\n",
+    "stdout": "3 1\n"
+  },
+  {
+    "page": 5,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, int> m;\n    for (int i = 0; i < n; i++) {\n        string w;\n        cin >> w;\n        m[w]++;\n    }\n    for (auto p : m) {\n        cout << p.first << \" \" << p.second << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "5\ncat dog cat bird cat\n",
+    "stdout": "bird 1\ncat 3\ndog 1\n"
+  },
+  {
+    "page": 5,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, int> m;\n    for (int i = 0; i < n; i++) {\n        string w;\n        cin >> w;\n        m[w]++;\n    }\n    for (auto p : m) {\n        cout << p.first << \" \" << p.second << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "1\nzoo\n",
+    "stdout": "zoo 1\n"
+  },
+  {
+    "page": 5,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, int> m;\n    for (int i = 0; i < n; i++) {\n        string w;\n        cin >> w;\n        m[w]++;\n    }\n    for (auto p : m) {\n        cout << p.first << \" \" << p.second << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "3\nb a b\n",
+    "stdout": "a 1\nb 2\n"
+  },
+  {
+    "page": 6,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    map<string, int> m;\n    m[\"cat\"] = 3;\n    if (m[\"dog\"] == 0) {\n        cout << \"no dog\" << endl;\n    }\n    cout << m.size() << endl;\n    return 0;\n}\n",
+    "stdout": "no dog\n2\n"
+  },
+  {
+    "page": 7,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    map<string, int> m;\n    m[\"cat\"] = 3;\n    cout << m.count(\"cat\") << \" \" << m.count(\"dog\") << endl;\n    cout << m.size() << endl;\n    return 0;\n}\n",
+    "stdout": "1 0\n1\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, string> book;\n    for (int i = 0; i < n; i++) {\n        string name, phone;\n        cin >> name >> phone;\n        book[name] = phone;\n    }\n    int k = 0;\n    cin >> k;\n    for (int i = 0; i < k; i++) {\n        string name;\n        cin >> name;\n        if (book.count(name) == 1) {\n            cout << book[name] << endl;\n        } else {\n            cout << \"Not found\" << endl;\n        }\n    }\n    return 0;\n}\n",
+    "stdin": "3\nTom 1234\nAnn 5678\nBob 9012\n2\nAnn\nJoe\n",
+    "stdout": "5678\nNot found\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, string> book;\n    for (int i = 0; i < n; i++) {\n        string name, phone;\n        cin >> name >> phone;\n        book[name] = phone;\n    }\n    int k = 0;\n    cin >> k;\n    for (int i = 0; i < k; i++) {\n        string name;\n        cin >> name;\n        if (book.count(name) == 1) {\n            cout << book[name] << endl;\n        } else {\n            cout << \"Not found\" << endl;\n        }\n    }\n    return 0;\n}\n",
+    "stdin": "1\nTom 1234\n1\nTom\n",
+    "stdout": "1234\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, string> book;\n    for (int i = 0; i < n; i++) {\n        string name, phone;\n        cin >> name >> phone;\n        book[name] = phone;\n    }\n    int k = 0;\n    cin >> k;\n    for (int i = 0; i < k; i++) {\n        string name;\n        cin >> name;\n        if (book.count(name) == 1) {\n            cout << book[name] << endl;\n        } else {\n            cout << \"Not found\" << endl;\n        }\n    }\n    return 0;\n}\n",
+    "stdin": "2\nTom 1111\nTom 2222\n1\nTom\n",
+    "stdout": "2222\n"
+  },
+  {
+    "page": 9,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    map<string, string> book;\n    book[\"Tom\"] = \"1111\";\n    book[\"Tom\"] = \"2222\";\n    cout << book[\"Tom\"] << \" \";\n    cout << book.size() << endl;\n    return 0;\n}\n",
+    "stdout": "2222 1\n"
+  },
+  {
+    "page": 10,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    vector<Pet> pets;\n    pets.push_back(Pet(\"Mimi\"));\n    pets.push_back(Pet(\"Qiuqiu\"));\n    pets.push_back(Pet(\"Doudou\"));\n    string who[3] = {\"Qiuqiu\", \"Mimi\", \"Qiuqiu\"};\n    int n[3] = {6, 10, 4};\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            if (pets[j].getName() == who[i]) {\n                pets[j].eat(n[i]);\n            }\n        }\n    }\n    cout << pets[0].toString() << endl;\n    cout << pets[1].toString() << endl;\n    return 0;\n}\n",
+    "stdout": "Mimi (full)\nQiuqiu (full)\n"
+  },
+  {
+    "page": 12,
+    "ide": false,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, int> m;\n    for (int i = 0; i < n; i++) {\n        string w;\n        cin >> w;\n        m[w]++;\n    }\n    for (auto p : m) {\n        cout << p.first << \" \" << p.second << endl;\n    }\n    return 0;\n}\n",
+    "error": {
+      "gcc": "error:",
+      "clang": "no template named 'map'"
+    }
+  },
+  {
+    "page": 13,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    map<string, int> m;\n    for (int i = 0; i < n; i++) {\n        string w;\n        cin >> w;\n        m[w] = 1;\n    }\n    for (auto p : m) {\n        cout << p.first << \" \" << p.second << endl;\n    }\n    return 0;\n}\n",
+    "stdin": "5\ncat dog cat bird cat\n",
+    "stdout": "bird 1\ncat 1\ndog 1\n"
+  },
+  {
+    "page": 17,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    map<string, int> m;\n    m[\"cat\"] = 3;\n    m[\"dog\"] = 1;\n    m.erase(\"cat\");\n    cout << m.size() << \" \" << m.count(\"cat\") << endl;\n    return 0;\n}\n",
+    "stdout": "1 0\n"
+  }
+]

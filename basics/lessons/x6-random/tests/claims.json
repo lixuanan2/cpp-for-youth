@@ -1,0 +1,73 @@
+[
+  {
+    "page": 3,
+    "ide": true,
+    "code": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nint main() {\n    cout << rand() << endl;\n    cout << rand() << endl;\n    cout << rand() << endl;\n    return 0;\n}\n"
+  },
+  {
+    "page": 4,
+    "ide": true,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r[5] = {0, 5, 6, 17, 22};\n    for (int i = 0; i < 5; i++) {\n        cout << r[i] % 6 + 1 << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+    "stdout": "1 6 1 6 5 \n"
+  },
+  {
+    "page": 5,
+    "code": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nint main() {\n    int lo = 100, hi = 0;\n    for (int i = 0; i < 10000; i++) {\n        int x = rand() % 10 + 5;\n        if (x < lo) {\n            lo = x;\n        }\n        if (x > hi) {\n            hi = x;\n        }\n    }\n    cout << lo << \" \" << hi << endl;\n    return 0;\n}\n",
+    "stdout": "5 14\n"
+  },
+  {
+    "page": 6,
+    "ide": true,
+    "code": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nint main() {\n    srand(time(0));\n    for (int i = 0; i < 5; i++) {\n        cout << rand() % 6 + 1 << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n"
+  },
+  {
+    "page": 7,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    string getName() {\n        return name;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n    string toString() {\n        if (food == 0) {\n            return name + \" (hungry)\";\n        }\n        if (food == 10) {\n            return name + \" (full)\";\n        }\n        return name + \" (fed)\";\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    Pet p = a;\n    p.eat(4);\n    a.eat(1);\n    cout << a.getFood() << \" \";\n    cout << p.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "1 4\n"
+  },
+  {
+    "page": 8,
+    "ide": true,
+    "code": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nint main() {\n    srand(time(0));\n    int cnt[7] = {};\n    for (int i = 0; i < 600; i++) {\n        cnt[rand() % 6 + 1]++;\n    }\n    for (int k = 1; k <= 6; k++) {\n        cout << k << \": \" << cnt[k] << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+    "page": 8,
+    "code": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nint main() {\n    int cnt[7] = {};\n    for (int i = 0; i < 600; i++) {\n        cnt[rand() % 6 + 1]++;\n    }\n    int total = 0, seen = 0;\n    for (int k = 1; k <= 6; k++) {\n        total += cnt[k];\n        if (cnt[k] > 0) {\n            seen++;\n        }\n    }\n    cout << total << \" \" << seen << endl;\n    return 0;\n}\n",
+    "stdout": "600 6\n"
+  },
+  {
+    "page": 9,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int secret = 0;\n    cin >> secret;\n    int guess = 0, tries = 0;\n    while (guess != secret) {\n        cin >> guess;\n        tries++;\n        if (guess > secret) {\n            cout << \"Too big\" << endl;\n        } else if (guess < secret) {\n            cout << \"Too small\" << endl;\n        }\n    }\n    cout << \"Got it in \" << tries << endl;\n    return 0;\n}\n",
+    "stdin": "37\n50\n25\n37\n",
+    "stdout": "Too big\nToo small\nGot it in 3\n"
+  },
+  {
+    "page": 9,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int secret = 0;\n    cin >> secret;\n    int guess = 0, tries = 0;\n    while (guess != secret) {\n        cin >> guess;\n        tries++;\n        if (guess > secret) {\n            cout << \"Too big\" << endl;\n        } else if (guess < secret) {\n            cout << \"Too small\" << endl;\n        }\n    }\n    cout << \"Got it in \" << tries << endl;\n    return 0;\n}\n",
+    "stdin": "8\n8\n",
+    "stdout": "Got it in 1\n"
+  },
+  {
+    "page": 9,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int secret = 0;\n    cin >> secret;\n    int guess = 0, tries = 0;\n    while (guess != secret) {\n        cin >> guess;\n        tries++;\n        if (guess > secret) {\n            cout << \"Too big\" << endl;\n        } else if (guess < secret) {\n            cout << \"Too small\" << endl;\n        }\n    }\n    cout << \"Got it in \" << tries << endl;\n    return 0;\n}\n",
+    "stdin": "100\n50\n75\n88\n94\n97\n99\n100\n",
+    "stdout": "Too small\nToo small\nToo small\nToo small\nToo small\nToo small\nGot it in 7\n"
+  },
+  {
+    "page": 10,
+    "ide": true,
+    "code": "#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nint main() {\n    srand(time(0));\n    int secret = rand() % 100 + 1;\n    int guess = 0, tries = 0;\n    while (guess != secret) {\n        cin >> guess;\n        tries++;\n        if (guess > secret) {\n            cout << \"Too big\" << endl;\n        } else if (guess < secret) {\n            cout << \"Too small\" << endl;\n        }\n    }\n    cout << \"Got it in \" << tries << endl;\n    return 0;\n}\n"
+  },
+  {
+    "page": 13,
+    "ide": true,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r[4] = {5, 11, 17, 23};\n    for (int i = 0; i < 4; i++) {\n        cout << r[i] % 5 + 1 << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+    "stdout": "1 2 3 4 \n"
+  },
+  {
+    "page": 13,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int r[4] = {5, 11, 17, 23};\n    for (int i = 0; i < 4; i++) {\n        cout << r[i] % 6 + 1 << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+    "stdout": "6 6 6 6 \n"
+  }
+]
