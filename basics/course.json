@@ -217,12 +217,18 @@
     "structured": true
   },
   {
+    "id": "32-classes",
+    "tag": "LESSON 32",
     "title": "类（上）",
-    "stage": "更大的程序"
+    "stage": "更大的程序",
+    "structured": true
   },
   {
+    "id": "33-classes-2",
+    "tag": "LESSON 33",
     "title": "类（下）",
-    "stage": "更大的程序"
+    "stage": "更大的程序",
+    "structured": true
   },
   {
     "title": "小数和数学函数",

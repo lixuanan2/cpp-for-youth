@@ -1,0 +1,51 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 7,
+    "starter": "starter/03_shop.cpp",
+    "solution": "solutions/03_shop.cpp",
+    "scope": "第一行喂几次，下面每行一个名字和一个整数份数",
+    "sample_input": "4\nQiuqiu 2\nMimi 4\nQiuqiu 20\nMimi 6\n",
+    "sample_output": "Mimi (full)\nQiuqiu (fed)\nDoudou (hungry)\n",
+    "description": "一排宠物放进 vector，按名字找到那一只喂，最后都介绍自己。"
+  },
+  {
+    "id": "B2",
+    "role": "学生小改写",
+    "page": 9,
+    "starter": "starter/04_stars.cpp",
+    "solution": "solutions/04_stars.cpp",
+    "scope": "没有输入",
+    "sample_input": "",
+    "sample_output": "Mimi \nMimi ***\n",
+    "description": "toString 改成名字加 food 个星。",
+    "brief": {
+      "title": "toString 换成星星",
+      "goal": [
+        "把 toString 改成：名字、一个空格，再加 food 个星。",
+        "food 是 3 就交回 Mimi ***。"
+      ],
+      "hint": "和加数一样，每转一圈多一颗星。"
+    }
+  },
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 13,
+    "starter": "starter/05_book.cpp",
+    "solution": "solutions/05_book.cpp",
+    "scope": "第一行几本书，下面一行一个书名（一个词）；再一行几条命令，下面每行 borrow 或 return 加书名",
+    "sample_input": "3\nHoles\nWonder\nMatilda\n3\nborrow Holes\nborrow Holes\nreturn Matilda\n",
+    "sample_output": "Holes is already out\nMatilda is already in\nHoles: out\nWonder: in\nMatilda: in\n",
+    "description": "图书的图纸 Book，borrow、giveBack 交回 true 或 false。",
+    "brief": {
+      "title": "图书馆的书",
+      "goal": [
+        "写图纸 Book，书名和借没借出都放进 private。",
+        "borrow() 借出、giveBack() 还回来，做不成就交回 false，外面再输出 书名 is already out 或 书名 is already in。",
+        "getTitle() 交出书名，toString() 交回 Holes: out 或 Holes: in。做完一本一本输出 toString。"
+      ]
+    }
+  }
+]

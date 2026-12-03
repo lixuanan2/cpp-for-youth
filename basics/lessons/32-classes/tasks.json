@@ -1,0 +1,52 @@
+[
+  {
+    "id": "A",
+    "role": "基础例题",
+    "page": 8,
+    "starter": "starter/03_fuller.cpp",
+    "solution": "solutions/03_fuller.cpp",
+    "scope": "三行，每行两个整数：Mimi 吃几份、Qiuqiu 吃几份",
+    "sample_input": "2 1\n0 3\n1 1\n",
+    "sample_output": "Qiuqiu is fuller\n",
+    "description": "一张图纸造两只宠物，各喂各的，比谁更饱。"
+  },
+  {
+    "id": "B2",
+    "role": "学生小改写",
+    "page": 10,
+    "starter": "starter/04_play.cpp",
+    "solution": "solutions/04_play.cpp",
+    "scope": "没有输入",
+    "sample_input": "",
+    "sample_output": "Mimi had fun\nMimi is too hungry to play\n",
+    "description": "图纸里加成员函数 play，交回一句话。",
+    "brief": {
+      "title": "加一个 play",
+      "goal": [
+        "在图纸里加成员函数 string play()：吃过东西（food 大于 0）就少一份，交回 Mimi had fun；",
+        "没吃过就交回 Mimi is too hungry to play。main 里吃 1 份，再输出两次 play 交回的话。"
+      ],
+      "hint": "成员函数交回一句话，外面 cout。"
+    }
+  },
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 14,
+    "starter": "starter/05_piggy.cpp",
+    "solution": "solutions/05_piggy.cpp",
+    "scope": "第一行命令条数，下面每行 put 或 take 加一个正整数",
+    "sample_input": "4\nput 10\ntake 3\ntake 20\nput 5\n",
+    "sample_output": "Not enough, only 7\nLeft 12\n",
+    "description": "存钱罐的图纸 Piggy，take 交回 true 或 false。",
+    "brief": {
+      "title": "存钱罐",
+      "goal": [
+        "写一张存钱罐的图纸 Piggy：造的时候里面 0 元；put(n) 存 n 元；",
+        "take(n) 取 n 元，钱够才取，交回 true；不够就不取，交回 false。",
+        "第一行输入几条命令，下面每行一条：put 10 或 take 3。",
+        "取不到就输出 Not enough, only 几，做完输出 Left 几。"
+      ]
+    }
+  }
+]
