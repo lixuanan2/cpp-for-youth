@@ -907,7 +907,7 @@ dialog p{color:var(--muted);font-size:15px}
       <div class="turns">
         <p class="say only1">rand() 交回一个说不准的整数。它在 cstdlib 里，开头要加 #include &lt;cstdlib&gt;。</p>
         <p class="say only2">三个数各不一样，可能是 0，也可能到十几亿。每台电脑出的也可能不一样。</p>
-        <p class="say step s3">再运行一次，还是那三个。为什么？下下页讲。</p>
+        <p class="say step s3">再运行一次，还是那三个。为什么？第 6 页讲。</p>
       </div>
       <div class="go"><a class="ide step s3" data-code="#include &lt;iostream&gt;&#10;#include &lt;cstdlib&gt;&#10;#include &lt;ctime&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; rand() &lt;&lt; endl;&#10;    cout &lt;&lt; rand() &lt;&lt; endl;&#10;    cout &lt;&lt; rand() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;">▶ 在 IDE 运行两次</a></div></div>
   </div>
@@ -917,12 +917,11 @@ dialog p{color:var(--muted);font-size:15px}
 <!-- one to six -->
 <section id="page-4" data-ide="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int main() {&#10;    int r[5] = {0, 5, 6, 17, 22};&#10;    for (int i = 0; i &lt; 5; i++) {&#10;        cout &lt;&lt; r[i] % 6 + 1 &lt;&lt; &quot; &quot;;&#10;    }&#10;    cout &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" class="slide lay-columns" aria-label="变成 1 到 6" data-steps="3" data-at="3">
   <h2 class="t">变成 1 到 6：rand() % 6 + 1</h2>
-  <div class="ledger" style="--key:420px;--mid:420px">
-    <div class="r d1" style="padding:12px 0 14px"><code style="font-size:36px">r</code><b style="font-size:36px">r % 6</b><span style="font:700 36px var(--code)">r % 6 + 1</span></div>
-    <div class="step" style="padding:12px 0 14px"><code style="font-size:36px">0</code><b style="font-size:36px">0</b><span style="font:700 36px var(--code)">1</span></div>
-    <div class="step" style="padding:12px 0 14px"><code style="font-size:36px">5</code><b style="font-size:36px">5</b><span style="font:700 36px var(--code)">6</span></div>
-    <div class="step s2" style="padding:12px 0 14px"><code style="font-size:36px">6</code><b style="font-size:36px">0</b><span style="font:700 36px var(--code)">1</span></div>
-    <div class="step s2" style="padding:12px 0 14px"><code style="font-size:36px">17</code><b style="font-size:36px">5</b><span style="font:700 36px var(--code)">6</span></div>
+  <div class="sheet3" style="--key:520px">
+    <div class="step"><code style="font-size:40px">r 是 0</code><span>0 % 6 是 0，+ 1 是 1</span></div>
+    <div class="step"><code style="font-size:40px">r 是 5</code><span>5 % 6 是 5，+ 1 是 6</span></div>
+    <div class="step s2"><code style="font-size:40px">r 是 6</code><span>6 % 6 是 0，+ 1 是 1</span></div>
+    <div class="step s2"><code style="font-size:40px">r 是 17</code><span>17 % 6 是 5，+ 1 是 6</span></div>
   </div>
   <div class="turns">
     <p class="say only1">先用固定的数算一遍。% 6 是除以 6 的余数（第 8 课），只有 0 到 5。</p>

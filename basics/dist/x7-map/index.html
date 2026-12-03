@@ -1051,8 +1051,8 @@ book[name] = phone;</pre><p class="res step s4" style="font-size:36px">存 Tom�
   <h2 class="t r">易错点</h2>
   <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
   <div class="ledger" style="--key:600px;--mid:560px">
-    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:38px">没有 #include &lt;map&gt;</code><b style="font-size:38px">#include &lt;map&gt;</b><span>map 在 map 里，编译不过</span></div>
-    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:38px">if (m["dog"] &gt; 0)</code><b style="font-size:38px">if (m.count("dog") == 1)</b><span>只看有没有，[] 一查就放进去一个 0</span></div>
+    <div class="r d1" style="padding:26px 0 28px"><code style="font-size:38px">没有 #include &lt;map&gt;</code><b style="font-size:38px">#include &lt;map&gt;</b><span>少了就编译不过</span></div>
+    <div class="r d2" style="padding:26px 0 28px"><code style="font-size:38px">if (m["dog"] &gt; 0)</code><b style="font-size:38px">m.count("dog") == 1</b><span>只看有没有，[] 一查就放进去一个 0</span></div>
     <div class="r d3" style="padding:26px 0 28px"><code style="font-size:38px">以为按输入的顺序</code><b style="font-size:38px">按名字从小到大</b><span>map 自己排好了</span></div>
   </div>
   <p class="say r d3">第一种编译不过；后两种能运行，结果悄悄不对。</p>
