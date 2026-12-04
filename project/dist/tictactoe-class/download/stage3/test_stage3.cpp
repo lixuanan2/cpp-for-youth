@@ -35,6 +35,22 @@ int main() {
         check_char(b.winner(), '.', "差一点但没人赢");
     }
     {
+        Board b("......XXX");
+        check_char(b.winner(), 'X', "最下面一横排 X 赢");
+    }
+    {
+        Board b("O..O..O..");
+        check_char(b.winner(), 'O', "左边一竖 0 3 6 O 赢");
+    }
+    {
+        Board b(".X..X..X.");
+        check_char(b.winner(), 'X', "中间一竖 1 4 7 X 赢");
+    }
+    {
+        Board b("..O..O..O");
+        check_char(b.winner(), 'O', "右边一竖 2 5 8 O 赢");
+    }
+    {
         Board b("X...X...X");
         check_char(b.winner(), 'X', "斜线 0 4 8 X 赢");
     }
