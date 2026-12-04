@@ -1,0 +1,127 @@
+[
+  {
+    "page": 2,
+    "ide": false,
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n\nint totalCost(int count, int price) {\n    return count * price;\n}\n",
+    "error": {
+      "gcc": "'totalCost' was not declared in this scope",
+      "clang": "use of undeclared identifier 'totalCost'"
+    }
+  },
+  {
+    "page": 3,
+    "code": "#include <iostream>\nusing namespace std;\n\nint totalCost(int count, int price);\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n\nint totalCost(int count, int price) {\n    return count * price;\n}\n",
+    "stdout": "750\n"
+  },
+  {
+    "page": 4,
+    "ide": true,
+    "code": "#include <iostream>\nusing namespace std;\n\nint totalCost(int a, int b);\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n\nint totalCost(int count, int price) {\n    return count * price;\n}\n",
+    "stdout": "750\n"
+  },
+  {
+    "page": 5,
+    "ide": true,
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Pet {\nprivate:\n    string name;\n    int food;\npublic:\n    Pet(string n) {\n        name = n;\n        food = 0;\n    }\n    int getFood() {\n        return food;\n    }\n    void setFood(int n) {\n        if (n >= 0 && n <= 10) {\n            food = n;\n        }\n    }\n    void eat(int n) {\n        setFood(food + n);\n    }\n};\n\nint main() {\n    Pet a(\"Mimi\");\n    a.setFood(9);\n    a.eat(3);\n    a.eat(1);\n    cout << a.getFood() << endl;\n    return 0;\n}\n",
+    "stdout": "10\n"
+  },
+  {
+    "page": 6,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget.h",
+      "budget.cpp": "solutions/02_budget.cpp"
+    },
+    "stdout": "750\n"
+  },
+  {
+    "page": 7,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget.h",
+      "budget.cpp": "solutions/02_budget.cpp"
+    },
+    "stdout": "750\n"
+  },
+  {
+    "page": 9,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget.h"
+    },
+    "error": {
+      "gcc": "undefined reference to `totalCost(int, int)'",
+      "clang": "totalCost(int, int)"
+    }
+  },
+  {
+    "page": 10,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget.h",
+      "budget.cpp": "tests/budget_off.cpp"
+    },
+    "stdout": "650\n"
+  },
+  {
+    "page": 12,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget_guard.h",
+      "budget.cpp": "solutions/02_budget.cpp"
+    },
+    "stdout": "750\n"
+  },
+  {
+    "page": 13,
+    "code": "#include <iostream>\n#include <budget.h>\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget.h",
+      "budget.cpp": "solutions/02_budget.cpp"
+    },
+    "error": {
+      "gcc": "budget.h: No such file or directory",
+      "clang": "'budget.h' file not found"
+    }
+  },
+  {
+    "page": 13,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget_nosemi.h",
+      "budget.cpp": "solutions/02_budget.cpp"
+    },
+    "error": {
+      "gcc": "error:",
+      "clang": "error:"
+    }
+  },
+  {
+    "page": 13,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(15, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget_def.h",
+      "more.cpp": "tests/more.cpp"
+    },
+    "error": {
+      "gcc": "multiple definition of",
+      "clang": "totalCost(int, int)"
+    }
+  },
+  {
+    "page": 14,
+    "code": "#include <iostream>\n#include \"budget.h\"\nusing namespace std;\n\nint main() {\n    cout << totalCost(3, 50) << endl;\n    return 0;\n}\n",
+    "sources": {
+      "budget.h": "tests/budget.h",
+      "budget.cpp": "tests/budget_bug.cpp"
+    },
+    "stdout": "50\n"
+  },
+  {
+    "page": 17,
+    "ide": true,
+    "code": "#include <iostream>\nusing namespace std;\n\nbool leap(int y) {\n    return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\n}\n\nint main() {\n    int a = 0, b = 0;\n    cin >> a >> b;\n    int count = 0;\n    for (int y = a; y <= b; y++) {\n        if (leap(y)) {\n            count++;\n        }\n    }\n    cout << count << endl;\n    return 0;\n}\n",
+    "stdin": "2000 2024\n",
+    "stdout": "7\n"
+  }
+]

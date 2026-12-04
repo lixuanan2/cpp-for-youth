@@ -1,0 +1,24 @@
+[
+  {
+    "id": "C",
+    "role": "独立迁移",
+    "page": 15,
+    "starter": "starter/05_main.cpp",
+    "solution": "solutions/05_main.cpp",
+    "sources": {
+      "leap.h": "tests/leap.h",
+      "leap.cpp": "solutions/05_leap.cpp"
+    },
+    "scope": "两个年份 a、b，用空格隔开",
+    "sample_input": "2000 2024\n",
+    "sample_output": "7\n",
+    "description": "把闰年拆进 leap.h、leap.cpp 和 main.cpp。",
+    "brief": {
+      "title": "把闰年搬进自己的文件",
+      "goal": [
+        "第 17 课的程序：输入两个年份，输出这两年之间有几个闰年。",
+        "把它拆成 leap.h、leap.cpp、main.cpp 三个文件，在 Wandbox 上一起编译。"
+      ]
+    }
+  }
+]

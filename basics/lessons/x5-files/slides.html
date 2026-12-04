@@ -1,0 +1,298 @@
+<!-- cover -->
+<section class="slide lay-cover" aria-label="声明、定义和多个文件" data-chapter="开始">
+  <p class="kicker r"># EXTRA 05</p>
+  <div class="cover-row"><b class="r">单文件</b><div class="wire r d1"><i></i><span>#include</span></div><b class="r d2">拆几个</b></div>
+  <p class="headline r d3">声明、定义和多个文件</p>
+  <p class="say r d3">学完你能把函数放进自己的文件，几个文件合成一个程序。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- the problem -->
+<section class="slide clay lay-notes" aria-label="函数写在后面就不认识">
+  <h2 class="t r">函数写在 main 后面，怎么就不认识了？</h2>
+  <div class="notes">
+    <div class="slip r d1 long"><small>main 里</small><pre>totalCost(15, 50)</pre></div>
+    <div class="slip r d2 long"><small>main 后面才定义</small><pre>int totalCost(…)</pre></div>
+    <div class="slip tilt r d3 long"><small>结果</small><pre>编译不过</pre></div>
+  </div>
+  <p class="say r d3">第 17 课易错点说过：从上往下编译，用到时要已经见过它。可程序越写越长，几十个函数挤在 main 前面，main 要翻到最下面才找得到。</p>
+  <p class="say tip r d3">生活里：菜单上写着菜名和价钱，怎么做在厨房里。先想一想：能不能先告诉编译器“有这么个函数”，做法放后面？</p>
+  <div class="foot"></div>
+</section>
+
+<!-- declare first -->
+<section class="slide lay-columns" aria-label="先声明，后定义" data-steps="3" data-at="3" data-chapter="声明">
+  <h2 class="t">先声明，后定义</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">budget.cpp（一个文件，cpp.sh 上就行）</div>
+<pre class="code" data-file="solutions/01_declare.cpp" data-lines="4-13" style="counter-reset:ln 3"></pre></div></div>
+    <div><h3>屏幕上</h3><p class="res step s3" style="font-size:60px">750</p>
+      <div class="turns">
+        <p class="say only1">第 4 行叫声明：名字、参数、交回什么都写了，最后是分号，没有大括号。</p>
+        <p class="say only2">main 里用它。编译器已经见过声明，知道怎么用，就放行。</p>
+        <p class="say step s3">怎么算写在后面，叫定义。声明说怎么用，定义说怎么做；定义整个程序只能有一份。</p>
+      </div>
+      <div class="go"><a class="ide step s3" data-code-file="solutions/01_declare.cpp">▶ 在 IDE 打开</a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- quiz: names -->
+<section class="slide lay-ask" aria-label="小测：声明里的名字换了">
+  <h2 class="t r">小测：声明里的参数名换了，输出什么？</h2>
+  <div class="editor r d1"><div class="tab">budget.cpp（声明写成 a、b，定义还是 count、price）</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;using namespace std;&#10;&#10;int totalCost(int a, int b);&#10;&#10;int main() {&#10;    cout &lt;&lt; totalCost(15, 50) &lt;&lt; endl;&#10;    return 0;&#10;}&#10;&#10;int totalCost(int count, int price) {&#10;    return count * price;&#10;}&#10;" style="counter-reset:ln 3">int totalCost(int a, int b);
+
+int main() {
+    cout &lt;&lt; totalCost(15, 50) &lt;&lt; endl;
+    return 0;
+}
+
+int totalCost(int count, int price) {
+    return count * price;
+}</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！声明只看类型、个数和交回什么，参数叫什么不要紧。"><i>1</i>750</button>
+    <button type="button" data-fb="a、b 和 count、price 只是名字，类型对得上就行。"><i>2</i>编译不过</button>
+    <button type="button" data-fb="15 和 50 是相乘，不是相加。"><i>3</i>65</button>
+    <button type="button" data-fb="定义还在，照样算。"><i>4</i>0</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- review lesson 33 -->
+<section class="slide lay-ask" aria-label="小测：回顾第 33 课">
+  <h2 class="t r">回顾第 33 课：输出什么？</h2>
+  <div class="editor r d1"><div class="tab">main 里（图纸是第 33 课的 Pet）</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &lt;string&gt;&#10;using namespace std;&#10;&#10;class Pet {&#10;private:&#10;    string name;&#10;    int food;&#10;public:&#10;    Pet(string n) {&#10;        name = n;&#10;        food = 0;&#10;    }&#10;    int getFood() {&#10;        return food;&#10;    }&#10;    void setFood(int n) {&#10;        if (n &gt;= 0 &amp;&amp; n &lt;= 10) {&#10;            food = n;&#10;        }&#10;    }&#10;    void eat(int n) {&#10;        setFood(food + n);&#10;    }&#10;};&#10;&#10;int main() {&#10;    Pet a(&quot;Mimi&quot;);&#10;    a.setFood(9);&#10;    a.eat(3);&#10;    a.eat(1);&#10;    cout &lt;&lt; a.getFood() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">Pet a("Mimi");
+a.setFood(9);
+a.eat(3);
+a.eat(1);
+cout &lt;&lt; a.getFood() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d1" data-right="0">
+    <button type="button" data-fb="答对了！吃 3 超过 10 不改，还是 9；再吃 1 是 10。"><i>1</i>10</button>
+    <button type="button" data-fb="setFood 会检查，超过 10 不改。"><i>2</i>13</button>
+    <button type="button" data-fb="吃 3 不改，吃 1 是 10，可以。"><i>3</i>9</button>
+    <button type="button" data-fb="超过 10 是整个不改，不是改成 10；还是 9，再吃 1 是 10。"><i>4</i>11</button>
+  </div>
+  <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
+  <div class="foot"></div>
+</section>
+
+<!-- split -->
+<section class="slide lay-columns" aria-label="声明放进 .h，定义放进 .cpp" data-steps="2" data-at="2" data-chapter="拆文件">
+  <h2 class="t">声明放进 budget.h，定义放进 budget.cpp</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:30px"><div class="tab">budget.h</div>
+<pre class="code">int totalCost(int count, int price);</pre></div><p class="say r d1">.h 叫头文件，放声明，写给用的人看。</p></div>
+    <div class="step s2"><div class="editor" style="--fs:30px"><div class="tab">budget.cpp</div>
+<pre class="code">#include "budget.h"
+
+int totalCost(int count, int price) {
+    return count * price;
+}</pre></div><p class="say">.cpp 放定义。开头也包含自己的头文件，声明和定义对不上时编译器会说。</p></div>
+  </div>
+  <a class="site step s2" data-site="wandbox"></a>
+  <div class="foot"></div>
+</section>
+
+<!-- main includes -->
+<section class="slide lay-columns" aria-label="main.cpp 只要包含 budget.h" data-steps="2" data-at="2">
+  <h2 class="t">main.cpp 只要包含 budget.h</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:32px"><div class="tab">main.cpp</div>
+<pre class="code">#include &lt;iostream&gt;
+#include "budget.h"
+using namespace std;
+
+int main() {
+    cout &lt;&lt; totalCost(15, 50) &lt;&lt; endl;
+    return 0;
+}</pre></div></div>
+    <div><div class="turns">
+        <p class="say only1">#include "budget.h"：自己写的文件用引号，在同一个文件夹里找。&lt;iostream&gt; 是编译器自带的，用尖括号。</p>
+        <p class="say step s2">main 里只看得到声明，就会用 totalCost，不用知道怎么算。三个文件合起来输出 750。</p>
+      </div>
+      <div class="go"><a class="site step s2" data-site="wandbox"></a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- on wandbox -->
+<section class="slide lay-hints" aria-label="到 Wandbox 上一起编译" data-steps="4" data-at="4" data-chapter="一起编译">
+  <h2 class="t">到 Wandbox 上，三个文件一起编译</h2>
+  <div class="hints">
+    <p class="step"><i>1</i><span>第一个标签（只有图标）就是 main.cpp，敲进去。</span></p>
+    <p class="step s2"><i>2</i><span>noname 点铅笔改名 budget.h；点加号图标，再加 budget.cpp。</span></p>
+    <p class="step s3"><i>3</i><span>左下 Raw compiler options 写 budget.cpp：一起编译。</span></p>
+    <p class="step s4"><i>4</i><span>点 Run，输出 750。Share 不要点，会公开代码。</span></p>
+  </div>
+  <a class="site free" data-site="wandbox" style="left:1500px;top:52px"></a>
+  <div class="foot"></div>
+</section>
+
+<!-- predict: forgot a file -->
+<section class="slide dark lay-predict" aria-label="猜一猜：忘了写 budget.cpp" data-steps="2" data-at="2" style="--predict-code:860px">
+  <h2 class="t">猜一猜：忘了一起编译 budget.cpp？</h2>
+  <div class="editor " style="width:860px"><div class="tab">main.cpp</div>
+<pre class="code" data-full="#include &lt;iostream&gt;&#10;#include &quot;budget.h&quot;&#10;using namespace std;&#10;&#10;int main() {&#10;    cout &lt;&lt; totalCost(15, 50) &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 0">#include &lt;iostream&gt;
+#include "budget.h"
+using namespace std;
+
+int main() {
+    cout &lt;&lt; totalCost(15, 50) &lt;&lt; endl;
+    return 0;
+}</pre></div>
+  <div class="answer turns">
+    <p class="qmark only1">?</p>
+    <div class="slip tilt step s2 longest" style="width:600px"><small>Wandbox 上</small><pre>undefined reference to
+`totalCost(int, int)'</pre></div>
+  </div>
+  <div class="turns">
+    <p class="say only1">Raw compiler options 忘了写 budget.cpp，只有 main.cpp 和 budget.h，会怎样？</p>
+    <p class="say step s2">各自翻译都过了；最后接起来，找不到定义，这一步叫链接。报错里的 prog.cc 就是 main.cpp。</p>
+  </div>
+  <a class="site step s2" data-site="wandbox"></a>
+  <div class="foot"></div>
+</section>
+
+<!-- change budget.cpp -->
+<section class="slide lay-columns" aria-label="只改 budget.cpp" data-steps="2" data-at="2">
+  <h2 class="t">只改 budget.cpp：10 件以上减 100</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:32px"><div class="tab">budget.cpp（新的）</div>
+<pre class="code">#include "budget.h"
+
+int totalCost(int count, int price) {
+    if (count &gt;= 10) {
+        return count * price - 100;
+    }
+    return count * price;
+}</pre></div></div>
+    <div><h3>main.cpp 一字不动</h3><p class="res step s2" style="font-size:60px">650</p>
+      <div class="turns">
+        <p class="say only1">在你刚才 Wandbox 里的 budget.cpp 加上这个 if，main 不动，再 Run。</p>
+        <p class="say step s2">15 件，750 − 100 = 650。用的人只认声明，怎么算改在 budget.cpp 里，main 不用改，也不用知道。</p>
+      </div>
+      <div class="go"><a class="site step s2" data-site="wandbox"></a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- dev-c++ -->
+<section class="slide lay-hints" aria-label="用 Dev-C++ 项目" data-steps="4" data-at="4">
+  <h2 class="t">Wandbox 打不开？用 Dev-C++ 项目</h2>
+  <div class="hints">
+    <p class="step"><i>1</i><span>文件 → 新建 → 项目，选 Console Application、C++ 项目，起名存好。</span></p>
+    <p class="step s2"><i>2</i><span>把它给的 main.cpp 换成课上的 main.cpp。</span></p>
+    <p class="step s3"><i>3</i><span>项目 → 新建文件，存成 budget.h；再新建一个，存成 budget.cpp，各敲进去。</span></p>
+    <p class="step s4"><i>4</i><span>按 F11（编译运行），输出 750。项目会把里面的 .cpp 都一起编译。平时一个文件按 F11 就行，有好几个 .cpp 才要建项目。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- what goes in a header -->
+<section class="slide lay-columns" aria-label="头文件里写什么" data-steps="2" data-at="2">
+  <h2 class="t">头文件开头的三行</h2>
+  <div class="vs">
+    <div><div class="editor" style="--fs:34px"><div class="tab">budget.h</div>
+<pre class="code">#ifndef BUDGET_H
+#define BUDGET_H
+
+int totalCost(int count, int price);
+
+#endif</pre></div></div>
+    <div><div class="turns">
+        <p class="say only1">一个头文件被包含两次，里面的 struct 就会定义两次，编译不过。这三行让它只算一次。今天的例子不写也行，以后自己写头文件，照抄这三行，名字用文件名大写。</p>
+        <p class="say step s2">井字棋的 tictactoe.h 里写的是整个函数。每次只编译一个 .cpp（play.cpp，或网页版的 api.cpp），所以不会重复定义，按 F9、F11 就行。</p>
+      </div>
+      <div class="go"><a class="site step s2" data-site="wandbox"></a></div></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- mistakes -->
+<section class="slide lay-columns" aria-label="易错点" data-chapter="易错点">
+  <h2 class="t r">易错点</h2>
+  <p class="note r">划线的是错的写法，只阅读，不要照抄</p>
+  <div class="ledger" style="--key:600px;--mid:520px">
+    <div class="r d1" style="padding:22px 0 24px"><code style="font-size:36px">#include &lt;budget.h&gt;</code><b style="font-size:36px">#include "budget.h"</b><span>自己写的文件用引号，尖括号只在编译器自带的地方找</span></div>
+    <div class="r d2" style="padding:22px 0 24px"><code style="font-size:36px">budget.h 里漏了分号</code><b style="font-size:36px">int totalCost(…);</b><span>报错会指到 #include 下面那一行，要回头看 .h 的最后一行</span></div>
+    <div class="r d3" style="padding:22px 0 24px"><code style="font-size:36px">.h 里写整个函数，两个 .cpp 都包含</code><b style="font-size:36px">.h 只放声明</b><span>两份定义，链接时说重复</span></div>
+  </div>
+  <p class="say r d3">报错指的那行没错，就往上看它包含的头文件。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- bug hunt -->
+<section class="slide dark lay-ask" aria-label="找错：3 支怎么只要 50">
+  <h2 class="t r">找错：买 3 支，怎么只要 50 元？</h2>
+  <div class="editor r d1"><div class="tab">budget.cpp（只阅读）</div>
+<pre class="code pick" data-bug="3" data-yes="找到了！声明里第一个是件数，定义里第一个却叫 price：3 进了 price，50 进了 count，50 件减了 100。参数名随便起，顺序要和声明一样。" data-no="这一行没问题。想一想：3 和 50 各进了哪个参数？"><span class="ln">#include <span class="s">"budget.h"</span></span><span class="ln"></span><span class="ln"><span class="k">int</span> totalCost(<span class="k">int</span> price, <span class="k">int</span> count) {</span><span class="ln">    <span class="k">if</span> (count &gt;= <span class="m">10</span>) {</span><span class="ln">        <span class="k">return</span> count * price - <span class="m">100</span>;</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> count * price;</span><span class="ln">}</span></pre></div>
+  <p class="say r d2">budget.h 还是 int totalCost(int count, int price);，main 输出 totalCost(3, 50)。3 支 50 元应该是 150，屏幕上却是 50。点出该改的那一行。</p>
+  <p class="fb" data-empty="点代码里的一行"></p>
+  <a class="site r d2" data-site="wandbox"></a>
+  <div class="foot"></div>
+</section>
+
+<!-- challenge -->
+<section class="slide clay lay-notes challenge" aria-label="把闰年搬进自己的文件" data-chapter="挑战">
+  <p class="kicker r"># 自己挑战</p>
+  <h2 class="big r d1">把闰年搬进自己的文件</h2>
+  <p class="say r d2">第 17 课的闰年程序：输入两个年份，输出之间有几个闰年。拆成 leap.h、leap.cpp、main.cpp，在 Wandbox 上一起编译。<b>输入先填在 Stdin 框里</b>。</p>
+  <div class="slip tilt2 r d3 short" style="width:440px"><small>Stdin 填 2000 2024</small><pre>7</pre></div>
+  <div class="go r d3"><a class="ide" data-code-file="starter/05_main.cpp">▶ 在 IDE 看第 17 课的程序</a><p class="say">先自己拆，卡住了再翻下一页。</p></div>
+  <div class="foot"></div>
+</section>
+
+<!-- hints -->
+<section class="slide clay lay-hints" aria-label="提示" data-steps="3" data-at="3">
+  <h2 class="t">卡住了？一次看一条提示</h2>
+  <div class="hints">
+    <p class="step"><i>提示 1</i><span>leap.h 里只要一行 bool leap(int y);，开头结尾加 #ifndef 三行。</span></p>
+    <p class="step s2"><i>提示 2</i><span>leap.cpp 开头 #include "leap.h"，下面是第 17 课的整个 leap。</span></p>
+    <p class="step s3"><i>提示 3</i><span>main.cpp 开头 #include "leap.h"；Raw compiler options 写 leap.cpp；Stdin 填两个年份。</span></p>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- @answer C lines 1-3 | main 只包含 leap.h；leap.h 一行声明，leap.cpp 是第 17 课的 leap。 -->
+
+<!-- review -->
+<section class="slide olive lay-hints" aria-label="说得清吗" data-chapter="复盘" data-steps="4" data-at="4">
+  <h2 class="big">说得清吗？</h2>
+  <div class="hints qa">
+    <p><i>Q1</i><span>main.cpp 里没有 totalCost 的定义，为什么还能编译？<em class="step s2">　它包含了 budget.h，见过声明就会用；定义在 budget.cpp，最后接在一起。</em></span></p>
+    <p><i>Q2</i><span>编译不过和链接不过，有什么不同？<em class="step s3">　编译不过是一个文件自己写错了；链接不过是每个文件都对，合起来缺了或多了定义。</em></span></p>
+    <p><i>Q3</i><span>第 33 课的 Pet 图纸想放进 pet.h，main.cpp 怎么开头？<em class="step s4">　#include "pet.h"。图纸里有 class，pet.h 要加 #ifndef 三行。</em></span></p>
+  </div>
+  <p class="say only1">先自己说一说，再翻下一步看答案。</p>
+  <div class="foot"></div>
+</section>
+
+<!-- cheat sheet -->
+<section class="slide lay-columns" aria-label="速查卡">
+  <h2 class="t r">速查卡</h2>
+  <div class="sheet3" style="--key:880px">
+    <div class="r d1"><code style="font-size:40px">int f(int a);</code><span>声明：有分号，没有大括号</span></div>
+    <div class="r d1"><code style="font-size:40px">int f(int a) { … }</code><span>定义：整个程序只有一份</span></div>
+    <div class="r d2"><code style="font-size:40px">budget.h</code><span>放声明，开头三行 #ifndef</span></div>
+    <div class="r d2"><code style="font-size:40px">#include "budget.h"</code><span>自己的文件用引号</span></div>
+    <div class="r d3"><code style="font-size:40px">Raw compiler options</code><span>写 budget.cpp，一起编译</span></div>
+    <div class="r d3"><code style="font-size:40px">undefined reference</code><span>有个文件没一起编译</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- later -->
+<section class="slide lay-columns" aria-label="后面再学">
+  <h2 class="t r">这些后面再学</h2>
+  <div class="later">
+    <div class="r d1"><code>Pet::eat</code><span>类的成员函数也能拆开：.h 放图纸，.cpp 写做法</span></div>
+    <div class="r d2"><code>static</code><span>只在一个文件里用的函数</span></div>
+    <div class="r d3"><code>Makefile</code><span>几十个文件，一次编译</span></div>
+  </div>
+  <p class="say r d3">今天学会了先声明、后定义，几个文件合成一个程序。</p>
+  <div class="foot"></div>
+</section>
