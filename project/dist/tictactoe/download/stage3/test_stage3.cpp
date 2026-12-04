@@ -18,6 +18,8 @@ int main() {
     check_char(winner("X...X...X"), 'X', "斜线 0 4 8 X 赢");
     check_char(winner("..O.O.O.."), 'O', "斜线 2 4 6 O 赢");
     check_char(winner("......XXX"), 'X', "最下面一横排 X 赢");
+    check_char(winner("O..O..O.."), 'O', "左边一竖 0 3 6 O 赢");
+    check_char(winner("..X..X..X"), 'X', "右边一竖 2 5 8 X 赢");
     check_char(winner("XOXXOOOXX"), '.', "下满了也没人赢，是平局");
     check_char(winner("........."), '.', "空棋盘没人赢");
     return check_summary();
