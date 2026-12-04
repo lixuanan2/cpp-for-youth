@@ -214,6 +214,7 @@ h2.t::before{content:"# ";color:var(--clay)}
 .tab{height:66px;padding:14px 30px 0;font:400 28px var(--code);color:#cfccc3;background:#232220;border-bottom:3px solid var(--clay)}
 pre.code{font:400 var(--fs,62px)/1.55 var(--code);padding:30px 36px 34px 0;white-space:pre;counter-reset:ln}
 .ln{display:block;padding-left:120px;position:relative;transition:background .25s}
+.ln:empty::after{content:"\200b"}  /* an empty line holds a zero-width character, so it is one line high in its own box and the numbers do not pile up */
 .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:90px;text-align:right;color:#77746b;font-weight:400}
 .f,.k{color:#e8a58d}.s{color:#a9d4b0}.m{color:#e8b04b}
 .slide[data-at="1"] .l1,.slide[data-at="2"] .l2,.slide[data-at="3"] .l3,.slide[data-at="4"] .l4,.slide[data-at="5"] .l5{background:#45413b}
@@ -1029,7 +1030,7 @@ Nothing</pre></div>
 <!-- save and load -->
 <section id="page-11" class="slide dark lay-predict" aria-label="预测：save 和 load" data-chapter="积分本" data-steps="4" data-at="4" style="--predict-code:1000px">
   <h2 class="t">猜一猜：save 写，load 读</h2>
-  <div class="editor" style="width:1000px;--fs:32px"><div class="tab">save_load.cpp</div>
+  <div class="editor" style="width:1000px;--fs:30px"><div class="tab">save_load.cpp</div>
 <pre class="code" data-file="solutions/04_save_load.cpp" data-lines="5-18" data-full="#include &lt;iostream&gt;&#10;#include &lt;fstream&gt;&#10;using namespace std;&#10;&#10;void save(int x) {&#10;    ofstream out(&quot;score.txt&quot;);&#10;    out &lt;&lt; x &lt;&lt; endl;&#10;    out.close();&#10;}&#10;&#10;int load() {&#10;    ifstream in(&quot;score.txt&quot;);&#10;    int x = 0;&#10;    if (in &gt;&gt; x) {&#10;        return x;&#10;    }&#10;    return -1;&#10;}&#10;&#10;int main() {&#10;    cout &lt;&lt; load() &lt;&lt; endl;&#10;    save(42);&#10;    cout &lt;&lt; load() &lt;&lt; endl;&#10;    return 0;&#10;}&#10;" style="counter-reset:ln 4"><span class="ln"><span class="k">void</span> <span class="f">save</span>(<span class="k">int</span> x) {</span><span class="ln">    ofstream <span class="f">out</span>(<span class="s">"score.txt"</span>);</span><span class="ln">    out &lt;&lt; x &lt;&lt; endl;</span><span class="ln">    out.<span class="f">close</span>();</span><span class="ln">}</span><span class="ln"></span><span class="ln"><span class="k">int</span> <span class="f">load</span>() {</span><span class="ln">    ifstream <span class="f">in</span>(<span class="s">"score.txt"</span>);</span><span class="ln">    <span class="k">int</span> x = <span class="m">0</span>;</span><span class="ln">    <span class="k">if</span> (in &gt;&gt; x) {</span><span class="ln">        <span class="k">return</span> x;</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> -<span class="m">1</span>;</span><span class="ln">}</span></pre></div>
   <div class="answer">
     <div class="turns">

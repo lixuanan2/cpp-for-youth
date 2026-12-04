@@ -13,7 +13,9 @@
 #include <string>
 #include "tictactoe.h"
 #ifdef _WIN32
-#include <windows.h>
+// 只用 Windows 的这一个函数，自己写一句声明，不 include <windows.h>：
+// 新的 GCC 默认 C++17，windows.h 里的 byte 会和 std::byte 撞名，编译不过
+extern "C" __declspec(dllimport) int __stdcall SetConsoleOutputCP(unsigned int);
 #endif
 
 using namespace std;
