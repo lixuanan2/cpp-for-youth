@@ -91,23 +91,22 @@ int main() {
   <div class="foot"></div>
 </section>
 
-<!-- quiz: outside the map -->
-<section class="slide lay-quiz" aria-label="小测：地图外面">
-  <h2 class="t r">小测：c 是 7，会输出什么？</h2>
-  <div class="editor r d1" style="--fs:34px"><div class="tab">会输出什么？</div>
-<pre class="code">string row = "#@$.#";
-int n = row.size();
-int c = 7;
-if (c &gt;= 0 &amp;&amp; c &lt; n) {
-    cout &lt;&lt; row[c] &lt;&lt; endl;
-} else {
-    cout &lt;&lt; "outside" &lt;&lt; endl;
-}</pre></div>
-  <div class="quiz r d2" data-right="2">
-    <button type="button" data-fb="row 只有 5 个字符，没有第 7 个。"><i>1</i>#</button>
-    <button type="button" data-fb="先查了 c 在不在范围里，就不会去读 row[7]。"><i>2</i>读到乱七八糟的字符</button>
-    <button type="button" data-fb="答对了！先查范围，再读那一格。cell 也要先挡住地图外面，外面算空地 &#x27; &#x27;。"><i>3</i>outside</button>
-    <button type="button" data-fb="else 那一句会输出。"><i>4</i>什么也不输出</button>
+<!-- quiz: two layers drawn together -->
+<section class="slide lay-quiz" aria-label="小测：站在目标上画什么">
+  <h2 class="t r">小测：会输出什么？</h2>
+  <div class="editor r d1" style="--fs:30px"><div class="tab">写好第 2 关以后</div>
+<pre class="code">Game g = new_game({"######",
+                   "#+*. #",
+                   "######"});
+char a = cell(g, 1, 1);
+char b = cell(g, 1, 2);
+char c = cell(g, 1, 3);
+cout &lt;&lt; a &lt;&lt; b &lt;&lt; c &lt;&lt; endl;</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="只看了人和箱子那一层。人、箱子站在目标上，要画成 &#x27;+&#x27; 和 &#x27;*&#x27;。"><i>1</i>@$.</button>
+    <button type="button" data-fb="答对了！两层合起来画：人在目标上是 &#x27;+&#x27;，箱子在目标上是 &#x27;*&#x27;，空着的目标还是 &#x27;.&#x27;。"><i>2</i>+*.</button>
+    <button type="button" data-fb="只看了地面那一层：这三格都是目标，可前两格上面还有人和箱子。"><i>3</i>...</button>
+    <button type="button" data-fb="第 3 格是空着的目标，画 &#x27;.&#x27;，也拼进去了。"><i>4</i>+*</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
@@ -313,20 +312,18 @@ int main() {
   <div class="foot"></div>
 </section>
 
-<!-- quiz: the setter says no -->
-<section class="slide lay-quiz" aria-label="小测：负数进不来">
-  <h2 class="t r">小测：最后 getBest() 交回几？</h2>
-  <div class="editor r d1" style="--fs:32px"><div class="tab">写好第 7 关以后</div>
+<!-- quiz: the setter and toString together -->
+<section class="slide lay-quiz" aria-label="小测：0 步算不算">
+  <h2 class="t r">小测：会输出什么？</h2>
+  <div class="editor r d1" style="--fs:30px"><div class="tab">写好第 7 关以后</div>
 <pre class="code">Level lv("小试身手", lines);
-lv.setBest(12);
-lv.setBest(-3);
-lv.setBest(20);
-cout &lt;&lt; lv.getBest() &lt;&lt; endl;</pre></div>
-  <div class="quiz r d2" data-right="0">
-    <button type="button" data-fb="答对了！-3 不合理，20 不如 12，setter 都不改，还是 12。"><i>1</i>12</button>
-    <button type="button" data-fb="负数不是成绩，setBest 不收。"><i>2</i>-3</button>
-    <button type="button" data-fb="20 步比 12 步多，不是更好的成绩。"><i>3</i>20</button>
-    <button type="button" data-fb="第一次 setBest(12) 就记下了。"><i>4</i>0</button>
+lv.setBest(0);
+cout &lt;&lt; lv.toString() &lt;&lt; endl;</pre></div>
+  <div class="quiz r d2" data-right="1">
+    <button type="button" data-fb="0 不是成绩，setBest 不收；best 还是开始的 0，toString 看到 0 说的是“还没过”。"><i>1</i>小试身手：最好 0 步</button>
+    <button type="button" data-fb="答对了！setBest(0) 不改，best 还是开始的 0；toString 看到 0，就拼上 NOT_YET。"><i>2</i>小试身手：还没过</button>
+    <button type="button" data-fb="toString 交回的是一句话，不只是步数。"><i>3</i>0</button>
+    <button type="button" data-fb="还没过时，名字后面要拼上 NOT_YET。"><i>4</i>小试身手</button>
   </div>
   <p class="fb" data-empty="点一个答案，或按键盘数字键"></p>
   <div class="foot"></div>
