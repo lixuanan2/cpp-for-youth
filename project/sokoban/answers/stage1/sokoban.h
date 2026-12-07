@@ -1,0 +1,110 @@
+// 仓库小帮手 —— 第 1 到 1 关的参考答案（老师用，不要发给学生）
+
+#include <string>
+#include <vector>
+using namespace std;
+
+
+// ===== 老师写好的，不用改 =====
+#include <fstream>   // 第 6 关起读文件要用
+
+const int MAXN = 20;   // 地图最多 20 行、20 列
+
+// 第 7 关 toString 要拼的几段中文：直接用这几个名字，不用自己打中文
+const string NOT_YET = "：还没过";
+const string BEST_WORD = "：最好 ";
+const string STEPS_WORD = " 步";
+
+// 一盘游戏。函数都是“交进来一盘，改好了交回去”，用的时候写 g = move(g, 'U');
+struct Game {
+    int rows, cols;            // 几行、几列
+    char ground[MAXN][MAXN];   // 地面：每格 '#'、'.' 或 ' '，开局以后不变
+    bool boxes[MAXN][MAXN];    // 箱子：每格 true 或 false
+    int pr, pc;                // 人在第几行、第几列
+    int steps;                 // 走了几步
+    string moves;              // 走成的方向连起来，比如 "RRU"
+    vector<string> level;      // 开局的关卡（撤销、重来要用）
+};
+
+
+// ===== 参考答案 =====
+
+int count_cols(vector<string> lines) {
+    // 给它：关卡 lines（vector<string>，一个 string 是一行）
+    // 还给你：关卡有几列，也就是最长的一行有几个字符
+    // 例子：count_cols({"#####", "#@$.#", "#####"}) 还 5
+    //       count_cols({"###", "#@ ##", "####"}) 还 5（最长的一行在中间）
+    int cols = 0;
+    int n = lines.size();
+    for (int r = 0; r < n; r++) {
+        int len = lines[r].size();
+        if (len > cols) {
+            cols = len;
+        }
+    }
+    return cols;
+}
+
+
+Game blank_game(vector<string> lines) {
+    // 给它：关卡 lines
+    // 还给你：一盘空的游戏 Game：rows 是行数，cols 用 count_cols 算；ground 每格 ' '，boxes 每格 false（MAXN 行 MAXN 列都填上）
+    // pr、pc 是 0，steps 是 0，moves 是 ""，level 就是 lines
+    // 例子：blank_game({"#####", "#@$.#", "#####"}).cols 还 5
+    Game g;
+    g.rows = lines.size();
+    g.cols = count_cols(lines);
+    for (int r = 0; r < MAXN; r++) {
+        for (int c = 0; c < MAXN; c++) {
+            g.ground[r][c] = ' ';
+            g.boxes[r][c] = false;
+        }
+    }
+    g.pr = 0;
+    g.pc = 0;
+    g.steps = 0;
+    g.moves = "";
+    g.level = lines;
+    return g;
+}
+
+
+Game read_cell(Game g, int r, int c, char ch) {
+    // 给它：一盘游戏 g，关卡里第 r 行第 c 列的字符 ch
+    // 还给你：记好这一格的 g：'#' 记墙，'.' 记目标，'$' 记箱子，'@' 记人
+    // '*' 是箱子在目标上：地面记目标，箱子记 true；'+' 是人在目标上：地面记目标，人记到这里
+    // 例子：g = read_cell(g, 2, 3, '$'); 以后，g.boxes[2][3] 是 true
+    //       g = read_cell(g, 2, 1, '+'); 以后，g.pr 是 2、g.pc 是 1，g.ground[2][1] 是 '.'
+    if (ch == '#') {
+        g.ground[r][c] = '#';
+    }
+    if (ch == '.' || ch == '*' || ch == '+') {
+        g.ground[r][c] = '.';
+    }
+    if (ch == '$' || ch == '*') {
+        g.boxes[r][c] = true;
+    }
+    if (ch == '@' || ch == '+') {
+        g.pr = r;
+        g.pc = c;
+    }
+    return g;
+}
+
+
+Game new_game(vector<string> lines) {
+    // 给它：关卡 lines
+    // 还给你：开局的一盘游戏：先用 blank_game 造一盘空的，再把每一格交给 read_cell
+    // 提示：两层循环，外层 r 走每一行，里层 c 走这一行的每个字符；每行长短可能不一样，里层用 lines[r].size()
+    // 超出 MAXN 行、MAXN 列的格子不记（数组放不下）
+    // 例子：new_game({"#####", "#@$.#", "#####"}).pc 还 1
+    Game g = blank_game(lines);
+    int n = lines.size();
+    for (int r = 0; r < n && r < MAXN; r++) {
+        int len = lines[r].size();
+        for (int c = 0; c < len && c < MAXN; c++) {
+            g = read_cell(g, r, c, lines[r][c]);
+        }
+    }
+    return g;
+}
