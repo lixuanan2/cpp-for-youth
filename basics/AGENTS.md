@@ -38,7 +38,7 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页检查：改过的
 - `--changed`：上次在本机通过后改过的课。改了共用的部分（`template/`、`dist/index.html`、`check_browser.mjs` 本身），不再全跑，只加上 `--sample` 的三节课。
 - `--sample`：三节代表课，最短的、课名最长的（左下角的字最长）、组件最多的（小测、找错、开关、黄色框、代码变化、算法演示），按现在的课自动挑。
 - 写课的编号只查那几节，比如 `node tools/check_browser.mjs 06-for-loop 17-function`，编号写错会直接报错。
-- 不带参数是全部 31 节课（30 节主线课和附加课程 1），要 15 到 20 分钟。本机一般不这样跑，交给 CI。
+- 不带参数是全部 40 节课（33 节主线课和 7 节附加课程），很费时间。本机一般不这样跑，交给 CI。
 - `--shard 2/4`：只查第 2 份（按顺序轮流分成 4 份），CI 全量时分 4 台机器并行用。
 - `--status`：每节课最近什么时候改过、本机什么时候查过、现在要不要查，最后一行是模板。
 
@@ -46,23 +46,23 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页检查：改过的
 
 全部通过时只打一行汇总，失败才打详细内容，开头写着是哪节课。截图在 `.preview/`。每次通过后，截图和上次在本机通过时的比（上次的存在 `.check-shots/`，不进 Git），画面变了的页列在 `.preview/changed.txt`，**只看清单里的截图**。比的是像素，左边的缩略图栏不比；偶尔会有一两页误报（比如斜着的便签），看一眼就知道。
 
-本机的顺序：`build.py --pdf` → `check.py` → `check_browser.mjs --changed` → 看 `.preview/changed.txt` 列出的截图 → 推送 → 等 CI 和 Pages 都通过再汇报。
+本机的顺序：`build.py --pdf` → `check.py` → `check_browser.mjs --changed` → 看 `.preview/changed.txt` 列出的截图 → 推到分支、开 PR → 等 CI 通过再汇报；合并后等 Pages 发布通过。
 
 推送后 CI 按改动决定浏览器查什么（规则在仓库最外层的 `.github/browser_plan.py`）：
 
 - 只改了 `README.md`、`home/`、`.github/assets/` 或说明文字：不开浏览器，`check.py` 和发布照常。
 - 只改了某几节课（`lessons/<课>/`、`dist/<课>/`）：只查这几节。
-- 改了 `template/`、`vendor/`、`course.json`、`site.json`、`dist/index.html`，`tools/` 里的 `build.py`、`algo.py`、`check_browser.mjs`，或者工作流本身：全部 31 节，分 4 台机器并行。
+- 改了 `template/`、`vendor/`、`course.json`、`site.json`、`dist/index.html`，`tools/` 里的 `build.py`、`algo.py`、`check_browser.mjs`，或者工作流本身：全部 40 节，分 4 台机器并行。
 - 每周一自动全量查一次；在 GitHub 上手动运行也是全量。
 
 ## 附加课程
 
-放在全部 30 节主线课之后、不算主线的课，现在有一节：附加课程 1 printf 和 scanf（`lessons/x1-printf-scanf/`，老师 2026-11-25 定的）。共用工具从 Python 课 ee51960 起支持，写法见 Python 课 `basics/AGENTS.md` 的“附加课程”。
+放在全部 33 节主线课之后、不算主线的课，现在有 7 节，按学习顺序排（老师 2026-12-01、12-03 定）：1 小数和数学函数（`x1-decimals`）、2 卡片排名次（`x2-cards`）、3 指针入门（`x3-pointer`）、4 printf 和 scanf（`x4-printf-scanf`）、5 声明、定义和多个文件（`x5-files`）、6 随机数（`x6-random`）、7 map（`x7-map`）。共用工具从 Python 课 ee51960 起支持，写法见 Python 课 `basics/AGENTS.md` 的“附加课程”。
 
-- 放在 `course.json` 的最后：`{"id": "x1-printf-scanf", "tag": "EXTRA 01", "title": "printf 和 scanf", "stage": "附加课程", "extra": 1, "structured": true}`。`extra` 按 1、2……编号，`id` 以 `x` 加编号开头，不以数字开头；`stage` 写“附加课程”，不和主线的阶段同名。
-- 单独编号，不改第 1–30 课的编号。页脚写“附加课程 1 printf 和 scanf”，首页在路线最后单独一栏“附加课程”，颜色和主线不同。
-- 第 30 课谢谢页的“下一课”自动指向附加课程 1，最后一节附加课的谢谢页回到首页。
-- 主线课不依赖附加课，主线的页面、题目和说得清吗都不用附加课讲的东西。附加课可以用主线学过的（比如 scanf 的 & 接上第 26 课的取地址）。
+- 放在 `course.json` 的最后，比如 `{"id": "x1-decimals", "tag": "EXTRA 01", "title": "小数和数学函数", "stage": "附加课程", "extra": 1, "structured": true}`。`extra` 按 1、2……编号，`id` 以 `x` 加编号开头，不以数字开头；`stage` 写“附加课程”，不和主线的阶段同名。
+- 单独编号，不改第 1–33 课的编号。页脚写“附加课程 1 小数和数学函数”，首页在路线最后单独一栏“附加课程”，颜色和主线不同。
+- 第 33 课谢谢页的“下一课”自动指向附加课程 1，最后一节附加课的谢谢页回到首页。
+- 主线课不依赖附加课，主线的页面、题目和说得清吗都不用附加课讲的东西。附加课可以用主线学过的，也可以用排在前面的附加课（比如附加课程 4 scanf 的 & 接上附加课程 3 的取地址）。
 - 内容也按 [PROMPT.md](PROMPT.md) 的十条写，练习、起始程序、答案、测试和普通课一样齐全。教学上的要求见 PROMPT.md 的“附加课程”。
 - `home/content.json` 里 `{lessons}` 只数主线课，附加课的数目用 `{extras}`。
 
@@ -96,7 +96,7 @@ node tools/check_browser.mjs --changed  # 真实 Chrome 逐页检查：改过的
 ## 汇报
 
 - 分清验证过和没验证的。macOS Chrome 不等于 Windows 教室，本机的 Apple clang 不等于 cpp.sh 的 clang 16，模拟检查不等于真实浏览器，不代填验收结果。
-- 本仓库直接提交到 `main`，不开 PR。完成检查后提交并推送，核对推送结果。推送不了就说明待执行的操作。
+- 改动推到分支、开 PR，检查通过后由总控核对再合并。宣传文字（`README.md`、`home/`）检查通过就直接推送到 `main`（老师 2026-11-11 定）。核对推送结果，推送不了就说明待执行的操作。
 - 只讨论方案时不动手。已授权的可逆开发直接做，不反复确认。
 
 ## 姊妹项目
