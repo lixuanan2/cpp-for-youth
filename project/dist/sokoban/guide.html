@@ -75,18 +75,19 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <h2>我们要做什么</h2>
 <p>在仓库里推箱子，把每个箱子推到目标格上就过关。分 8 关：前 5 关用结构体、二维数组和 vector 做出能玩的游戏，第 6 关从文件读关卡，最后两关用类给每关记名字和最好成绩。</p>
 <p><b>开始之前</b>：先学完基础课件的第 24 课 string 进阶（<code>24-string-plus</code>），才能做第 1 关。每关还要先学完哪几课，见下面的表。</p>
-<pre>地图是一张字符画，一个字符一格：
+<pre>地图是一张字符画，一个字符一格。下面这张叫“关卡 A”，测试里也用它：
 
     #######      '#' 墙     ' ' 空地    '.' 目标
     #     #      '$' 箱子   '*' 箱子在目标上
     #  $  #      '@' 人     '+' 人站在目标上
     #  @  #
     #  $. #      方向：'U' 上  'D' 下  'L' 左  'R' 右
+    #  $# #
     #######
 
-第几行第几列都从 0 数：上面这张图里，人在第 3 行第 3 列。把每个箱子都推到目标上，就过关。</pre>
+关卡 A 有 7 行、7 列。第几行第几列都从 0 数：人在第 3 行第 3 列。把每个箱子都推到目标上，就过关。</pre>
 <h2>一关一关来</h2>
-<table><thead><tr><th>关</th><th>做什么</th><th>要写的函数</th><th>要先学完</th></tr></thead><tbody><tr><td>1</td><td>开局</td><td><code>count_cols</code>、<code>blank_game</code>、<code>read_cell</code>、<code>new_game</code></td><td>24-string-plus、19-struct、23-vector、14-2d-array</td></tr><tr><td>2</td><td>画出来</td><td><code>cell</code>、<code>board_lines</code></td><td>24-string-plus、23-vector</td></tr><tr><td>3</td><td>走一步、推箱子</td><td><code>step_row</code>、<code>step_col</code>、<code>is_free</code>、<code>move</code></td><td>24-string-plus、19-struct、05-logic</td></tr><tr><td>4</td><td>过关了吗</td><td><code>boxes_left</code>、<code>is_won</code></td><td>24-string-plus、09-tally</td></tr><tr><td>5</td><td>撤销和重来</td><td><code>undo</code>、<code>restart</code></td><td>24-string-plus、06-for-loop</td></tr><tr><td>6</td><td>从文件读关卡</td><td><code>load_level</code>、<code>count_levels</code></td><td>31-files、24-string-plus</td></tr><tr><td>7</td><td>一关是一个对象</td><td><code>Level(t, m)</code>、<code>Level.getTitle</code>、<code>Level.getMap</code>、<code>Level.getBest</code>、<code>Level.setBest</code>、<code>Level.toString</code>、<code>Level.start</code></td><td>32-classes、33-classes-2</td></tr><tr><td>8</td><td>关卡包和最好成绩</td><td><code>load_title</code>、<code>load_pack</code>、<code>save_best</code>、<code>load_best</code></td><td>33-classes-2、31-files、25-reference、24-string-plus</td></tr></tbody></table>
+<table><thead><tr><th>关</th><th>做什么</th><th>要写的函数</th><th>要先学完</th></tr></thead><tbody><tr><td>1</td><td>开局</td><td><code>count_cols</code>、<code>blank_game</code>、<code>read_cell</code>、<code>new_game</code></td><td>24-string-plus、19-struct、18-scope、23-vector、14-2d-array</td></tr><tr><td>2</td><td>画出来</td><td><code>cell</code>、<code>board_lines</code></td><td>24-string-plus、23-vector</td></tr><tr><td>3</td><td>走一步、推箱子</td><td><code>step_row</code>、<code>step_col</code>、<code>is_free</code>、<code>move</code></td><td>24-string-plus、19-struct、05-logic</td></tr><tr><td>4</td><td>过关了吗</td><td><code>boxes_left</code>、<code>is_won</code></td><td>24-string-plus、09-tally</td></tr><tr><td>5</td><td>撤销和重来</td><td><code>undo</code>、<code>restart</code></td><td>24-string-plus、06-for-loop</td></tr><tr><td>6</td><td>从文件读关卡</td><td><code>load_level</code>、<code>count_levels</code></td><td>31-files、24-string-plus</td></tr><tr><td>7</td><td>一关是一个对象</td><td><code>Level(t, m)</code>、<code>Level.getTitle</code>、<code>Level.getMap</code>、<code>Level.getBest</code>、<code>Level.setBest</code>、<code>Level.toString</code>、<code>Level.start</code></td><td>32-classes、33-classes-2</td></tr><tr><td>8</td><td>关卡包和最好成绩</td><td><code>load_title</code>、<code>load_pack</code>、<code>save_best</code>、<code>load_best</code></td><td>33-classes-2、31-files、25-reference、24-string-plus</td></tr></tbody></table>
 <p>函数名和参数必须照这份文档写，一个字母也不能改：老师的测试按这些名字检查。</p>
 <h2>每关的文件夹</h2>
 <p>每关一个文件夹（<code>stage1</code> 到 <code>stage8</code>），老师用 U 盘发。打开哪一关，就用编辑器打开那一个文件夹。</p>
@@ -98,10 +99,10 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <p>如果编译出错，说找不到某个函数：多半是函数名写错了，或者 <code>sokoban.h</code> 不在同一个文件夹里。如果中文显示成乱码，告诉老师（教室电脑的设置问题，不是你写错了）。</p>
 <h2 id="stage-1">第 1 关：开局</h2>
 <p>把一张关卡（vector&lt;string&gt;）读进一盘游戏：地面、箱子、人在哪，都记进结构体 Game。</p>
-<ul><li><b>要先学完</b>：24-string-plus（string 进阶）、19-struct（结构体入门）、23-vector（vector 入门）、14-2d-array（二维数组入门）</li><li><b>大约要多久</b>：约 1 到 2 节课：其中 15 分钟认识项目、文件夹和怎么运行测试，10 分钟讲补页“结构体交进去、交回来”</li><li><b>文件夹</b>：<code>stage1</code>，测试是 <code>test_stage1.cpp</code></li><li><b>先看补页</b> <code>extra-struct.md</code></li></ul>
+<ul><li><b>要先学完</b>：24-string-plus（string 进阶）、19-struct（结构体入门）、18-scope（函数参数与作用域）、23-vector（vector 入门）、14-2d-array（二维数组入门）</li><li><b>大约要多久</b>：约 1 到 2 节课：其中 15 分钟认识项目、文件夹和怎么运行测试，10 分钟讲补页“结构体交进去、交回来”</li><li><b>文件夹</b>：<code>stage1</code>，测试是 <code>test_stage1.cpp</code></li><li><b>先看补页</b> <code>extra-struct.md</code></li></ul>
 <p><b>新的东西</b>（每样一行例子）：</p>
-<ul><li>结构体整个交进函数、再交回来：先看补页 <code>extra-struct.md</code>。这个项目的函数都是“交进来一盘，改好了交回去”，外面写 <code>g = read_cell(g, 1, 2, '$');</code> 接回来。</li><li>关卡的类型是 <code>vector&lt;string&gt;</code>：每一项是一行字。<code>lines[r]</code> 是第 r 行，<code>lines[r][c]</code> 是第 r 行第 c 个字符，<code>lines[r].size()</code> 是这一行有几格。第 23 课的 vector 装的是 int，这里装的是 string，每行可以不一样长。</li><li>vector 也能整个交进函数、交回来，交进去的也是一份副本：<code>int count_cols(vector&lt;string&gt; lines)</code>。</li><li><code>const int MAXN = 20;</code>：一个不会变的数。老师写好的，数组大小用它，你不用改。</li><li>结构体的成员可以是二维数组：<code>char ground[MAXN][MAXN];</code>，用的时候写 <code>g.ground[r][c]</code>。成员也可以是 string 和 vector：<code>string moves;</code>、<code>vector&lt;string&gt; level;</code>。</li><li>整个结构体用 <code>=</code> 抄一份、交进交出时，里面的数组也跟着整个抄一份；单独的数组不能这样用 <code>=</code>，放在结构体里才行。</li></ul>
-<p><b>结构体 <code>Game</code></b>（在 <code>sokoban.h</code> 上面“老师写好的”一段里）：<code>rows</code>、<code>cols</code> 几行几列；<code>ground</code> 地面，每格 <code>'#'</code>、<code>'.'</code> 或 <code>' '</code>；<code>boxes</code> 箱子，每格 <code>true</code> 或 <code>false</code>；<code>pr</code>、<code>pc</code> 人在第几行、第几列；<code>steps</code> 走了几步；<code>moves</code> 走成的方向连起来；<code>level</code> 开局的关卡。</p>
+<ul><li>结构体整个交进函数、再交回来：先看补页 <code>extra-struct.md</code>。这个项目的函数都是“交进来一盘，改好了交回去”，外面写 <code>g = read_cell(g, 1, 2, '$');</code> 接回来。</li><li>关卡的类型是 <code>vector&lt;string&gt;</code>：每一项是一行字。<code>lines[r]</code> 是第 r 行，<code>lines[r][c]</code> 是第 r 行第 c 个字符，<code>lines[r].size()</code> 是这一行有几格。第 23 课的 vector 装的是 int，这里装的是 string，每行可以不一样长。</li><li>vector 也能整个交进函数、交回来，交进去的也是一份副本：<code>int count_cols(vector&lt;string&gt; lines)</code>。</li><li>结构体的成员可以是二维数组：<code>char ground[MAXN][MAXN];</code>，用的时候写 <code>g.ground[r][c]</code>。成员也可以是 string 和 vector：<code>string moves;</code>、<code>vector&lt;string&gt; level;</code>。</li><li>整个结构体用 <code>=</code> 抄一份、交进交出时，里面的数组也跟着整个抄一份；单独的数组不能这样用 <code>=</code>，放在结构体里才行。</li></ul>
+<p><b>结构体 <code>Game</code></b>（在 <code>sokoban.h</code> 上面“老师写好的”一段里）：<code>rows</code>、<code>cols</code> 几行几列；<code>ground</code> 地面，每格 <code>'#'</code>、<code>'.'</code> 或 <code>' '</code>；<code>boxes</code> 箱子，每格 <code>true</code> 或 <code>false</code>；<code>pr</code>、<code>pc</code> 人在第几行、第几列；<code>steps</code> 走了几步；<code>moves</code> 走成的方向连起来；<code>level</code> 开局的关卡。数组的大小用 <code>MAXN</code>：<code>const int MAXN = 20;</code> 是一个不会变的数，老师写好的，你不用改。</p>
 <p><b>编译不过、说 <code>{…}</code> 不能这样初始化</b>：老的 Dev-C++ 默认用旧标准。在“工具 → 编译选项”里加上 <code>-std=c++11</code> 再编译（新的 Dev-C++、VS Code 用不着）。</p>
 <h3><code>count_cols</code></h3>
 <pre>int count_cols(vector&lt;string&gt; lines)</pre>
@@ -134,7 +135,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <pre>char cell(Game g, int r, int c)</pre>
 <ul><li>给它：一盘游戏 g，第 r 行第 c 列</li><li>还给你：这一格画出来的字符：人 '@'、箱子 '$'，没有人和箱子就是地面 '#'、'.'、' '</li><li>人站在目标上画 '+'，箱子在目标上画 '*'；地图外面（r、c 不在范围里）算空地 ' '</li></ul>
 <p>例子：</p>
-<ul><li><code>关卡 &quot;#@$.#&quot; 开局，cell(g, 1, 1) 还 '@'，cell(g, 1, 2) 还 '$'</code></li><li><code>cell(g, -1, 0) 还 ' '</code>：地图外面</li></ul>
+<ul><li><code>关卡 W 是 {&quot;#####&quot;, &quot;#@$.#&quot;, &quot;#####&quot;}（测试里也叫 W）。开局 cell(g, 1, 1) 还 '@'，cell(g, 1, 2) 还 '$'</code></li><li><code>cell(g, -1, 0) 还 ' '</code>：地图外面</li></ul>
 <h3><code>board_lines</code></h3>
 <pre>vector&lt;string&gt; board_lines(Game g)</pre>
 <ul><li>给它：一盘游戏 g</li><li>还给你：整张地图画出来的样子：vector&lt;string&gt;，一行一个 string，每行都是 g.cols 个字符</li></ul>
@@ -164,7 +165,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <ul><li><code>关卡 A 开局，is_free(g, 1, 1) 还 true，is_free(g, 0, 0) 还 false</code>：墙</li></ul>
 <h3><code>move</code></h3>
 <pre>Game move(Game g, char d)</pre>
-<ul><li>给它：一盘游戏 g，方向 d</li><li>还给你：走完这一步的 g。走不了（撞墙、箱子推不动、不认识的方向）就原样交回，什么都不变</li><li>前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站就推不动</li><li>走成了：g.steps 加 1，g.moves 后面加上 d</li><li>提示：用 step_row、step_col 算出要去的格子；用 cell 看那里是不是箱子（'$' 或 '*'），用 is_free 看能不能站</li></ul>
+<ul><li>给它：一盘游戏 g，方向 d</li><li>还给你：走完这一步的 g；走不成就原样交回，什么都不变。按顺序查：</li><li>第 1 步：不认识的方向，走不成</li><li>第 2 步：前面是墙、或者在地图外面，走不成</li><li>第 3 步：前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站（墙或箱子），走不成</li><li>第 4 步：走成了：人挪过去，g.steps 加 1，g.moves 后面加上 d</li><li>提示：用 step_row、step_col 算出要去的格子；用 cell 看那里是不是箱子（'$' 或 '*'），用 is_free 看能不能站</li></ul>
 <p>例子：</p>
 <ul><li><code>关卡 A 开局人在 (3, 3)，g = move(g, 'U'); 以后，人在 (2, 3)，箱子被推到 (1, 3)</code></li></ul>
 <p><b>测试全过以后</b>：运行 <code>play.cpp</code>。可以走了！输入 w、a、s、d 一步一步走，推箱子。过关由前端自己数。</p>
@@ -175,14 +176,14 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <ul><li><b>要先学完</b>：24-string-plus（string 进阶）、09-tally（累加和计数）</li><li><b>大约要多久</b>：约半节课</li><li><b>文件夹</b>：<code>stage4</code>，测试是 <code>test_stage4.cpp</code></li></ul>
 <h3><code>boxes_left</code></h3>
 <pre>int boxes_left(Game g)</pre>
-<ul><li>给它：一盘游戏 game</li><li>还给你：还有几个目标上没有箱子</li></ul>
+<ul><li>给它：一盘游戏 g</li><li>还给你：还有几个目标上没有箱子</li></ul>
 <p>例子：</p>
-<ul><li><code>关卡 &quot;#@$.#&quot; 开局还 1；往右推一步以后还 0</code></li></ul>
+<ul><li><code>关卡 W 是 {&quot;#####&quot;, &quot;#@$.#&quot;, &quot;#####&quot;}（测试里也叫 W）。开局还 1；往右推一步以后还 0</code></li></ul>
 <h3><code>is_won</code></h3>
 <pre>bool is_won(Game g)</pre>
-<ul><li>给它：一盘游戏 game</li><li>还给你：过关了没有：每个目标上都有箱子就是 true</li></ul>
+<ul><li>给它：一盘游戏 g</li><li>还给你：过关了没有：每个目标上都有箱子就是 true</li></ul>
 <p>例子：</p>
-<ul><li><code>关卡 &quot;#@*  #&quot; 开局就是 true</code>：箱子一开始就在目标上</li></ul>
+<ul><li><code>关卡 S 是 {&quot;######&quot;, &quot;#@*  #&quot;, &quot;######&quot;}（测试里也叫 S）。开局就是 true：箱子一开始就在目标上</code></li></ul>
 <p><b>测试全过以后</b>：运行 <code>play.cpp</code>。“还差几个箱子”“过关”改由你的 <code>boxes_left</code> 和 <code>is_won</code> 说了算，过关自动进下一关。</p>
 <p><b>网页版</b>：先编译 <code>api.cpp</code>，再用 Python 运行 <code>play_web.py</code>，浏览器会打开一个网页。“还差几个箱子”和过关由你的 <code>boxes_left</code>、<code>is_won</code> 说了算，过关自动进下一关。</p>
 <p><b>做完了？想一想</b>：如果一个关卡的箱子比目标多，is_won 什么时候算过关？要不要管这种关卡？</p>
@@ -234,6 +235,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <p>写一个 Level 类：一关的名字、地图和最好成绩放在一个对象里，成绩只记更好的。</p>
 <ul><li><b>要先学完</b>：32-classes（类（上））、33-classes-2（类（下））</li><li><b>大约要多久</b>：约 1 到 2 节课</li><li><b>文件夹</b>：<code>stage7</code>，测试是 <code>test_stage7.cpp</code></li></ul>
 <p><b>这一关开始用类</b>：前 6 关的函数都留着，<code>Level</code> 把一关的名字、地图和最好成绩装进一个对象。成绩要守规矩（只记更好的），所以放在 <code>private</code> 里，外面只用方法，接第 33 课的 <code>getFood</code>、<code>setFood</code>、<code>toString</code>。</p>
+<p><b>新的东西</b>：<code>to_string(12)</code> 交回 <code>&quot;12&quot;</code>。数要先变成 string 才能和 string 拼。<code>to_string</code> 要 C++11：老的 Dev-C++ 在“工具 → 编译选项”里加上 <code>-std=c++11</code>（新的 Dev-C++、VS Code 用不着）。</p>
 <p><b>中文由老师给</b>：文件上面“老师写好的”一段有三个名字，<code>toString</code> 直接拼它们，不用自己打中文，也就不会打错全角、半角冒号：<code>NOT_YET</code> 是 <code>&quot;：还没过&quot;</code>，<code>BEST_WORD</code> 是 <code>&quot;：最好 &quot;</code>，<code>STEPS_WORD</code> 是 <code>&quot; 步&quot;</code>。<code>sokoban.h</code> 要存成 UTF-8（老师发的文件就是）；中文注释显示成乱码时告诉老师，不要换个编码重新保存。</p>
 <h3><code>Level(t, m)</code></h3>
 <pre>Level(string t, vector&lt;string&gt; m)</pre>
@@ -262,7 +264,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 32px 56px;color:var(--muted);
 <ul><li><code>先 setBest(12)，再 setBest(15)，getBest() 还是 12；再 setBest(9)，变成 9</code></li><li><code>setBest(0)、setBest(-3) 都不改</code></li></ul>
 <h3><code>Level.toString</code></h3>
 <pre>string toString()</pre>
-<ul><li>给它：什么都不给</li><li>还给你：一句介绍：还没过是 名字 + NOT_YET；过了是 名字 + BEST_WORD + 步数 + STEPS_WORD</li><li>NOT_YET、BEST_WORD、STEPS_WORD 是文件上面老师给的，直接用</li></ul>
+<ul><li>给它：什么都不给</li><li>还给你：一句介绍：还没过是 名字 + NOT_YET；过了是 名字 + BEST_WORD + 步数 + STEPS_WORD，步数用 to_string(best) 变成 string 再拼</li><li>NOT_YET、BEST_WORD、STEPS_WORD 是文件上面老师给的，直接用</li></ul>
 <p>例子：</p>
 <ul><li><code>还没过时 lv.toString() 是 &quot;小试身手：还没过&quot;；最好 12 步时是 &quot;小试身手：最好 12 步&quot;</code></li></ul>
 <h3><code>Level.start</code></h3>

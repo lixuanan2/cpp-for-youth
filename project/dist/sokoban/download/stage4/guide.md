@@ -7,23 +7,24 @@
 **开始之前**：先学完基础课件的第 24 课 string 进阶（`24-string-plus`），才能做第 1 关。每关还要先学完哪几课，见下面的表。
 
 ```
-地图是一张字符画，一个字符一格：
+地图是一张字符画，一个字符一格。下面这张叫“关卡 A”，测试里也用它：
 
     #######      '#' 墙     ' ' 空地    '.' 目标
     #     #      '$' 箱子   '*' 箱子在目标上
     #  $  #      '@' 人     '+' 人站在目标上
     #  @  #
     #  $. #      方向：'U' 上  'D' 下  'L' 左  'R' 右
+    #  $# #
     #######
 
-第几行第几列都从 0 数：上面这张图里，人在第 3 行第 3 列。把每个箱子都推到目标上，就过关。
+关卡 A 有 7 行、7 列。第几行第几列都从 0 数：人在第 3 行第 3 列。把每个箱子都推到目标上，就过关。
 ```
 
 ## 一关一关来
 
 | 关 | 做什么 | 要写的函数 | 要先学完 |
 | --- | --- | --- | --- |
-| 1 | 开局 | `count_cols`、`blank_game`、`read_cell`、`new_game` | 24-string-plus、19-struct、23-vector、14-2d-array |
+| 1 | 开局 | `count_cols`、`blank_game`、`read_cell`、`new_game` | 24-string-plus、19-struct、18-scope、23-vector、14-2d-array |
 | 2 | 画出来 | `cell`、`board_lines` | 24-string-plus、23-vector |
 | 3 | 走一步、推箱子 | `step_row`、`step_col`、`is_free`、`move` | 24-string-plus、19-struct、05-logic |
 | 4 | 过关了吗 | `boxes_left`、`is_won` | 24-string-plus、09-tally |
@@ -64,7 +65,7 @@
 
 把一张关卡（vector<string>）读进一盘游戏：地面、箱子、人在哪，都记进结构体 Game。
 
-- **要先学完**：24-string-plus（string 进阶）、19-struct（结构体入门）、23-vector（vector 入门）、14-2d-array（二维数组入门）
+- **要先学完**：24-string-plus（string 进阶）、19-struct（结构体入门）、18-scope（函数参数与作用域）、23-vector（vector 入门）、14-2d-array（二维数组入门）
 - **大约要多久**：约 1 到 2 节课：其中 15 分钟认识项目、文件夹和怎么运行测试，10 分钟讲补页“结构体交进去、交回来”
 - **文件夹**：`stage1`，测试是 `test_stage1.cpp`
 - **先看补页** `extra-struct.md`
@@ -74,11 +75,10 @@
 - 结构体整个交进函数、再交回来：先看补页 `extra-struct.md`。这个项目的函数都是“交进来一盘，改好了交回去”，外面写 `g = read_cell(g, 1, 2, '$');` 接回来。
 - 关卡的类型是 `vector<string>`：每一项是一行字。`lines[r]` 是第 r 行，`lines[r][c]` 是第 r 行第 c 个字符，`lines[r].size()` 是这一行有几格。第 23 课的 vector 装的是 int，这里装的是 string，每行可以不一样长。
 - vector 也能整个交进函数、交回来，交进去的也是一份副本：`int count_cols(vector<string> lines)`。
-- `const int MAXN = 20;`：一个不会变的数。老师写好的，数组大小用它，你不用改。
 - 结构体的成员可以是二维数组：`char ground[MAXN][MAXN];`，用的时候写 `g.ground[r][c]`。成员也可以是 string 和 vector：`string moves;`、`vector<string> level;`。
 - 整个结构体用 `=` 抄一份、交进交出时，里面的数组也跟着整个抄一份；单独的数组不能这样用 `=`，放在结构体里才行。
 
-**结构体 `Game`**（在 `sokoban.h` 上面“老师写好的”一段里）：`rows`、`cols` 几行几列；`ground` 地面，每格 `'#'`、`'.'` 或 `' '`；`boxes` 箱子，每格 `true` 或 `false`；`pr`、`pc` 人在第几行、第几列；`steps` 走了几步；`moves` 走成的方向连起来；`level` 开局的关卡。
+**结构体 `Game`**（在 `sokoban.h` 上面“老师写好的”一段里）：`rows`、`cols` 几行几列；`ground` 地面，每格 `'#'`、`'.'` 或 `' '`；`boxes` 箱子，每格 `true` 或 `false`；`pr`、`pc` 人在第几行、第几列；`steps` 走了几步；`moves` 走成的方向连起来；`level` 开局的关卡。数组的大小用 `MAXN`：`const int MAXN = 20;` 是一个不会变的数，老师写好的，你不用改。
 
 **编译不过、说 `{…}` 不能这样初始化**：老的 Dev-C++ 默认用旧标准。在“工具 → 编译选项”里加上 `-std=c++11` 再编译（新的 Dev-C++、VS Code 用不着）。
 
@@ -168,7 +168,7 @@ char cell(Game g, int r, int c)
 
 例子：
 
-- `关卡 "#@$.#" 开局，cell(g, 1, 1) 还 '@'，cell(g, 1, 2) 还 '$'`
+- `关卡 W 是 {"#####", "#@$.#", "#####"}（测试里也叫 W）。开局 cell(g, 1, 1) 还 '@'，cell(g, 1, 2) 还 '$'`
 - `cell(g, -1, 0) 还 ' '`：地图外面
 
 ### `board_lines`
@@ -247,9 +247,11 @@ Game move(Game g, char d)
 ```
 
 - 给它：一盘游戏 g，方向 d
-- 还给你：走完这一步的 g。走不了（撞墙、箱子推不动、不认识的方向）就原样交回，什么都不变
-- 前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站就推不动
-- 走成了：g.steps 加 1，g.moves 后面加上 d
+- 还给你：走完这一步的 g；走不成就原样交回，什么都不变。按顺序查：
+- 第 1 步：不认识的方向，走不成
+- 第 2 步：前面是墙、或者在地图外面，走不成
+- 第 3 步：前面是箱子：箱子再往前一格能站，就把箱子推过去，人跟上；不能站（墙或箱子），走不成
+- 第 4 步：走成了：人挪过去，g.steps 加 1，g.moves 后面加上 d
 - 提示：用 step_row、step_col 算出要去的格子；用 cell 看那里是不是箱子（'$' 或 '*'），用 is_free 看能不能站
 
 例子：
@@ -276,12 +278,12 @@ Game move(Game g, char d)
 int boxes_left(Game g)
 ```
 
-- 给它：一盘游戏 game
+- 给它：一盘游戏 g
 - 还给你：还有几个目标上没有箱子
 
 例子：
 
-- `关卡 "#@$.#" 开局还 1；往右推一步以后还 0`
+- `关卡 W 是 {"#####", "#@$.#", "#####"}（测试里也叫 W）。开局还 1；往右推一步以后还 0`
 
 ### `is_won`
 
@@ -289,12 +291,12 @@ int boxes_left(Game g)
 bool is_won(Game g)
 ```
 
-- 给它：一盘游戏 game
+- 给它：一盘游戏 g
 - 还给你：过关了没有：每个目标上都有箱子就是 true
 
 例子：
 
-- `关卡 "#@*  #" 开局就是 true`：箱子一开始就在目标上
+- `关卡 S 是 {"######", "#@*  #", "######"}（测试里也叫 S）。开局就是 true：箱子一开始就在目标上`
 
 **测试全过以后**：运行 `play.cpp`。“还差几个箱子”“过关”改由你的 `boxes_left` 和 `is_won` 说了算，过关自动进下一关。
 
@@ -418,6 +420,8 @@ int count_levels(string name)
 
 **这一关开始用类**：前 6 关的函数都留着，`Level` 把一关的名字、地图和最好成绩装进一个对象。成绩要守规矩（只记更好的），所以放在 `private` 里，外面只用方法，接第 33 课的 `getFood`、`setFood`、`toString`。
 
+**新的东西**：`to_string(12)` 交回 `"12"`。数要先变成 string 才能和 string 拼。`to_string` 要 C++11：老的 Dev-C++ 在“工具 → 编译选项”里加上 `-std=c++11`（新的 Dev-C++、VS Code 用不着）。
+
 **中文由老师给**：文件上面“老师写好的”一段有三个名字，`toString` 直接拼它们，不用自己打中文，也就不会打错全角、半角冒号：`NOT_YET` 是 `"：还没过"`，`BEST_WORD` 是 `"：最好 "`，`STEPS_WORD` 是 `" 步"`。`sokoban.h` 要存成 UTF-8（老师发的文件就是）；中文注释显示成乱码时告诉老师，不要换个编码重新保存。
 
 ### `Level(t, m)`
@@ -493,7 +497,7 @@ string toString()
 ```
 
 - 给它：什么都不给
-- 还给你：一句介绍：还没过是 名字 + NOT_YET；过了是 名字 + BEST_WORD + 步数 + STEPS_WORD
+- 还给你：一句介绍：还没过是 名字 + NOT_YET；过了是 名字 + BEST_WORD + 步数 + STEPS_WORD，步数用 to_string(best) 变成 string 再拼
 - NOT_YET、BEST_WORD、STEPS_WORD 是文件上面老师给的，直接用
 
 例子：
