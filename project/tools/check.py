@@ -55,9 +55,7 @@ def check_no_answers(projects):
                 assert len(at) == 1 and stage_at[st["id"]] < at[0] < after, \
                     "%s: %s needs one answer page (<!-- @answers %d -->) at the end of stage %d" % (name, fn["name"], st["id"], st["id"])
         shipped = [(p, p.read_text(encoding="utf-8")) for p in (DIST / name).rglob("*") if p.suffix in (".py", ".h", ".cpp", ".md", ".html")]
-        # In the deck, leave out the answer pages and the shell's own script (deck.js says return text; and the like)
-        shipped = [(p, re.sub(r'<section id="page-\d+"[^>]*data-answer=.*?</section>|<script\b.*?</script>', "", text, flags=re.S)
-                    if p.parent.name == "slides" else text)
+        shipped = [(p, re.sub(r'<section id="page-\d+"[^>]*data-answer=.*?</section>', "", text, flags=re.S) if p.parent.name == "slides" else text)
                    for p, text in shipped]
         zipped = [(p, z) for p in (DIST / name).rglob("*.zip") for z in [zipfile.ZipFile(p)]]
         for path, z in zipped:  # a zip holds exactly the stage folders next to it
