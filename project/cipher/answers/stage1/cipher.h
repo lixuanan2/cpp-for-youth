@@ -1,0 +1,66 @@
+// 密码小队 —— 第 1 到 1 关的参考答案（老师用，不要发给学生）
+
+#include <string>
+using namespace std;
+
+
+// ===== 老师写好的，不用改 =====
+// 每个字母的分数（第 3 关用）：拼音里越常见，分越高。WEIGHTS[p] 是第 p 个字母的分数
+// const：这张表老师写好了，不会变，你不用改
+const int WEIGHTS[26] = {9, 5, 4, 6, 8, 3, 6, 7, 9, 4, 3, 5, 6, 8, 8, 3, 3, 5, 6, 6, 7, 0, 4, 5, 6, 5};
+
+// 破解报告（第 4 关用）：一张卡片装三样
+struct Report {
+    int key;        // 猜的钥匙
+    string plain;   // 用这把钥匙解出来的话
+    int score;      // 这句话得几分
+};
+
+
+// ===== 参考答案 =====
+
+int letter_pos(char ch) {
+    // 给它：一个字符 ch
+    // 还给你：ch 是第几个小写字母（a 是 0，b 是 1，……，z 是 25）；不是小写字母，就还 -1
+    // 提示：ch 在 'a' 到 'z' 之间，ch - 'a' 就是第几个（第 15 课）
+    // 例子：letter_pos('c') 还 2
+    //       letter_pos('z') 还 25
+    //       letter_pos(' ') 还 -1（空格不是字母）
+    //       letter_pos('A') 还 -1（只认小写字母）
+    if (ch >= 'a' && ch <= 'z') {
+        return ch - 'a';
+    }
+    return -1;
+}
+
+
+char letter_at(int p) {
+    // 给它：一个整数 p，可以比 25 大，也可以是负数
+    // 还给你：第 p 个小写字母，转圈算：26 又是 a，27 是 b；-1 往回退一个，是 z
+    // 提示：p % 26 在 -25 到 25 之间：小于 0 就再加 26。char('a' + 2) 是 'c'
+    // 例子：letter_at(2) 还 'c'
+    //       letter_at(27) 还 'b'（转了一圈）
+    //       letter_at(-1) 还 'z'（往回退一个）
+    int q = p % 26;
+    if (q < 0) {
+        q = q + 26;
+    }
+    return char('a' + q);
+}
+
+
+char shift_letter(char ch, int k) {
+    // 给它：一个字符 ch，钥匙 k（整数，可以是负数）
+    // 还给你：ch 往后移 k 个以后的字母（k 是负数就往前移），过了 z 从 a 接着数
+    // ch 不是小写字母（空格、标点、数字、大写字母），原样交回
+    // 提示：用上面写好的 letter_pos 和 letter_at
+    // 例子：shift_letter('a', 3) 还 'd'
+    //       shift_letter('x', 3) 还 'a'（过了 z 从 a 接着数）
+    //       shift_letter('d', -3) 还 'a'（往前移）
+    //       shift_letter('!', 5) 还 '!'（不是字母，不移）
+    int p = letter_pos(ch);
+    if (p == -1) {
+        return ch;
+    }
+    return letter_at(p + k);
+}
